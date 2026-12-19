@@ -227,9 +227,23 @@ export async function opfsWriteBlob(
 
   const fileName = encodeOpfsKey(id);
   let writable: FileSystemWritableFileStream | null = null;
+  // OPFS commits writes when the writable stream closes. Until then an existing
+  // file remains the last known-good copy and must never be removed on failure.
+  // We only clean up the directory entry when this operation confirmed it was new.
+  let confirmedAbsentBeforeWrite = false;
   try {
+    try {
+      await dir.getFileHandle(fileName);
+    } catch (error) {
+      if (!isNotFoundError(error)) throw error;
+      confirmedAbsentBeforeWrite = true;
+    }
+
     const fileHandle = await dir.getFileHandle(fileName, { create: true });
     if (typeof fileHandle.createWritable !== 'function') {
+      if (confirmedAbsentBeforeWrite) {
+        await dir.removeEntry(fileName).catch(() => undefined);
+      }
       return false;
     }
     writable = await fileHandle.createWritable();
@@ -254,11 +268,14 @@ export async function opfsWriteBlob(
         // ignore abort error
       }
     }
-    // Remove incomplete partial file on failure
-    try {
-      await dir.removeEntry(fileName);
-    } catch {
-      // ignore cleanup error
+    // Never delete a previously committed source file when a replacement fails.
+    // A newly created entry can be removed because no valid file existed before.
+    if (confirmedAbsentBeforeWrite) {
+      try {
+        await dir.removeEntry(fileName);
+      } catch {
+        // ignore cleanup error
+      }
     }
     if (isQuotaExceededError(err)) {
       throw new StorageQuotaError(

@@ -397,7 +397,7 @@ async function createServer() {
 
   app.post(
     '/api/transcribe-subtitles',
-    createRateLimiter('transcription', 6, 10 * 60 * 1000),
+    createRateLimiter('transcription', 40, 10 * 60 * 1000),
     createFirebaseAuthMiddleware(),
     jsonBodyWithLimit('48mb'),
     async (req, res) => {

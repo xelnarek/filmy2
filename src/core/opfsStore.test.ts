@@ -48,6 +48,7 @@ class MockFileSystemDirectoryHandle {
   }
 
   async getFileHandle(name: string, options?: { create?: boolean }) {
+    const controls = this.controls;
     if (!this.files.has(name)) {
       if (!options?.create) {
         const err = new Error(`Missing file ${name}`);

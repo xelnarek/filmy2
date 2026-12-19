@@ -1,3 +1,4 @@
+import { apiFetch } from './apiClient';
 import type { AudioTrackItem } from '../types/project.ts';
 
 export interface TtsVoiceProfile {
@@ -199,7 +200,7 @@ export async function generatePolishVoiceover(params: {
     POLISH_TTS_VOICES.find((v) => v.id === params.voiceId) || POLISH_TTS_VOICES[0];
 
   try {
-    const res = await fetch('/api/tts/generate', {
+    const res = await apiFetch('/api/tts/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

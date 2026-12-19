@@ -100,7 +100,9 @@ function createCorsMiddleware(): RequestHandler {
   const defaultOrigins = [
     'https://xelnarek.github.io',
     'http://localhost:5173',
-    'http://127.0.0.1:5173'
+    'http://127.0.0.1:5173',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
   ];
   const origins = new Set(
     (process.env.ALLOWED_ORIGINS || defaultOrigins.join(','))
@@ -183,7 +185,7 @@ function createFirebaseAuthMiddleware(): RequestHandler {
   const required =
     process.env.REQUIRE_FIREBASE_AUTH === 'true' ||
     (isProduction && process.env.REQUIRE_FIREBASE_AUTH !== 'false');
-  const verifiedTokenCache = new Map<string, { uid: string; expiresAt: number }>();
+  const verifiedTokenCache = new Map<string, { expiresAt: number }>();
 
   return (req, res, next) => {
     if (!required) {
@@ -245,7 +247,7 @@ function createFirebaseAuthMiddleware(): RequestHandler {
         return;
       }
 
-      verifiedTokenCache.set(token, { uid: user.localId, expiresAt: now + 5 * 60 * 1000 });
+      verifiedTokenCache.set(token, { expiresAt: now + 5 * 60 * 1000 });
       if (verifiedTokenCache.size > 3000) {
         for (const [cachedToken, value] of verifiedTokenCache) {
           if (value.expiresAt <= now) verifiedTokenCache.delete(cachedToken);

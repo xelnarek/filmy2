@@ -1252,7 +1252,7 @@ export function getSubtitleStylePalette(
     return {
       backgroundColor: 'transparent',
       textColor: customColor || '#FFFFFF',
-      activeWordColor: '#2DD4DF',
+      activeWordColor: '#F1D3A0',
       borderColor: null,
       textShadow: '0 2px 8px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.9)',
       strokeColor: 'rgba(7, 8, 10, 0.88)',

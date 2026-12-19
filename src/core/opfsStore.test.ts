@@ -20,13 +20,17 @@ interface MockFileEntry {
   data: Uint8Array<ArrayBuffer>;
 }
 
+interface MockOpfsControls {
+  failNextWrite: boolean;
+}
+
 class MockFileSystemDirectoryHandle {
   kind = 'directory' as const;
   name: string;
   private dirs = new Map<string, MockFileSystemDirectoryHandle>();
   private files = new Map<string, MockFileEntry>();
 
-  constructor(name: string) {
+  constructor(name: string, private controls: MockOpfsControls) {
     this.name = name;
   }
 
@@ -38,12 +42,13 @@ class MockFileSystemDirectoryHandle {
       err.name = 'NotFoundError';
       throw err;
     }
-    const created = new MockFileSystemDirectoryHandle(name);
+    const created = new MockFileSystemDirectoryHandle(name, this.controls);
     this.dirs.set(name, created);
     return created;
   }
 
   async getFileHandle(name: string, options?: { create?: boolean }) {
+    const controls = this.controls;
     if (!this.files.has(name)) {
       if (!options?.create) {
         const err = new Error(`Missing file ${name}`);
@@ -63,6 +68,10 @@ class MockFileSystemDirectoryHandle {
         const chunks: Uint8Array[] = [];
         return {
           async write(chunk: Blob | Uint8Array) {
+            if (controls.failNextWrite) {
+              controls.failNextWrite = false;
+              throw new Error('Simulated OPFS write failure');
+            }
             if (chunk instanceof Uint8Array) {
               chunks.push(chunk);
             } else {
@@ -109,11 +118,12 @@ class MockFileSystemDirectoryHandle {
 
 async function withMockOpfs(
   options: { usage?: number; quota?: number },
-  fn: () => Promise<void>
+  fn: (controls: MockOpfsControls) => Promise<void>
 ): Promise<void> {
   const prevNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   const prevCaches = Object.getOwnPropertyDescriptor(globalThis, 'caches');
-  const root = new MockFileSystemDirectoryHandle('root');
+  const controls: MockOpfsControls = { failNextWrite: false };
+  const root = new MockFileSystemDirectoryHandle('root', controls);
 
   Object.defineProperty(globalThis, 'navigator', {
     configurable: true,
@@ -137,7 +147,7 @@ async function withMockOpfs(
   });
 
   try {
-    await fn();
+    await fn(controls);
   } finally {
     if (prevNavigator) Object.defineProperty(globalThis, 'navigator', prevNavigator);
     else Reflect.deleteProperty(globalThis, 'navigator');
@@ -188,6 +198,28 @@ test('OPFS isolates media and proxies namespaces and supports CRUD + stats', asy
 
     await opfsDeleteBlob('media', 'clip:1');
     assert.equal(await opfsReadBlob('media', 'clip:1'), null);
+  });
+});
+
+test('failed OPFS replacement preserves the previously committed source file', async () => {
+  await withMockOpfs({}, async (controls) => {
+    assert.equal(await opfsWriteBlob('media', 'clip-preserve', new Blob(['original-source'])), true);
+
+    controls.failNextWrite = true;
+    assert.equal(await opfsWriteBlob('media', 'clip-preserve', new Blob(['replacement-source'])), false);
+
+    const preserved = await opfsReadBlob('media', 'clip-preserve');
+    assert.equal(await preserved?.text(), 'original-source');
+    assert.deepEqual(await opfsListKeys('media'), ['clip-preserve']);
+  });
+});
+
+test('failed first OPFS write removes only the newly created incomplete entry', async () => {
+  await withMockOpfs({}, async (controls) => {
+    controls.failNextWrite = true;
+    assert.equal(await opfsWriteBlob('media', 'clip-new', new Blob(['incomplete-source'])), false);
+    assert.equal(await opfsReadBlob('media', 'clip-new'), null);
+    assert.deepEqual(await opfsListKeys('media'), []);
   });
 });
 

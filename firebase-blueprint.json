@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "ProjectSummary": {
+      "title": "ProjectSummary",
+      "description": "Metadata and default settings for a Kapi-Studio editing project owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the project owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable project title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activeSequenceId": {
+          "type": "string",
+          "description": "ID of the currently active sequence.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:3"],
+          "description": "Active project aspect ratio."
+        },
+        "clipCount": {
+          "type": "number",
+          "description": "Total number of clips in the media library."
+        },
+        "totalDurationSec": {
+          "type": "number",
+          "description": "Active sequence total duration in seconds."
+        },
+        "driveFolderId": {
+          "type": "string",
+          "description": "Optional linked Google Drive folder ID.",
+          "maxLength": 200
+        },
+        "settings": {
+          "type": "object",
+          "description": "Project default canvas, color grade, and audio mix settings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the project record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the project record was last updated."
+        }
+      },
+      "required": ["ownerId", "name", "activeSequenceId", "aspectRatio", "clipCount", "totalDurationSec", "settings", "createdAt", "updatedAt"]
+    },
+    "ProjectSequenceDoc": {
+      "title": "ProjectSequenceDoc",
+      "description": "An independent timeline sequence (clips, audio tracks, and subtitles) belonging to a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:3"]
+        },
+        "targetResolution": {
+          "type": "string",
+          "enum": ["720p", "1080p", "4k", "vertical_1080p"]
+        },
+        "targetFps": {
+          "type": "number",
+          "enum": [24, 30, 60]
+        },
+        "timelineItems": {
+          "type": "array",
+          "description": "Bounded list of timeline segment entries."
+        },
+        "overlayItems": {
+          "type": "array",
+          "description": "Bounded list of V2 overlay layer entries (PiP, B-roll, lower thirds, stickers)."
+        },
+        "audioTracks": {
+          "type": "array",
+          "description": "Bounded list of audio track metadata entries."
+        },
+        "textLayers": {
+          "type": "array",
+          "description": "Bounded list of subtitle cue entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "name", "aspectRatio", "targetResolution", "targetFps", "timelineItems", "audioTracks", "textLayers", "createdAt", "updatedAt"]
+    },
+    "MediaMetaDoc": {
+      "title": "MediaMetaDoc",
+      "description": "Lightweight metadata for a media asset stored locally in IndexedDB or Google Drive.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "type": {
+          "type": "string",
+          "enum": ["video", "image", "audio"]
+        },
+        "duration": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:3"]
+        },
+        "orientation": {
+          "type": "string",
+          "enum": ["landscape", "portrait", "square"],
+          "description": "Derived or probed media orientation."
+        },
+        "fps": {
+          "type": "number",
+          "description": "Video frame rate (0..240)."
+        },
+        "hasAudio": {
+          "type": "boolean",
+          "description": "Whether the media clip contains an audio stream."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["opening", "main", "broll", "action", "climax", "ending", "unassigned"],
+          "description": "Editorial category assigned to the media clip."
+        },
+        "size": {
+          "type": "number"
+        },
+        "fileLastModified": {
+          "type": "number",
+          "description": "Optional source file modification timestamp in milliseconds."
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "driveFileId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tags": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "name", "type", "duration", "width", "height", "aspectRatio", "orientation", "fps", "hasAudio", "category", "size", "isFavorite", "tags", "updatedAt"]
+    },
+    "ExportRecordDoc": {
+      "title": "ExportRecordDoc",
+      "description": "Persistent history entry for a completed video export.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "resolutionLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:3"]
+        },
+        "fps": {
+          "type": "number"
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "driveWebViewLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "fileName", "resolutionLabel", "aspectRatio", "fps", "durationSec", "sizeBytes", "mimeType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectSummary" },
+      "description": "User-owned Kapi-Studio projects."
+    },
+    "/users/{userId}/projects/{projectId}/sequences/{sequenceId}": {
+      "schema": { "$ref": "#/entities/ProjectSequenceDoc" },
+      "description": "Timeline sequences scoped to a user project."
+    },
+    "/users/{userId}/projects/{projectId}/mediaMeta/{clipId}": {
+      "schema": { "$ref": "#/entities/MediaMetaDoc" },
+      "description": "Lightweight media metadata entries (no binary blobs)."
+    },
+    "/users/{userId}/projects/{projectId}/exports/{exportId}": {
+      "schema": { "$ref": "#/entities/ExportRecordDoc" },
+      "description": "History of exported renders for a user project."
+    }
+  }
+}

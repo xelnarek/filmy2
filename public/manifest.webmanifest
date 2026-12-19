@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Kapi-Studio — Studio Montażu Wideo i Zdjęć",
+  "short_name": "Kapi-Studio",
+  "description": "Instalowalne studio montażu wideo i zdjęć. Edytuj lokalnie, zapisuj projekty i pracuj offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#090A0C",
+  "theme_color": "#090A0C",
+  "orientation": "any",
+  "lang": "pl",
+  "categories": ["video", "photo", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

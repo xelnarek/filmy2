@@ -1,0 +1,227 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidAspect(ratio) {
+      return ratio in ['16:9', '9:16', '1:1', '4:3'];
+    }
+
+    function isValidResolution(res) {
+      return res in ['720p', '1080p', '4k', 'vertical_1080p'];
+    }
+
+    function isValidOrientation(orientation) {
+      return orientation in ['landscape', 'portrait', 'square'];
+    }
+
+    function isValidClipCategory(category) {
+      return category in ['opening', 'main', 'broll', 'action', 'climax', 'ending', 'unassigned'];
+    }
+
+    function isValidProject(data, userId) {
+      return data.ownerId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isValidId(data.activeSequenceId)
+        && isValidAspect(data.aspectRatio)
+        && data.clipCount is number && data.clipCount >= 0 && data.clipCount <= 2000
+        && data.totalDurationSec is number && data.totalDurationSec >= 0 && data.totalDurationSec <= 86400
+        && data.settings is map
+        && (!('driveFolderId' in data) || (data.driveFolderId is string && data.driveFolderId.size() <= 200))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSequence(data, userId, projectId) {
+      return data.ownerId == userId
+        && data.projectId == projectId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isValidAspect(data.aspectRatio)
+        && isValidResolution(data.targetResolution)
+        && data.targetFps in [24, 30, 60]
+        && data.timelineItems is list && data.timelineItems.size() <= 250
+        && (!('overlayItems' in data) || (data.overlayItems is list && data.overlayItems.size() <= 200))
+        && data.audioTracks is list && data.audioTracks.size() <= 50
+        && data.textLayers is list && data.textLayers.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMediaMeta(data, userId, projectId) {
+      return data.ownerId == userId
+        && data.projectId == projectId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.type in ['video', 'image', 'audio']
+        && data.duration is number && data.duration >= 0 && data.duration <= 86400
+        && data.width is number && data.width >= 0 && data.width <= 16384
+        && data.height is number && data.height >= 0 && data.height <= 16384
+        && isValidAspect(data.aspectRatio)
+        && isValidOrientation(data.orientation)
+        && data.fps is number && data.fps >= 0 && data.fps <= 240
+        && data.hasAudio is bool
+        && isValidClipCategory(data.category)
+        && data.size is number && data.size >= 0
+        && (!('fileLastModified' in data) || (data.fileLastModified is number && data.fileLastModified >= 0 && data.fileLastModified <= 99999999999999))
+        && data.isFavorite is bool
+        && (!('driveFileId' in data) || (data.driveFileId is string && data.driveFileId.size() <= 200))
+        && data.tags is list && data.tags.size() <= 20
+        && (data.tags.size() == 0 || (data.tags[0] is string && data.tags[0].size() <= 100))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExportRecord(data, userId, projectId) {
+      return data.ownerId == userId
+        && data.projectId == projectId
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.resolutionLabel is string && data.resolutionLabel.size() <= 80
+        && isValidAspect(data.aspectRatio)
+        && data.fps is number && data.fps >= 1 && data.fps <= 120
+        && data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 86400
+        && data.sizeBytes is number && data.sizeBytes >= 0
+        && data.mimeType is string && data.mimeType.size() <= 100
+        && (!('driveWebViewLink' in data) || (data.driveWebViewLink is string && data.driveWebViewLink.size() <= 500))
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isOwner(userId) && isValidId(projectId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerified()
+        && isOwner(userId)
+        && isValidId(projectId)
+        && incoming().keys().hasAll(['ownerId', 'name', 'activeSequenceId', 'aspectRatio', 'clipCount', 'totalDurationSec', 'settings', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'name', 'activeSequenceId', 'aspectRatio', 'clipCount', 'totalDurationSec', 'driveFolderId', 'settings', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isValidProject(incoming(), userId);
+
+      allow update: if isVerified()
+        && isOwner(userId)
+        && isValidId(projectId)
+        && isValidProject(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'activeSequenceId', 'aspectRatio', 'clipCount', 'totalDurationSec', 'driveFolderId', 'settings', 'updatedAt']);
+
+      allow delete: if isVerified() && isOwner(userId) && isValidId(projectId);
+
+      match /sequences/{sequenceId} {
+        allow get: if isOwner(userId) && isValidId(projectId) && isValidId(sequenceId);
+        // The parent path is already scoped to users/{request.auth.uid}.
+        // Allow owner-scoped listing of legacy documents which predate ownerId.
+        allow list: if isOwner(userId) && isValidId(projectId);
+
+        allow create: if isVerified()
+          && isOwner(userId)
+          && isValidId(projectId)
+          && isValidId(sequenceId)
+          && incoming().keys().hasAll(['ownerId', 'projectId', 'name', 'aspectRatio', 'targetResolution', 'targetFps', 'timelineItems', 'audioTracks', 'textLayers', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'projectId', 'name', 'aspectRatio', 'targetResolution', 'targetFps', 'timelineItems', 'overlayItems', 'audioTracks', 'textLayers', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isValidSequence(incoming(), userId, projectId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId)/projects/$(projectId));
+
+        allow update: if isVerified()
+          && isOwner(userId)
+          && isValidId(projectId)
+          && isValidId(sequenceId)
+          && isValidSequence(incoming(), userId, projectId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'aspectRatio', 'targetResolution', 'targetFps', 'timelineItems', 'overlayItems', 'audioTracks', 'textLayers', 'updatedAt']);
+
+        allow delete: if isVerified() && isOwner(userId) && isValidId(projectId) && isValidId(sequenceId);
+      }
+
+      match /mediaMeta/{clipId} {
+        allow get: if isOwner(userId) && isValidId(projectId) && isValidId(clipId);
+        // The parent path is already scoped to users/{request.auth.uid}.
+        // This allows the client to find and clean legacy ownerless media metadata.
+        allow list: if isOwner(userId) && isValidId(projectId);
+
+        allow create: if isVerified()
+          && isOwner(userId)
+          && isValidId(projectId)
+          && isValidId(clipId)
+          && incoming().keys().hasAll(['ownerId', 'projectId', 'name', 'type', 'duration', 'width', 'height', 'aspectRatio', 'orientation', 'fps', 'hasAudio', 'category', 'size', 'isFavorite', 'tags', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'projectId', 'name', 'type', 'duration', 'width', 'height', 'aspectRatio', 'orientation', 'fps', 'hasAudio', 'category', 'size', 'fileLastModified', 'isFavorite', 'driveFileId', 'tags', 'updatedAt'])
+          && incoming().updatedAt == request.time
+          && isValidMediaMeta(incoming(), userId, projectId)
+          && existsAfter(/databases/$(database)/documents/users/$(userId)/projects/$(projectId));
+
+        allow update: if isVerified()
+          && isOwner(userId)
+          && isValidId(projectId)
+          && isValidId(clipId)
+          && isValidMediaMeta(incoming(), userId, projectId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'duration', 'width', 'height', 'aspectRatio', 'orientation', 'fps', 'hasAudio', 'category', 'size', 'fileLastModified', 'isFavorite', 'driveFileId', 'tags', 'updatedAt']);
+
+        allow delete: if isVerified() && isOwner(userId) && isValidId(projectId) && isValidId(clipId);
+      }
+
+      match /exports/{exportId} {
+        allow get: if isOwner(userId) && isValidId(projectId) && isValidId(exportId);
+        // The parent path is already scoped to users/{request.auth.uid}.
+        allow list: if isOwner(userId) && isValidId(projectId);
+
+        allow create: if isVerified()
+          && isOwner(userId)
+          && isValidId(projectId)
+          && isValidId(exportId)
+          && incoming().keys().hasAll(['ownerId', 'projectId', 'fileName', 'resolutionLabel', 'aspectRatio', 'fps', 'durationSec', 'sizeBytes', 'mimeType', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'projectId', 'fileName', 'resolutionLabel', 'aspectRatio', 'fps', 'durationSec', 'sizeBytes', 'mimeType', 'driveWebViewLink', 'createdAt'])
+          && incoming().createdAt == request.time
+          && isValidExportRecord(incoming(), userId, projectId)
+          && exists(/databases/$(database)/documents/users/$(userId)/projects/$(projectId));
+
+        allow update: if isVerified()
+          && isOwner(userId)
+          && isValidId(projectId)
+          && isValidId(exportId)
+          && isValidExportRecord(incoming(), userId, projectId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['driveWebViewLink']);
+
+        allow delete: if isVerified() && isOwner(userId) && isValidId(projectId) && isValidId(exportId);
+      }
+    }
+  }
+}

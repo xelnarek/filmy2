@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import type { RequestHandler } from 'express';
 import path from 'path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import {
@@ -17,6 +18,19 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function getFirebaseWebApiKey(): string {
+  const configuredKey = process.env.FIREBASE_WEB_API_KEY?.trim();
+  if (configuredKey) return configuredKey;
+
+  try {
+    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    const config = JSON.parse(readFileSync(configPath, 'utf8')) as { apiKey?: unknown };
+    return typeof config.apiKey === 'string' ? config.apiKey.trim() : '';
+  } catch {
+    return '';
+  }
+}
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
@@ -113,7 +127,8 @@ function createCorsMiddleware(): RequestHandler {
 
   return (req, res, next) => {
     const origin = req.get('origin');
-    if (origin && !origins.has(origin)) {
+    const requestOrigin = `${req.protocol}://${req.get('host')}`;
+    if (origin && origin !== requestOrigin && !origins.has(origin)) {
       res.status(403).json({ error: 'Ta domena nie ma dostępu do API Kapi-Studio.' });
       return;
     }
@@ -193,7 +208,7 @@ function createFirebaseAuthMiddleware(): RequestHandler {
       return;
     }
 
-    const apiKey = process.env.FIREBASE_WEB_API_KEY?.trim();
+    const apiKey = getFirebaseWebApiKey();
     if (!apiKey) {
       res.status(503).json({
         error: 'Backend wymaga konfiguracji FIREBASE_WEB_API_KEY do weryfikacji kont użytkowników.'

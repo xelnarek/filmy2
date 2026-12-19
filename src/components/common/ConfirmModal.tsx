@@ -90,7 +90,7 @@ export function ConfirmModal({
             className={`px-4 rounded-xl text-xs font-bold cursor-pointer min-h-[42px] transition-colors ${
               destructive
                 ? 'bg-rose-600 hover:bg-rose-500 text-white'
-                : 'bg-[#00C2CB] hover:bg-[#2DD4DF] text-[#071618]'
+                : 'bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D]'
             }`}
           >
             {confirmLabel}

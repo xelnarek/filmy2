@@ -1,5 +1,14 @@
 const DEFAULT_API_BASE = '';
 
+async function getFirebaseIdToken(): Promise<string | null> {
+  try {
+    const { auth } = await import('../lib/firebase');
+    return auth.currentUser ? await auth.currentUser.getIdToken() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function normalizeApiBaseUrl(value: string | null | undefined): string {
   const raw = (value || '').trim();
   if (!raw) return DEFAULT_API_BASE;
@@ -47,6 +56,9 @@ export function resolveApiUrl(
   return new URL(normalizedPath, baseWithSlash).toString();
 }
 
-export function apiFetch(endpoint: string, init?: RequestInit): Promise<Response> {
-  return fetch(resolveApiUrl(endpoint), init);
+export async function apiFetch(endpoint: string, init?: RequestInit): Promise<Response> {
+  const headers = new Headers(init?.headers);
+  const token = await getFirebaseIdToken();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  return fetch(resolveApiUrl(endpoint), { ...init, headers });
 }

@@ -122,7 +122,7 @@ export function ResourceBrowser({
               aria-pressed={isActive}
               className={`relative h-[50px] px-0.5 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors min-w-0 ${
                 isActive
-                  ? 'text-[#2DD4DF]'
+                  ? 'text-[#F1D3A0]'
                   : 'text-[#94A0B2] hover:text-white hover:bg-white/[0.03]'
               }`}
             >
@@ -133,7 +133,7 @@ export function ResourceBrowser({
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0 inset-x-2 h-[2px] rounded-full bg-[#00C2CB]"
+                  className="absolute bottom-0 inset-x-2 h-[2px] rounded-full bg-[#C7A16B]"
                 />
               )}
             </button>
@@ -158,7 +158,7 @@ export function ResourceBrowser({
             <button
               type="button"
               onClick={onImportClick}
-              className="w-full min-h-[44px] lg:min-h-[40px] px-3 rounded-lg bg-[#00C2CB]/15 hover:bg-[#00C2CB]/25 border border-[#00C2CB]/40 text-[#2DD4DF] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="w-full min-h-[44px] lg:min-h-[40px] px-3 rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/40 text-[#F1D3A0] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <Plus className="w-4 h-4" />
               <span>Dodaj wideo, zdjęcie lub audio</span>
@@ -174,7 +174,7 @@ export function ResourceBrowser({
                     onChange={(e) => setMediaSearch(e.target.value)}
                     placeholder="Szukaj w mediach..."
                     aria-label="Szukaj w mediach projektu"
-                    className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white placeholder:text-[#7B8696] focus:border-[#00C2CB] focus:outline-none"
+                    className="w-full h-8 pl-8 pr-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-4 gap-1 text-[10.5px]">
@@ -192,7 +192,7 @@ export function ResourceBrowser({
                       onClick={() => setMediaTypeFilter(f.id)}
                       className={`h-7 rounded-md font-medium cursor-pointer transition-colors ${
                         mediaTypeFilter === f.id
-                          ? 'bg-[#00C2CB]/15 border border-[#00C2CB]/60 text-[#2DD4DF] font-semibold'
+                          ? 'bg-[#C7A16B]/15 border border-[#C7A16B]/60 text-[#F1D3A0] font-semibold'
                           : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                       }`}
                     >
@@ -219,7 +219,7 @@ export function ResourceBrowser({
                     type="button"
                     onClick={() => onAddClipToTimeline(clip)}
                     title={`Dodaj „${clip.name}” na oś czasu`}
-                    className="group text-left rounded-lg overflow-hidden bg-[#1b2025] border border-white/[0.06] hover:border-[#00C2CB]/70 transition-colors cursor-pointer"
+                    className="group text-left rounded-lg overflow-hidden bg-[#1b2025] border border-white/[0.06] hover:border-[#C7A16B]/70 transition-colors cursor-pointer"
                   >
                     <div className="relative aspect-video bg-[#0a0c0e] flex items-center justify-center overflow-hidden">
                       {clip.thumbnailUrl ? (
@@ -248,7 +248,7 @@ export function ResourceBrowser({
                     </div>
                     <div className="px-2 py-1.5 flex items-center justify-between gap-1">
                       <p className="text-[11px] font-medium text-[#F5F7FA] truncate">{clip.name}</p>
-                      <Plus className="w-3.5 h-3.5 text-[#00C2CB] shrink-0 opacity-75 group-hover:opacity-100" />
+                      <Plus className="w-3.5 h-3.5 text-[#C7A16B] shrink-0 opacity-75 group-hover:opacity-100" />
                     </div>
                   </button>
                 ))}

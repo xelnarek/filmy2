@@ -27,6 +27,10 @@ import {
   slugifyFileName
 } from '../../core/timelineEngine';
 import { ConfirmModal } from '../common/ConfirmModal';
+import {
+  clearWhisperModelCache,
+  getWhisperModelCacheStats
+} from '../../core/whisperClient';
 import { useStudioToast } from '../common/ToastContext';
 import {
   getBrowserStorageInfo,
@@ -118,6 +122,13 @@ export function SettingsView({
     totalBytes: 0
   });
   const [isClearingProxies, setIsClearingProxies] = useState(false);
+  const [whisperCacheStats, setWhisperCacheStats] = useState<{
+    available: boolean;
+    entryCount: number;
+    totalBytes: number | null;
+  }>({ available: typeof caches !== 'undefined', entryCount: 0, totalBytes: null });
+  const [isClearingWhisperCache, setIsClearingWhisperCache] = useState(false);
+  const [confirmWhisperCacheClear, setConfirmWhisperCacheClear] = useState(false);
 
   const proxyEnabled = isPreviewProxyEnabled(project.settings);
   const proxyTarget = getProxyTargetResolution();
@@ -137,6 +148,15 @@ export function SettingsView({
       void refreshProxyStats();
     });
   }, [refreshProxyStats]);
+
+  const refreshWhisperCacheStats = useCallback(async () => {
+    const stats = await getWhisperModelCacheStats();
+    setWhisperCacheStats(stats);
+  }, []);
+
+  useEffect(() => {
+    void refreshWhisperCacheStats();
+  }, [refreshWhisperCacheStats]);
 
   const refreshCloudProjects = useCallback(async () => {
     if (!cloudUser) {
@@ -198,6 +218,24 @@ export function SettingsView({
       );
     } finally {
       setIsRequestingPersistence(false);
+    }
+  };
+
+  const handleClearWhisperCache = async () => {
+    setConfirmWhisperCacheClear(false);
+    setIsClearingWhisperCache(true);
+    try {
+      await clearWhisperModelCache();
+      await refreshWhisperCacheStats();
+      const info = await getBrowserStorageInfo();
+      setBrowserStorageInfo(info);
+      toast.showSuccess('Wyczyszczono cache modelu AI. Projekty, materiały i napisy pozostały bez zmian.');
+    } catch (reason) {
+      toast.showError(
+        reason instanceof Error ? reason.message : 'Nie udało się wyczyścić pamięci modelu AI.'
+      );
+    } finally {
+      setIsClearingWhisperCache(false);
     }
   };
 
@@ -785,6 +823,31 @@ export function SettingsView({
             </button>
           </div>
 
+          <div className="flex flex-col gap-3 pt-3 border-t border-white/[0.06] sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-xs font-semibold text-white">Cache modelu AI (Whisper)</p>
+              <p className="text-[11px] text-[#A9B3C1] leading-relaxed">
+                To pobrane pliki modelu do transkrypcji, a nie napisy ani pliki wideo. Usunięcie
+                cache zwolni miejsce; przy następnej transkrypcji model zostanie pobrany ponownie.
+              </p>
+              <p className="text-[11px] font-mono tabular-nums text-[#7B8696]">
+                {!whisperCacheStats.available
+                  ? 'Cache Storage niedostępne'
+                  : whisperCacheStats.entryCount === 0
+                    ? 'Brak pobranych plików modelu'
+                    : `${whisperCacheStats.entryCount} plików · ${whisperCacheStats.totalBytes === null ? 'rozmiar niedostępny' : formatStorageBytes(whisperCacheStats.totalBytes)}`}
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={!whisperCacheStats.available || whisperCacheStats.entryCount === 0 || isClearingWhisperCache}
+              onClick={() => setConfirmWhisperCacheClear(true)}
+              className="min-h-[40px] shrink-0 rounded-xl bg-[#1b2025] hover:bg-[#232930] px-3.5 text-xs font-semibold text-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer whitespace-nowrap"
+            >
+              {isClearingWhisperCache ? 'Czyszczenie…' : 'Wyczyść cache AI'}
+            </button>
+          </div>
+
           <input
             ref={jsonInputRef}
             type="file"
@@ -847,6 +910,16 @@ export function SettingsView({
             toast.showSuccess('Utworzono czysty, pusty projekt.');
           }}
           onCancel={() => setConfirmMode(null)}
+        />
+
+        <ConfirmModal
+          isOpen={confirmWhisperCacheClear}
+          title="Wyczyścić cache modelu AI?"
+          message="Zostaną usunięte wyłącznie pobrane pliki modelu Whisper z pamięci przeglądarki. Projekty, materiały wideo/audio i wygenerowane napisy pozostaną bez zmian. Następna transkrypcja pobierze model ponownie."
+          confirmLabel="Wyczyść cache AI"
+          destructive
+          onCancel={() => setConfirmWhisperCacheClear(false)}
+          onConfirm={() => void handleClearWhisperCache()}
         />
 
         <ConfirmModal

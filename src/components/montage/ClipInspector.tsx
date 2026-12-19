@@ -4,6 +4,7 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   RotateCw,
   Trash2,
   Copy,
@@ -87,6 +88,29 @@ interface ClipInspectorProps {
   requestedSection?: 'basic' | 'comp' | 'fx' | null;
   requestedSectionKey?: number;
   onCollapsePanel?: () => void;
+}
+
+function InspectorAccordion({
+  title,
+  children,
+  defaultOpen = false
+}: {
+  title: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) {
+  return (
+    <details
+      open={defaultOpen}
+      className="group overflow-hidden rounded-xl border border-white/[0.07] bg-[#0a0c0e]/45"
+    >
+      <summary className="flex min-h-[42px] list-none cursor-pointer items-center justify-between gap-2 px-3 py-2 text-[11px] font-semibold text-[#D4DCE7] transition-colors hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden">
+        <span>{title}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-[#8490A2] transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="space-y-3 px-3 pb-3 pt-1 text-xs">{children}</div>
+    </details>
+  );
 }
 
 const TRANSITION_OPTIONS: Array<{ value: TransitionType; label: string }> = [
@@ -910,6 +934,7 @@ export function ClipInspector({
 
         {section === 'basic' ? (
           <div className="space-y-4">
+            <InspectorAccordion title="Czas i prędkość" defaultOpen>
             {/* Duration */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -1017,9 +1042,12 @@ export function ClipInspector({
               </div>
             )}
 
+            </InspectorAccordion>
+
             {/* Audio volume & Detach Audio (for video) */}
             {!isImage && selectedClip.hasAudio && (
-              <div className="space-y-2 pt-3 border-t border-white/[0.06]">
+              <InspectorAccordion title="Audio klipu">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[#A9B3C1] font-medium">Głośność klipu</span>
                   <button
@@ -1056,11 +1084,13 @@ export function ClipInspector({
                   </button>
                 )}
               </div>
+              </InspectorAccordion>
             )}
 
             {/* Fade In / Fade Out for video clips */}
             {!isImage && (
-              <div className="grid grid-cols-2 gap-2 pt-3 border-t border-white/[0.06]">
+              <InspectorAccordion title="Wygaszanie">
+              <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
                   <div className="flex justify-between text-[11px]">
                     <span className="text-[#A9B3C1]">Fade In</span>
@@ -1102,10 +1132,12 @@ export function ClipInspector({
                   />
                 </div>
               </div>
+              </InspectorAccordion>
             )}
 
             {/* Framing, Ken Burns & Rotation */}
-            <div className="space-y-2.5 pt-3 border-t border-white/[0.06]">
+            <InspectorAccordion title="Kadr i ruch">
+            <div className="space-y-2.5">
               <p className="text-[#A9B3C1] font-medium">Kadrowanie, ruch i obrót</p>
               <div className="grid grid-cols-3 gap-1.5">
                 {(['fit', 'fill', 'blur'] as FitMode[]).map((mode) => (
@@ -1289,6 +1321,7 @@ export function ClipInspector({
                 </button>
               </div>
             </div>
+            </InspectorAccordion>
 
             {/* Actions */}
             <div className="grid grid-cols-2 gap-1.5 pt-3 border-t border-white/[0.06]">

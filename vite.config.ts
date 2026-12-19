@@ -7,9 +7,14 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     // This repository is published at https://xelnarek.github.io/filmy2/.
-    // GitHub Pages therefore needs the repository subpath as the production base.
-    // Keep local development at / while producing correct production asset URLs.
-    base: process.env.GITHUB_ACTIONS === 'true' ? '/filmy2/' : '/',
+    // GitHub Pages therefore needs the repository subpath as the production base,
+    // while Node/Azure/Cloud Run and local development serve from root /.
+    base:
+      process.env.GITHUB_PAGES === 'true' ||
+      (process.env.GITHUB_ACTIONS === 'true' &&
+        process.env.GITHUB_WORKFLOW === 'Deploy static content to Pages')
+        ? '/filmy2/'
+        : '/',
     plugins: [
       react(),
       tailwindcss(),

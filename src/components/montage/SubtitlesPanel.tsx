@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { apiFetch } from '../../core/apiClient';
 import {
   Sparkles,
   Plus,
@@ -146,7 +147,7 @@ export function SubtitlesPanel({
 
   useEffect(() => {
     let active = true;
-    fetch('/api/capabilities')
+    apiFetch('/api/capabilities')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data) setAiAvailable(Boolean(data.aiSubtitles));

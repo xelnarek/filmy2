@@ -7,7 +7,7 @@ GitHub Pages serves the static editor only. It cannot execute `server.ts` or the
 Use Secret Manager; do not put the Gemini key in GitHub variables, the Docker image, or any `VITE_*` value.
 
 ```bash
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com secretmanager.googleapis.com identitytoolkit.googleapis.com
 printf '%s' "$GEMINI_API_KEY" | gcloud secrets create kapi-studio-gemini-key --data-file=-
 ```
 
@@ -63,7 +63,7 @@ In GitHub, open **Settings → Secrets and variables → Actions → Variables**
 
 The Pages workflow injects `VITE_API_BASE_URL` during the production build. Push to `main` or manually run the Pages workflow to publish the frontend against the backend. A blank variable intentionally keeps same-origin `/api` routing for local Express deployments.
 
-The Cloud Run URL must be included in the Firebase Authentication authorized domains only when that host itself is used for Firebase sign-in. The Pages origin `xelnarek.github.io` must remain authorized for the public frontend.
+The Cloud Run URL must be included in the Firebase Authentication authorized domains only when that host itself is used for Firebase sign-in. The Pages origin `xelnarek.github.io` must remain authorized for the public frontend. When developing the frontend locally against the remote backend, add `http://localhost:5173` to `ALLOWED_ORIGINS` as a second comma-separated origin.
 
 ## 5. Verify the service
 

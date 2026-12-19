@@ -454,7 +454,7 @@ export function GoogleDriveModal({
       >
         <header className="flex shrink-0 items-center justify-between border-b border-white/[0.06] px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#00C2CB]/15 text-[#2DD4DF]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C7A16B]/15 text-[#F1D3A0]">
               <Cloud className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -477,12 +477,12 @@ export function GoogleDriveModal({
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5 custom-scrollbar">
           {isCheckingAuth ? (
             <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-              <LoaderCircle className="h-7 w-7 animate-spin text-[#00C2CB]" />
+              <LoaderCircle className="h-7 w-7 animate-spin text-[#C7A16B]" />
               <p className="text-xs text-[#A9B3C1]">Sprawdzanie połączenia z Google...</p>
             </div>
           ) : needsAuth ? (
             <section className="rounded-xl border border-white/[0.06] bg-[#0a0c0e] p-6 text-center space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1b2025] text-[#2DD4DF]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1b2025] text-[#F1D3A0]">
                 <Cloud className="h-6 w-6" />
               </div>
               <div className="space-y-1.5 max-w-md mx-auto">
@@ -529,7 +529,7 @@ export function GoogleDriveModal({
                         className="h-9 w-9 shrink-0 rounded-full object-cover border border-white/15"
                       />
                     ) : (
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00C2CB]/15 text-[#2DD4DF]">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#C7A16B]/15 text-[#F1D3A0]">
                         <ShieldCheck className="h-4 w-4" />
                       </div>
                     )}
@@ -559,7 +559,7 @@ export function GoogleDriveModal({
                   onClick={() => setSectionTab('projects')}
                   className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
                     sectionTab === 'projects'
-                      ? 'bg-[#00C2CB] text-[#071618]'
+                      ? 'bg-[#C7A16B] text-[#1C160D]'
                       : 'text-[#A9B3C1] hover:text-white'
                   }`}
                 >
@@ -570,7 +570,7 @@ export function GoogleDriveModal({
                   onClick={() => setSectionTab('media')}
                   className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
                     sectionTab === 'media'
-                      ? 'bg-[#00C2CB] text-[#071618]'
+                      ? 'bg-[#C7A16B] text-[#1C160D]'
                       : 'text-[#A9B3C1] hover:text-white'
                   }`}
                 >
@@ -582,7 +582,7 @@ export function GoogleDriveModal({
                 <>
                   <section className="space-y-3 rounded-xl border border-white/[0.06] bg-[#0a0c0e] p-4">
                     <div className="flex items-start gap-3">
-                      <UploadCloud className="mt-0.5 h-5 w-5 shrink-0 text-[#2DD4DF]" />
+                      <UploadCloud className="mt-0.5 h-5 w-5 shrink-0 text-[#F1D3A0]" />
                       <div className="min-w-0 flex-1">
                         <h3 className="text-sm font-semibold text-white">Zapisz bieżący projekt</h3>
                         <p className="mt-1 text-xs leading-relaxed text-[#A9B3C1]">
@@ -597,7 +597,7 @@ export function GoogleDriveModal({
                       type="button"
                       onClick={() => void handleSaveClick()}
                       disabled={isBusy}
-                      className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#00C2CB] px-4 text-xs font-bold text-[#071618] hover:bg-[#2DD4DF] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                      className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#C7A16B] px-4 text-xs font-bold text-[#1C160D] hover:bg-[#F1D3A0] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                     >
                       {busy === 'save' ? (
                         <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -611,7 +611,7 @@ export function GoogleDriveModal({
                   <section className="space-y-3 rounded-xl border border-white/[0.06] bg-[#0a0c0e] p-4">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <FolderOpen className="h-4 w-4 text-[#2DD4DF]" />
+                        <FolderOpen className="h-4 w-4 text-[#F1D3A0]" />
                         <h3 className="text-sm font-semibold text-white">Zapisane projekty</h3>
                       </div>
                       <button
@@ -653,7 +653,7 @@ export function GoogleDriveModal({
                             aria-pressed={selectedProjectId === entry.id}
                             className={`w-full rounded-lg border px-3 py-2.5 text-left transition-colors cursor-pointer ${
                               selectedProjectId === entry.id
-                                ? 'border-[#00C2CB]/70 bg-[#00C2CB]/10'
+                                ? 'border-[#C7A16B]/70 bg-[#C7A16B]/10'
                                 : 'border-white/[0.06] bg-[#121518] hover:bg-[#1b2025]'
                             }`}
                           >
@@ -673,7 +673,7 @@ export function GoogleDriveModal({
                         type="button"
                         onClick={() => void handleLoadProject()}
                         disabled={!selectedProjectId || isBusy}
-                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-[#00C2CB]/40 bg-[#00C2CB]/10 px-4 text-xs font-semibold text-white hover:bg-[#00C2CB]/20 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                        className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-[#C7A16B]/40 bg-[#C7A16B]/10 px-4 text-xs font-semibold text-white hover:bg-[#C7A16B]/20 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                       >
                         {busy === 'load' ? (
                           <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -709,7 +709,7 @@ export function GoogleDriveModal({
                         onChange={(e) => setMediaSearch(e.target.value)}
                         placeholder="Szukaj wideo, zdjęć lub audio na Dysku..."
                         aria-label="Szukaj plików na Dysku Google"
-                        className="h-9 w-full rounded-lg border border-white/[0.06] bg-[#121518] pl-9 pr-3 text-xs text-white placeholder:text-[#7B8696] focus:border-[#00C2CB] focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-white/[0.06] bg-[#121518] pl-9 pr-3 text-xs text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
                       />
                     </div>
                     <button
@@ -783,7 +783,7 @@ export function GoogleDriveModal({
                               type="button"
                               onClick={() => void handleImportDriveMedia(file)}
                               disabled={isBusy}
-                              className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#00C2CB] px-3 text-xs font-bold text-[#071618] hover:bg-[#2DD4DF] disabled:opacity-50 cursor-pointer"
+                              className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#C7A16B] px-3 text-xs font-bold text-[#1C160D] hover:bg-[#F1D3A0] disabled:opacity-50 cursor-pointer"
                             >
                               {isImportingThis ? (
                                 <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -826,7 +826,7 @@ export function GoogleDriveModal({
           {notice && (
             <p
               role="status"
-              className="rounded-lg border border-[#00C2CB]/20 bg-[#00C2CB]/[0.07] p-3 text-xs text-[#2DD4DF]"
+              className="rounded-lg border border-[#C7A16B]/20 bg-[#C7A16B]/[0.07] p-3 text-xs text-[#F1D3A0]"
             >
               {notice}
             </p>

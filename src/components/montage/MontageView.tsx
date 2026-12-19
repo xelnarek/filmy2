@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
-import { X } from 'lucide-react';
+import { Blend, Copy, Maximize, Palette, Trash2, Wand2, X } from 'lucide-react';
 import type {
   AspectRatioMode,
   AudioTrackItem,
@@ -1396,6 +1396,50 @@ export function MontageView({
     if (!isDesktop) setMobileSheet(tab);
   };
 
+  const openMobileSheet = (sheet: Exclude<MobileCapCutSheet, null>) => {
+    if (
+      sheet === 'media' ||
+      sheet === 'overlays' ||
+      sheet === 'subtitles' ||
+      sheet === 'audio' ||
+      sheet === 'color'
+    ) {
+      setResourceTab(sheet);
+    }
+    setMobileSheet((current) => (current === sheet ? null : sheet));
+    if (sheet === 'inspector') {
+      setRequestedInspectorSection('basic');
+      setRequestedInspectorKey((key) => key + 1);
+    }
+  };
+
+  const openMobileInspectorSection = (section: 'basic' | 'comp' | 'fx') => {
+    if (mobileSheet === 'inspector' && requestedInspectorSection === section) {
+      setMobileSheet(null);
+      return;
+    }
+    setRequestedInspectorSection(section);
+    setRequestedInspectorKey((key) => key + 1);
+    setMobileSheet('inspector');
+  };
+
+  const duplicateMobileSelection = () => {
+    if (selectedOverlayId) onDuplicateOverlayItem(selectedOverlayId);
+    else if (selectedItemId) onDuplicateTimelineItem(selectedItemId);
+    setMobileSheet(null);
+  };
+
+  const deleteMobileSelection = () => {
+    if (selectedOverlayId) {
+      onRemoveOverlayItem(selectedOverlayId);
+      setSelectedOverlayId(null);
+    } else if (selectedItemId) {
+      onDeleteTimelineItem(selectedItemId);
+    }
+    setMobileClipBarActive(false);
+    setMobileSheet(null);
+  };
+
   const handleDetachAudioFromSelected = useCallback(() => {
     if (!selectedItem || !selectedClip || selectedClip.type !== 'video' || !selectedClip.hasAudio || !selectedClip.objectUrl) {
       toast.showInfo('Zaznacz klip wideo z dźwiękiem na osi V1.');
@@ -1448,6 +1492,7 @@ export function MontageView({
       onApplyCardTemplate={handleApplyCardTemplate}
       onSelectOverlay={(id) => {
         setSelectedOverlayId(id);
+        if (!isDesktop) setMobileClipBarActive(true);
         const found = (project.overlayItems || []).find((ov) => ov.id === id);
         if (found) handleSeek(found.timelineStart);
       }}
@@ -1751,7 +1796,10 @@ export function MontageView({
                 onUpdateSubtitleTransform={handleUpdateSubtitleTransform}
                 onUpdateOverlayPosition={handleUpdateOverlayPosition}
                 onUpdateOverlayTransform={handleUpdateOverlayTransform}
-                onSelectOverlay={(id) => setSelectedOverlayId(id)}
+                onSelectOverlay={(id) => {
+        setSelectedOverlayId(id);
+        if (!isDesktop) setMobileClipBarActive(true);
+      }}
                 eyedropperActive={eyedropperActive}
                 onSampleChromaColor={handleSampleChromaColor}
                 editingMask={editingMask}
@@ -1835,7 +1883,10 @@ export function MontageView({
                 onUpdateSubtitleTransform={handleUpdateSubtitleTransform}
                 onUpdateOverlayPosition={handleUpdateOverlayPosition}
                 onUpdateOverlayTransform={handleUpdateOverlayTransform}
-                onSelectOverlay={(id) => setSelectedOverlayId(id)}
+                onSelectOverlay={(id) => {
+                  setSelectedOverlayId(id);
+                  if (!isDesktop) setMobileClipBarActive(true);
+                }}
                 eyedropperActive={eyedropperActive}
                 onSampleChromaColor={handleSampleChromaColor}
                 editingMask={editingMask}
@@ -1866,6 +1917,7 @@ export function MontageView({
                     {mobileSheet === 'audio' && 'Dźwięk i muzyka'}
                     {mobileSheet === 'color' && 'Kolor i filtry'}
                     {mobileSheet === 'format' && 'Format i kadrowanie'}
+                    {mobileSheet === 'more' && 'Więcej narzędzi'}
                   </span>
                 </div>
                 <button
@@ -1879,6 +1931,101 @@ export function MontageView({
               </div>
               <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-2.5">
                 {mobileSheet === 'inspector' && sharedInspector}
+                {mobileSheet === 'more' && (
+                  <div className="space-y-3 p-1">
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openMobileSheet('color')}
+                        className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
+                      >
+                        <Palette className="w-5 h-5 text-[#2DD4DF]" />
+                        <span className="text-[11px] font-medium">Kolor</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openMobileSheet('format')}
+                        className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
+                      >
+                        <Maximize className="w-5 h-5 text-[#2DD4DF]" />
+                        <span className="text-[11px] font-medium">Format</span>
+                      </button>
+                      {onOpenTemplates && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileSheet(null);
+                            onOpenTemplates();
+                          }}
+                          className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
+                        >
+                          <Wand2 className="w-5 h-5 text-[#2DD4DF]" />
+                          <span className="text-[11px] font-medium">Szablony</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {selectedItem && (
+                      <div className="space-y-2 border-t border-white/[0.06] pt-3">
+                        <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7B8696]">
+                          Zaznaczony klip
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openMobileInspectorSection('comp')}
+                            className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
+                          >
+                            <Blend className="w-4 h-4 text-[#2DD4DF]" />
+                            Kompozycja i maska
+                          </button>
+                          <button
+                            type="button"
+                            onClick={duplicateMobileSelection}
+                            className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
+                          >
+                            <Copy className="w-4 h-4 text-[#2DD4DF]" />
+                            Duplikuj
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={deleteMobileSelection}
+                          className="min-h-[42px] w-full rounded-xl border border-rose-500/20 bg-rose-500/[0.08] hover:bg-rose-500/[0.14] flex items-center justify-center gap-2 text-xs font-semibold text-rose-300 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          Usuń zaznaczony klip
+                        </button>
+                      </div>
+                    )}
+
+                    {selectedOverlay && (
+                      <div className="space-y-2 border-t border-white/[0.06] pt-3">
+                        <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7B8696]">
+                          Zaznaczona nakładka
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={duplicateMobileSelection}
+                            className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
+                          >
+                            <Copy className="w-4 h-4 text-[#2DD4DF]" />
+                            Duplikuj
+                          </button>
+                          <button
+                            type="button"
+                            onClick={deleteMobileSelection}
+                            className="min-h-[44px] rounded-xl border border-rose-500/20 bg-rose-500/[0.08] hover:bg-rose-500/[0.14] flex items-center justify-center gap-2 text-xs font-semibold text-rose-300 cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                            Usuń
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
                 {mobileSheet === 'format' && (
                   <div className="space-y-4 p-1.5 text-xs">
                     <div className="space-y-1.5">
@@ -1981,7 +2128,15 @@ export function MontageView({
 
           {/* CapCut-Style Fixed Bottom Contextual Toolbar */}
           <MobileCapCutBar
-            hasSelectedClip={Boolean(mobileClipBarActive && (selectedItem || selectedOverlay))}
+            selectionKind={
+              mobileClipBarActive
+                ? selectedOverlay
+                  ? 'overlay'
+                  : selectedItem
+                    ? 'clip'
+                    : null
+                : null
+            }
             activeSheet={mobileSheet}
             activeInspectorSection={requestedInspectorSection || 'basic'}
             onDeselectClip={() => {
@@ -1993,50 +2148,9 @@ export function MontageView({
               setMobileSheet(null);
               onOpenSmartMontage?.();
             }}
-            onOpenSheet={(sheet) => {
-              if (mobileSheet === sheet) {
-                setMobileSheet(null);
-                return;
-              }
-              if (
-                sheet === 'media' ||
-                sheet === 'overlays' ||
-                sheet === 'subtitles' ||
-                sheet === 'audio' ||
-                sheet === 'color'
-              ) {
-                setResourceTab(sheet);
-              }
-              setMobileSheet(sheet);
-              if (sheet === 'inspector') {
-                setRequestedInspectorSection('basic');
-                setRequestedInspectorKey((k) => k + 1);
-              }
-            }}
-            onOpenInspectorSection={(section) => {
-              if (mobileSheet === 'inspector' && requestedInspectorSection === section) {
-                setMobileSheet(null);
-                return;
-              }
-              setRequestedInspectorSection(section);
-              setRequestedInspectorKey((k) => k + 1);
-              setMobileSheet('inspector');
-            }}
+            onOpenSheet={openMobileSheet}
+            onOpenInspectorSection={openMobileInspectorSection}
             onSplitAtPlayhead={handleSplitAtPlayhead}
-            onDuplicateSelected={() => {
-              if (selectedOverlayId) onDuplicateOverlayItem(selectedOverlayId);
-              else if (selectedItemId) onDuplicateTimelineItem(selectedItemId);
-            }}
-            onDeleteSelected={() => {
-              if (selectedOverlayId) {
-                onRemoveOverlayItem(selectedOverlayId);
-                setSelectedOverlayId(null);
-              } else if (selectedItemId) {
-                onDeleteTimelineItem(selectedItemId);
-              }
-              setMobileClipBarActive(false);
-              setMobileSheet(null);
-            }}
           />
         </div>
       )}

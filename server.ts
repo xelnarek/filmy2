@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
+import type { RequestHandler } from 'express';
 import path from 'path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import {
@@ -16,6 +18,19 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function getFirebaseWebApiKey(): string {
+  const configuredKey = process.env.FIREBASE_WEB_API_KEY?.trim();
+  if (configuredKey) return configuredKey;
+
+  try {
+    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    const config = JSON.parse(readFileSync(configPath, 'utf8')) as { apiKey?: unknown };
+    return typeof config.apiKey === 'string' ? config.apiKey.trim() : '';
+  } catch {
+    return '';
+  }
+}
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
@@ -94,11 +109,205 @@ function parseJsonArrayOutput(rawJson: string): unknown {
   }
 }
 
+
+function createCorsMiddleware(): RequestHandler {
+  const defaultOrigins = [
+    'https://xelnarek.github.io',
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+  ];
+  const origins = new Set(
+    (process.env.ALLOWED_ORIGINS || defaultOrigins.join(','))
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  );
+
+  return (req, res, next) => {
+    const origin = req.get('origin');
+    const requestOrigin = `${req.protocol}://${req.get('host')}`;
+    if (origin && origin !== requestOrigin && !origins.has(origin)) {
+      res.status(403).json({ error: 'Ta domena nie ma dostępu do API Kapi-Studio.' });
+      return;
+    }
+
+    if (origin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.setHeader('Access-Control-Max-Age', '600');
+    }
+
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  };
+}
+
+function createRateLimiter(
+  scope: string,
+  maxRequests: number,
+  windowMs: number
+): RequestHandler {
+  const buckets = new Map<string, { count: number; resetAt: number }>();
+
+  return (req, res, next) => {
+    const now = Date.now();
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    const key = `${scope}:${clientIp}`;
+    let bucket = buckets.get(key);
+
+    if (!bucket || bucket.resetAt <= now) {
+      bucket = { count: 0, resetAt: now + windowMs };
+      buckets.set(key, bucket);
+    }
+
+    if (bucket.count >= maxRequests) {
+      const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retryAfter));
+      res.setHeader('RateLimit-Limit', String(maxRequests));
+      res.setHeader('RateLimit-Remaining', '0');
+      res.setHeader('RateLimit-Reset', String(Math.ceil(bucket.resetAt / 1000)));
+      res.status(429).json({
+        error: 'Osiągnięto tymczasowy limit użycia AI. Odczekaj chwilę i spróbuj ponownie.',
+        retryAfterSec: retryAfter
+      });
+      return;
+    }
+
+    bucket.count += 1;
+    res.setHeader('RateLimit-Limit', String(maxRequests));
+    res.setHeader('RateLimit-Remaining', String(Math.max(0, maxRequests - bucket.count)));
+    res.setHeader('RateLimit-Reset', String(Math.ceil(bucket.resetAt / 1000)));
+
+    // Prevent abandoned IP keys from growing forever on long-lived instances.
+    if (buckets.size > 5000) {
+      for (const [candidate, value] of buckets) {
+        if (value.resetAt <= now) buckets.delete(candidate);
+      }
+    }
+    next();
+  };
+}
+
+
+function createFirebaseAuthMiddleware(): RequestHandler {
+  const required =
+    process.env.REQUIRE_FIREBASE_AUTH === 'true' ||
+    (isProduction && process.env.REQUIRE_FIREBASE_AUTH !== 'false');
+  const verifiedTokenCache = new Map<string, { expiresAt: number }>();
+
+  return (req, res, next) => {
+    if (!required) {
+      next();
+      return;
+    }
+
+    const apiKey = getFirebaseWebApiKey();
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'Backend wymaga konfiguracji FIREBASE_WEB_API_KEY do weryfikacji kont użytkowników.'
+      });
+      return;
+    }
+
+    const authorization = req.get('authorization') || '';
+    const match = authorization.match(/^Bearer\s+(.+)$/i);
+    const token = match?.[1]?.trim() || '';
+    if (!token || token.length > 8192) {
+      res.status(401).json({
+        error: 'Zaloguj się przez konto Google w aplikacji, aby korzystać z chmurowych funkcji AI.'
+      });
+      return;
+    }
+
+    const now = Date.now();
+    const cached = verifiedTokenCache.get(token);
+    if (cached && cached.expiresAt > now) {
+      next();
+      return;
+    }
+    if (cached) verifiedTokenCache.delete(token);
+
+    void (async () => {
+      const response = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: token })
+        }
+      );
+
+      if (!response.ok) {
+        res.status(401).json({
+          error: 'Sesja logowania wygasła lub jest nieprawidłowa. Zaloguj się ponownie przez konto Google.'
+        });
+        return;
+      }
+
+      const payload = (await response.json()) as {
+        users?: Array<{ localId?: string; emailVerified?: boolean; disabled?: boolean }>;
+      };
+      const user = payload.users?.[0];
+      if (!user?.localId || user.disabled || user.emailVerified !== true) {
+        res.status(403).json({
+          error: 'Do korzystania z chmurowego AI wymagane jest aktywne, zweryfikowane konto Google.'
+        });
+        return;
+      }
+
+      verifiedTokenCache.set(token, { expiresAt: now + 5 * 60 * 1000 });
+      if (verifiedTokenCache.size > 3000) {
+        for (const [cachedToken, value] of verifiedTokenCache) {
+          if (value.expiresAt <= now) verifiedTokenCache.delete(cachedToken);
+        }
+      }
+      next();
+    })().catch(() => {
+      if (!res.headersSent) {
+        res.status(503).json({
+          error: 'Nie udało się potwierdzić sesji Firebase. Sprawdź połączenie i spróbuj ponownie.'
+        });
+      }
+    });
+  };
+}
+
+function jsonBodyWithLimit(limit: string): RequestHandler {
+  const parser = express.json({ limit });
+  return (req, res, next) => {
+    parser(req, res, (error?: unknown) => {
+      if (!error) {
+        next();
+        return;
+      }
+
+      const details = error as { type?: string; status?: number };
+      if (details?.type === 'entity.too.large') {
+        res.status(413).json({ error: 'Żądanie jest zbyt duże. Podziel materiał na mniejsze fragmenty.' });
+        return;
+      }
+      if (details?.status === 400) {
+        res.status(400).json({ error: 'Nieprawidłowy format danych JSON.' });
+        return;
+      }
+      next(error);
+    });
+  };
+}
+
 async function createServer() {
   const app = express();
-  app.set('trust proxy', true);
+  // Cloud Run terminates TLS in front of one trusted proxy hop.
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
-  app.use(express.json({ limit: '200mb' }));
+  app.use('/api', createCorsMiddleware());
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
@@ -116,7 +325,12 @@ async function createServer() {
     });
   });
 
-  app.post('/api/tts/generate', async (req, res) => {
+  app.post(
+    '/api/tts/generate',
+    createRateLimiter('tts', 20, 10 * 60 * 1000),
+    createFirebaseAuthMiddleware(),
+    jsonBodyWithLimit('16kb'),
+    async (req, res) => {
     try {
       if (!process.env.GEMINI_API_KEY) {
         res.status(500).json({
@@ -196,7 +410,12 @@ async function createServer() {
     }
   });
 
-  app.post('/api/transcribe-subtitles', async (req, res) => {
+  app.post(
+    '/api/transcribe-subtitles',
+    createRateLimiter('transcription', 40, 10 * 60 * 1000),
+    createFirebaseAuthMiddleware(),
+    jsonBodyWithLimit('48mb'),
+    async (req, res) => {
     try {
       if (!process.env.GEMINI_API_KEY) {
         res.status(500).json({
@@ -220,22 +439,56 @@ async function createServer() {
         return;
       }
 
-      const safeMime =
-        typeof mimeType === 'string' && mimeType.startsWith('audio/') ? mimeType : 'audio/wav';
-      const maxDur =
-        typeof totalDurationSec === 'number' && Number.isFinite(totalDurationSec) && totalDurationSec > 0
+      if (audioBase64.length > 40 * 1024 * 1024) {
+        res.status(413).json({
+          error: 'Fragment audio jest zbyt duży. Skróć materiał lub użyj mniejszych fragmentów transkrypcji.'
+        });
+        return;
+      }
+
+      const requestedDuration =
+        typeof totalDurationSec === 'number' && Number.isFinite(totalDurationSec)
           ? totalDurationSec
-          : 600;
+          : 0;
+      if (requestedDuration <= 0 || requestedDuration > 240) {
+        res.status(400).json({
+          error: 'Nieprawidłowa długość fragmentu audio (maksymalnie 240 sekund na żądanie).'
+        });
+        return;
+      }
+
+      const allowedAudioMimes = new Set([
+        'audio/wav',
+        'audio/x-wav',
+        'audio/mpeg',
+        'audio/mp4',
+        'audio/aac',
+        'audio/webm',
+        'audio/ogg',
+        'audio/flac'
+      ]);
+      const requestedMime = typeof mimeType === 'string' ? mimeType.split(';')[0].trim().toLowerCase() : '';
+      const safeMime = allowedAudioMimes.has(requestedMime) ? requestedMime : 'audio/wav';
+      const maxDur = requestedDuration;
       const validSpeechWindows = Array.isArray(speechWindows)
-        ? speechWindows.filter(
-            (w) =>
-              w &&
-              typeof w.startSec === 'number' &&
-              typeof w.endSec === 'number' &&
-              Number.isFinite(w.startSec) &&
-              Number.isFinite(w.endSec) &&
-              w.endSec > w.startSec
-          )
+        ? speechWindows
+            .slice(0, 120)
+            .filter(
+              (w) =>
+                w &&
+                typeof w.startSec === 'number' &&
+                typeof w.endSec === 'number' &&
+                Number.isFinite(w.startSec) &&
+                Number.isFinite(w.endSec) &&
+                w.endSec > w.startSec &&
+                w.endSec > 0 &&
+                w.startSec < maxDur
+            )
+            .map((w) => ({
+              startSec: Math.max(0, w.startSec),
+              endSec: Math.min(maxDur, w.endSec)
+            }))
+            .filter((w) => w.endSec > w.startSec)
         : [];
 
       // 1. Primary verbatim Polish speech transcription using gemini-3.5-transcribe (v1beta)
@@ -399,7 +652,12 @@ async function createServer() {
     }
   });
 
-  app.post('/api/smart-montage', async (req, res) => {
+  app.post(
+    '/api/smart-montage',
+    createRateLimiter('smart-montage', 8, 10 * 60 * 1000),
+    createFirebaseAuthMiddleware(),
+    jsonBodyWithLimit('32mb'),
+    async (req, res) => {
     try {
       if (!process.env.GEMINI_API_KEY) {
         res.status(500).json({
@@ -444,6 +702,12 @@ async function createServer() {
       };
 
       const rawClips = Array.isArray(body?.clips) ? body.clips : [];
+      if (rawClips.length > 80) {
+        res.status(400).json({
+          error: 'Automatyczny montaż obsługuje maksymalnie 80 źródłowych klipów w jednym przebiegu.'
+        });
+        return;
+      }
       const validClips = rawClips.filter(
         (c) =>
           c &&

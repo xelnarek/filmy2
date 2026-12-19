@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { apiFetch } from '../../core/apiClient';
 import {
   Wand2,
   X,
@@ -260,7 +261,7 @@ export function SmartMontageModal({
     setErrorMsg('');
 
     let active = true;
-    fetch('/api/capabilities')
+    apiFetch('/api/capabilities')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active) return;
@@ -523,7 +524,7 @@ export function SmartMontageModal({
       if (controller.signal.aborted) return;
 
       setBusyLabel('Chmura Gemini analizuje kompozycję i plan montażu…');
-      const res = await fetch('/api/smart-montage', {
+      const res = await apiFetch('/api/smart-montage', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,

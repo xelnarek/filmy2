@@ -117,3 +117,10 @@ test('describeGeminiFallbackErrorPl maps rate limit, missing backend, and generi
   assert.equal(describeGeminiFallbackErrorPl(404, 'Not Found').code, 'no_backend');
   assert.equal(describeGeminiFallbackErrorPl(500, 'Network down').code, 'api_error');
 });
+
+
+test('describeGeminiFallbackErrorPl explains that cloud montage requires a verified Google sign-in', () => {
+  const res = describeGeminiFallbackErrorPl(401, 'Zaloguj się przez konto Google w aplikacji.');
+  assert.equal(res.code, 'api_error');
+  assert.match(res.message, /zaloguj się/i);
+});

@@ -49,6 +49,28 @@ jobs:
         run: npm run build
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+
+      - name: Build Cloud Run container
+        run: docker build --tag kapi-studio-api:ci .
+
+      - name: Smoke-test Cloud Run container
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --name kapi-studio-api-smoke --publish 8080:8080 \
+            --env GEMINI_API_KEY=ci-smoke-test kapi-studio-api:ci
+          cleanup() { docker rm --force kapi-studio-api-smoke >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --show-error --fail http://127.0.0.1:8080/api/health; then
+              echo
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs kapi-studio-api-smoke
+          exit 1
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

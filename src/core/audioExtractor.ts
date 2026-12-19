@@ -1,3 +1,4 @@
+import { apiFetch } from './apiClient';
 import type { OverlayItem, ProjectState, SubtitleStyle, TextLayer } from '../types/project';
 import { getSoloAudioTrackIds, getSubtitleStylePalette, roundTime } from './timelineEngine.ts';
 import {
@@ -577,7 +578,7 @@ export async function transcribeProjectSubtitles(
         : 'Rozpoznaję polską mowę i synchronizuję czasy…'
     );
 
-    const res = await fetch('/api/transcribe-subtitles', {
+    const res = await apiFetch('/api/transcribe-subtitles', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal,

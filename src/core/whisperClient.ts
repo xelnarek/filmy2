@@ -16,6 +16,67 @@ export const WHISPER_ESTIMATED_STORAGE_BYTES: Record<
   local_cpu: 280 * 1024 * 1024 // Whisper Small WASM weights + cache overhead
 };
 
+export interface WhisperModelCacheStats {
+  available: boolean;
+  entryCount: number;
+  totalBytes: number | null;
+}
+
+/**
+ * Reads Cache Storage metadata only. It never downloads or materializes model
+ * files, so the settings screen can report cache usage without a large RAM spike.
+ */
+export async function getWhisperModelCacheStats(): Promise<WhisperModelCacheStats> {
+  if (typeof caches === 'undefined') {
+    return { available: false, entryCount: 0, totalBytes: null };
+  }
+
+  try {
+    const cacheNames = await caches.keys();
+    if (!cacheNames.includes('transformers-cache')) {
+      return { available: true, entryCount: 0, totalBytes: 0 };
+    }
+
+    const cache = await caches.open('transformers-cache');
+    const requests = await cache.keys();
+    if (requests.length === 0) {
+      return { available: true, entryCount: 0, totalBytes: 0 };
+    }
+
+    let totalBytes = 0;
+    let hasUnknownSize = false;
+    for (const request of requests) {
+      const response = await cache.match(request);
+      const rawSize = response?.headers.get('content-length');
+      const size = rawSize ? Number(rawSize) : Number.NaN;
+      if (Number.isFinite(size) && size >= 0) {
+        totalBytes += size;
+      } else {
+        hasUnknownSize = true;
+      }
+    }
+
+    return {
+      available: true,
+      entryCount: requests.length,
+      totalBytes: hasUnknownSize ? null : totalBytes
+    };
+  } catch {
+    return { available: false, entryCount: 0, totalBytes: null };
+  }
+}
+
+/**
+ * Removes downloaded Transformers.js/Whisper assets only. Project files and
+ * media are stored separately and remain untouched.
+ */
+export async function clearWhisperModelCache(): Promise<void> {
+  if (typeof caches === 'undefined') {
+    throw new Error('Ta przeglądarka nie udostępnia pamięci Cache Storage.');
+  }
+  await caches.delete('transformers-cache');
+}
+
 export interface LocalWhisperCallbacks {
   onStatus?: (message: string) => void;
   onDownloadProgress?: (progress: {

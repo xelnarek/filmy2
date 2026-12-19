@@ -378,15 +378,15 @@ export function StudioLayout({
                     role="menuitem"
                     onClick={() => {
                       setIsMoreMenuOpen(false);
-                      try {
-                        const url = window.location.origin;
-                        if (navigator?.clipboard?.writeText) {
-                          void navigator.clipboard.writeText(url);
-                        }
-                        toast.showSuccess('Skopiowano publiczny link do aplikacji do schowka!');
-                      } catch {
-                        toast.showInfo(window.location.origin);
+                      const appUrl = new URL('./', window.location.href).toString();
+                      if (!navigator.clipboard?.writeText) {
+                        toast.showInfo(appUrl);
+                        return;
                       }
+                      void navigator.clipboard
+                        .writeText(appUrl)
+                        .then(() => toast.showSuccess('Skopiowano pełny link do aplikacji do schowka!'))
+                        .catch(() => toast.showInfo(appUrl));
                     }}
                     className="w-full flex items-center gap-2.5 px-3 min-h-[42px] rounded-xl text-xs font-medium text-[#F5F7FA] hover:bg-[#1b2025] active:scale-[0.98] transition-all cursor-pointer text-left"
                   >

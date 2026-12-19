@@ -395,7 +395,7 @@ export function AudioPanel({
               onClick={() => setSubTab(tab.id)}
               className={`min-h-[36px] px-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors truncate ${
                 active
-                  ? 'bg-[#1b2025] text-[#2DD4DF] border border-white/[0.06]'
+                  ? 'bg-[#1b2025] text-[#F1D3A0] border border-white/[0.06]'
                   : 'text-[#A9B3C1] hover:text-white border border-transparent'
               }`}
             >
@@ -411,10 +411,10 @@ export function AudioPanel({
           <section className="rounded-xl bg-[#0a0c0e] border border-white/[0.06] p-3 space-y-2.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-semibold text-white flex items-center gap-1.5">
-                <Wand2 className="w-3.5 h-3.5 text-[#00C2CB]" />
+                <Wand2 className="w-3.5 h-3.5 text-[#C7A16B]" />
                 <span>Lektor AI (Polski głos)</span>
               </h3>
-              <span className="text-[10px] font-mono tabular-nums text-[#2DD4DF]">
+              <span className="text-[10px] font-mono tabular-nums text-[#F1D3A0]">
                 Start: {formatTimeSimple(currentTime)}
               </span>
             </div>
@@ -424,7 +424,7 @@ export function AudioPanel({
                 value={ttsVoice}
                 onChange={(e) => setTtsVoice(e.target.value as TtsVoiceProfile['id'])}
                 aria-label="Głos lektora AI"
-                className="toolbar-select h-9 px-2 rounded-lg bg-[#121518] border border-white/[0.06] text-[11px] text-white focus:border-[#00C2CB] focus:outline-none"
+                className="toolbar-select h-9 px-2 rounded-lg bg-[#121518] border border-white/[0.06] text-[11px] text-white focus:border-[#C7A16B] focus:outline-none"
               >
                 {POLISH_TTS_VOICES.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -436,7 +436,7 @@ export function AudioPanel({
                 value={ttsStyle}
                 onChange={(e) => setTtsStyle(e.target.value as TtsStylePreset['id'])}
                 aria-label="Styl mówienia lektora AI"
-                className="toolbar-select h-9 px-2 rounded-lg bg-[#121518] border border-white/[0.06] text-[11px] text-white focus:border-[#00C2CB] focus:outline-none"
+                className="toolbar-select h-9 px-2 rounded-lg bg-[#121518] border border-white/[0.06] text-[11px] text-white focus:border-[#C7A16B] focus:outline-none"
               >
                 {POLISH_TTS_STYLES.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -452,7 +452,7 @@ export function AudioPanel({
               onChange={(e) => setTtsText(e.target.value)}
               placeholder="Wpisz tekst lektora po polsku, np. Zobacz ten szybki trik montażowy..."
               aria-label="Tekst do przeczytania przez lektora AI"
-              className="w-full rounded-lg bg-[#121518] border border-white/[0.06] px-2.5 py-2 text-xs text-white placeholder:text-[#7B8696] focus:border-[#00C2CB] focus:outline-none resize-none"
+              className="w-full rounded-lg bg-[#121518] border border-white/[0.06] px-2.5 py-2 text-xs text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none resize-none"
             />
 
             <div className="flex flex-wrap gap-1">
@@ -472,7 +472,7 @@ export function AudioPanel({
               type="button"
               onClick={() => void handleGenerateTts()}
               disabled={isGeneratingTts || !ttsText.trim()}
-              className="w-full min-h-[42px] px-3 rounded-lg bg-[#00C2CB] hover:bg-[#2DD4DF] disabled:opacity-45 text-[#071618] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="w-full min-h-[42px] px-3 rounded-lg bg-[#C7A16B] hover:bg-[#F1D3A0] disabled:opacity-45 text-[#1C160D] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               {isGeneratingTts ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -513,7 +513,7 @@ export function AudioPanel({
                 </>
               ) : (
                 <>
-                  <Mic className="w-4 h-4 text-[#00C2CB]" />
+                  <Mic className="w-4 h-4 text-[#C7A16B]" />
                   <span>Nagraj własny głos (mikrofon)</span>
                 </>
               )}
@@ -531,7 +531,7 @@ export function AudioPanel({
                 }
                 className="w-full min-h-[40px] px-3 rounded-lg bg-[#1b2025] hover:bg-[#232930] disabled:opacity-40 border border-white/[0.06] text-xs font-semibold text-[#F5F7FA] flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Unlink className="w-3.5 h-3.5 text-[#00C2CB]" />
+                <Unlink className="w-3.5 h-3.5 text-[#C7A16B]" />
                 <span>Odłącz audio z zaznaczonego wideo</span>
               </button>
             )}
@@ -545,7 +545,7 @@ export function AudioPanel({
           <button
             type="button"
             onClick={() => audioInputRef.current?.click()}
-            className="w-full min-h-[42px] px-3 rounded-lg bg-[#00C2CB]/15 hover:bg-[#00C2CB]/25 border border-[#00C2CB]/40 text-[#2DD4DF] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="w-full min-h-[42px] px-3 rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/40 text-[#F1D3A0] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
             <Upload className="w-4 h-4" />
             <span>Dodaj muzykę z urządzenia</span>
@@ -572,7 +572,7 @@ export function AudioPanel({
                       if (Number.isFinite(val)) setBpm(Math.max(40, Math.min(240, val)));
                     }}
                     inputMode="numeric"
-                    className="w-20 h-8 px-2.5 rounded-lg bg-[#121518] border border-white/[0.06] font-mono tabular-nums text-white text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:border-[#00C2CB] focus:outline-none"
+                    className="w-20 h-8 px-2.5 rounded-lg bg-[#121518] border border-white/[0.06] font-mono tabular-nums text-white text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:border-[#C7A16B] focus:outline-none"
                   />
                   <span className="font-mono text-[11px] text-[#7B8696]">BPM</span>
                 </div>
@@ -589,7 +589,7 @@ export function AudioPanel({
                       onClick={() => setBeatsPerCut(count)}
                       className={`h-8 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                         active
-                          ? 'bg-[#00C2CB]/15 border border-[#00C2CB] text-[#2DD4DF] font-semibold'
+                          ? 'bg-[#C7A16B]/15 border border-[#C7A16B] text-[#F1D3A0] font-semibold'
                           : 'bg-[#121518] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                       }`}
                     >
@@ -608,9 +608,9 @@ export function AudioPanel({
                   className="min-h-[36px] px-2 rounded-lg bg-[#1b2025] hover:bg-[#232930] disabled:opacity-40 text-[#F5F7FA] text-[11px] font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   {isAnalyzingBpm ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00C2CB]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C7A16B]" />
                   ) : (
-                    <Sparkles className="w-3.5 h-3.5 text-[#00C2CB]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#C7A16B]" />
                   )}
                   <span>Wykryj BPM</span>
                 </button>
@@ -618,7 +618,7 @@ export function AudioPanel({
                   type="button"
                   onClick={handleAlignToBpm}
                   disabled={project.timelineItems.length === 0}
-                  className="min-h-[36px] px-2 rounded-lg bg-[#00C2CB]/15 hover:bg-[#00C2CB]/25 border border-[#00C2CB]/40 disabled:opacity-40 text-[#2DD4DF] text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[36px] px-2 rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/40 disabled:opacity-40 text-[#F1D3A0] text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Music className="w-3.5 h-3.5" />
                   <span>Dopasuj cięcia</span>
@@ -638,9 +638,9 @@ export function AudioPanel({
                   className="w-full min-h-[38px] px-3 rounded-lg bg-[#1b2025] hover:bg-[#232930] disabled:opacity-40 text-[#F5F7FA] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   {isCuttingSilence ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#00C2CB]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C7A16B]" />
                   ) : (
-                    <Scissors className="w-3.5 h-3.5 text-[#00C2CB]" />
+                    <Scissors className="w-3.5 h-3.5 text-[#C7A16B]" />
                   )}
                   <span>{isCuttingSilence ? 'Analizuję pauzy…' : 'Wytnij pauzy ciszy z wideo'}</span>
                 </button>
@@ -673,8 +673,8 @@ export function AudioPanel({
                   aria-checked={audioDucking}
                   aria-label="Automatyczne wyciszanie muzyki pod lektora i mowę w klipach"
                   onClick={() => onUpdateSettings({ audioDucking: !audioDucking })}
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#00C2CB] ${
-                    audioDucking ? 'bg-[#00C2CB]' : 'bg-[#262A32]'
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#C7A16B] ${
+                    audioDucking ? 'bg-[#C7A16B]' : 'bg-[#262A32]'
                   }`}
                 >
                   <span
@@ -694,7 +694,7 @@ export function AudioPanel({
                   <label htmlFor="audio-panel-ducking" className="text-[#A9B3C1]">
                     Redukcja muzyki w tle
                   </label>
-                  <span className="font-mono tabular-nums text-[#2DD4DF] font-semibold">
+                  <span className="font-mono tabular-nums text-[#F1D3A0] font-semibold">
                     {duckingIntensity}%
                   </span>
                 </div>
@@ -730,8 +730,8 @@ export function AudioPanel({
                       autoNormalizeLoudness: project.settings.autoNormalizeLoudness === false
                     })
                   }
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#00C2CB] ${
-                    project.settings.autoNormalizeLoudness !== false ? 'bg-[#00C2CB]' : 'bg-[#262A32]'
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#C7A16B] ${
+                    project.settings.autoNormalizeLoudness !== false ? 'bg-[#C7A16B]' : 'bg-[#262A32]'
                   }`}
                 >
                   <span
@@ -859,7 +859,7 @@ export function AudioPanel({
                       key={track.id}
                       className={`rounded-lg p-2.5 space-y-2 border ${
                         isVoice
-                          ? 'bg-[#163644]/40 border-[#00C2CB]/30'
+                          ? 'bg-[#163644]/40 border-[#C7A16B]/30'
                           : isSfx
                             ? 'bg-violet-950/35 border-violet-400/30'
                             : 'bg-[#1B4332]/40 border-emerald-500/25'
@@ -868,7 +868,7 @@ export function AudioPanel({
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 min-w-0">
                           {isVoice ? (
-                            <Mic className="w-3.5 h-3.5 text-[#00C2CB] shrink-0" />
+                            <Mic className="w-3.5 h-3.5 text-[#C7A16B] shrink-0" />
                           ) : isSfx ? (
                             <Zap className="w-3.5 h-3.5 text-violet-300 shrink-0" />
                           ) : (
@@ -908,7 +908,7 @@ export function AudioPanel({
                               className={`px-2 h-7 rounded text-[10px] font-semibold cursor-pointer transition-colors ${
                                 track.duckingDisabled
                                   ? 'bg-white/[0.08] text-[#A9B3C1] hover:text-white'
-                                  : 'bg-[#00C2CB]/20 text-[#2DD4DF]'
+                                  : 'bg-[#C7A16B]/20 text-[#F1D3A0]'
                               }`}
                             >
                               {track.duckingDisabled ? 'Bez duck.' : 'Auto-duck'}

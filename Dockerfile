@@ -17,6 +17,7 @@ RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/server.ts ./server.ts
+COPY --from=build --chown=node:node /app/firebase-applet-config.json ./firebase-applet-config.json
 COPY --from=build --chown=node:node /app/src ./src
 
 USER node

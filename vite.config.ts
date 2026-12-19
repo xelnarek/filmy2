@@ -6,10 +6,10 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // This repository is published at https://xelnarek.github.io/Filmypiotra19.12/.
+    // This repository is published at https://xelnarek.github.io/filmy2/.
     // GitHub Pages therefore needs the repository subpath as the production base.
     // Keep local development at / while producing correct production asset URLs.
-    base: process.env.GITHUB_ACTIONS === 'true' ? '/Filmypiotra19.12/' : '/',
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/filmy2/' : '/',
     plugins: [
       react(),
       tailwindcss(),

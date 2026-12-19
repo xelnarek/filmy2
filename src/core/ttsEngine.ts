@@ -199,6 +199,7 @@ export async function generatePolishVoiceover(params: {
   const voiceMeta =
     POLISH_TTS_VOICES.find((v) => v.id === params.voiceId) || POLISH_TTS_VOICES[0];
 
+  let backendResponded = false;
   try {
     const res = await apiFetch('/api/tts/generate', {
       method: 'POST',
@@ -209,47 +210,45 @@ export async function generatePolishVoiceover(params: {
         style: params.styleId || 'natural'
       })
     });
+    backendResponded = true;
 
-    if (res.ok) {
-      const data = (await res.json()) as { audioBase64?: string; mimeType?: string };
-      if (data.audioBase64) {
-        const bin = atob(data.audioBase64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) {
-          bytes[i] = bin.charCodeAt(i);
-        }
-        const blob = new Blob([bytes], { type: data.mimeType || 'audio/wav' });
-        const parsedDur = parseWavDurationSec(bytes);
-        // Fallback calculation: approx 13-15 chars per second for Polish speech
-        const fallbackDur = Math.max(1.2, Number((cleanText.length / 13.5).toFixed(2)));
-        const finalDur = parsedDur > 0.3 ? parsedDur : fallbackDur;
-        return {
-          blob,
-          durationSec: finalDur,
-          voiceName: voiceMeta.name
-        };
-      }
+    const data = (await res.json().catch(() => null)) as
+      | { audioBase64?: string; mimeType?: string; error?: string }
+      | null;
+    if (!res.ok) {
+      throw new Error(
+        data?.error || `Serwer TTS odrzucił żądanie (HTTP ${res.status}).`
+      );
+    }
+    if (!data?.audioBase64) {
+      throw new Error('Serwer TTS nie zwrócił pliku audio.');
     }
 
-    const errJson = (await res.json().catch(() => null)) as { error?: string } | null;
-    if (errJson?.error) {
-      throw new Error(errJson.error);
+    const bin = atob(data.audioBase64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
     }
+    const blob = new Blob([bytes], { type: data.mimeType || 'audio/wav' });
+    const parsedDur = parseWavDurationSec(bytes);
+    const fallbackDur = Math.max(1.2, Number((cleanText.length / 13.5).toFixed(2)));
+    const finalDur = parsedDur > 0.3 ? parsedDur : fallbackDur;
+    return {
+      blob,
+      durationSec: finalDur,
+      voiceName: voiceMeta.name
+    };
   } catch (err: unknown) {
-    // If backend isn't available or network fails, create synthetic fallback speech
-    console.warn('TTS server route unavailable or failed, using client fallback:', err);
+    if (backendResponded) {
+      throw err instanceof Error
+        ? err
+        : new Error('Nie udało się wygenerować głosu lektora AI.');
+    }
+    console.warn('TTS backend unavailable:', err);
+    throw new Error(
+      'Nie można połączyć się z serwerem głosowym AI. Sprawdź połączenie z backendem i logowanie do konta Google.'
+    );
   }
-
-  // Graceful offline fallback: estimate length from text words
-  const wordsCount = cleanText.split(/\s+/).length;
-  const estimatedSec = Math.max(1.5, Math.min(30, Number((wordsCount / 2.6).toFixed(2))));
-  const fallbackBlob = createSyntheticWavBlob(estimatedSec);
-
-  return {
-    blob: fallbackBlob,
-    durationSec: estimatedSec,
-    voiceName: `${voiceMeta.name} (Lokalny)`
-  };
 }
 
 /**

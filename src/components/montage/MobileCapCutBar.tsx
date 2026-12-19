@@ -228,7 +228,7 @@ export function MobileCapCutBar({
               key={action.id}
               type="button"
               onClick={action.onClick}
-              aria-pressed={Boolean(action.active)}
+              aria-pressed={action.active}
               className={`relative min-w-0 min-h-[42px] px-0.5 rounded-lg flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer ${colorClass}`}
             >
               <Icon className="w-[16px] h-[16px] shrink-0" />

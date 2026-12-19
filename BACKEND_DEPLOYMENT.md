@@ -44,7 +44,7 @@ The service is reachable publicly at the Cloud Run URL, but the three paid Gemin
 
 ## 3. Configure Firebase token verification
 
-Read the public `apiKey` value from `firebase-applet-config.json`. Set it as a Cloud Run environment variable (it is a Firebase web API key, not the Gemini secret):
+The backend automatically reads the public `apiKey` from `firebase-applet-config.json`. You may override it with `FIREBASE_WEB_API_KEY` when the backend and frontend use different Firebase projects:
 
 ```bash
 gcloud run services update kapi-studio-api \
@@ -52,7 +52,7 @@ gcloud run services update kapi-studio-api \
   --update-env-vars "FIREBASE_WEB_API_KEY=YOUR_FIREBASE_WEB_API_KEY,REQUIRE_FIREBASE_AUTH=true"
 ```
 
-The backend verifies Firebase ID tokens with the Firebase Identity Toolkit account lookup endpoint and requires an active account with a verified email. In the app, sign in through the Google Drive/account control before using Gemini cloud features. Local development with `npm run dev` does not require this production authentication gate.
+The backend verifies Firebase ID tokens with the Firebase Identity Toolkit account lookup endpoint and requires an active account with a verified email. In the app, sign in through the Google Drive/account control before using Gemini cloud features. Local development with `npm run dev` does not require this production authentication gate unless `REQUIRE_FIREBASE_AUTH=true` is set.
 
 ## 4. Connect GitHub Pages to Cloud Run
 

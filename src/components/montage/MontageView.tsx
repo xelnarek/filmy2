@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
-import { Blend, Copy, Maximize, Palette, Trash2, Wand2, X } from 'lucide-react';
+import { Blend, ChevronLeft, ChevronRight, Copy, Maximize, Palette, Trash2, Wand2, X } from 'lucide-react';
 import type {
   AspectRatioMode,
   AudioTrackItem,
@@ -86,6 +86,23 @@ import {
   updateKeyframeEasingAtTime,
   upsertKeyframe
 } from '../../core/keyframeEngine';
+
+const PANEL_VISIBILITY_KEY = 'kapi_panel_visibility_v1';
+
+function loadSavedPanelVisibility(): { left: boolean; right: boolean } {
+  if (typeof window === 'undefined') return { left: false, right: false };
+  try {
+    const raw = window.localStorage.getItem(PANEL_VISIBILITY_KEY);
+    if (!raw) return { left: false, right: false };
+    const parsed = JSON.parse(raw) as { left?: unknown; right?: unknown };
+    return {
+      left: parsed.left === true,
+      right: parsed.right === true
+    };
+  } catch {
+    return { left: false, right: false };
+  }
+}
 
 const PANEL_WIDTHS_KEY = 'kapi_panel_widths_v1';
 function loadSavedPanelWidths(): { left: number; right: number } {
@@ -310,12 +327,25 @@ export function MontageView({
   const [requestedInspectorSection, setRequestedInspectorSection] = useState<'basic' | 'comp' | 'fx' | null>(null);
   const [requestedInspectorKey, setRequestedInspectorKey] = useState(0);
   const [panelWidths, setPanelWidths] = useState<{ left: number; right: number }>(loadSavedPanelWidths);
+  const [collapsedPanels, setCollapsedPanels] = useState<{ left: boolean; right: boolean }>(
+    loadSavedPanelVisibility
+  );
 
   useEffect(() => {
     try {
       window.localStorage.setItem(PANEL_WIDTHS_KEY, JSON.stringify(panelWidths));
+      window.localStorage.setItem(PANEL_VISIBILITY_KEY, JSON.stringify(collapsedPanels));
     } catch {}
-  }, [panelWidths]);
+  }, [panelWidths, collapsedPanels]);
+
+  useEffect(() => {
+    if (!mobileSheet) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileSheet(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileSheet]);
 
   const lutMetaId = project.settings.lut?.id;
   const lutMetaHash = project.settings.lut?.hash;
@@ -1509,6 +1539,7 @@ export function MontageView({
       onReplaceTimelineItems={onReplaceTimelineItems}
       onUpdateSettings={onUpdateSettings}
       onDetachAudioFromSelected={handleDetachAudioFromSelected}
+      onCollapsePanel={() => setCollapsedPanels((current) => ({ ...current, left: true }))}
     />
   );
 
@@ -1581,6 +1612,7 @@ export function MontageView({
       onEditingMaskChange={setEditingMask}
       requestedSection={requestedInspectorSection}
       requestedSectionKey={requestedInspectorKey}
+      onCollapsePanel={() => setCollapsedPanels((current) => ({ ...current, right: true }))}
     />
   );
 
@@ -1725,23 +1757,42 @@ export function MontageView({
 
       {isDesktop ? (
         <>
-          {/* DESKTOP 3-PANE WORKSPACE WITH DRAGGABLE SPLITTERS */}
+          {/* DESKTOP WORKSPACE — collapsible resources and inspector panels */}
           <div className="flex flex-1 min-h-0 gap-1 overflow-hidden">
-            <div
-              style={{ width: `${panelWidths.left}px` }}
-              className="shrink-0 min-w-0 min-h-0 overflow-hidden"
-            >
-              {sharedResourceBrowser}
-            </div>
-            <DesktopPanelSplitter
-              label="Zmień szerokość panelu zasobów"
-              onResizeDelta={(dx) =>
-                setPanelWidths((prev) => ({
-                  ...prev,
-                  left: Math.max(232, Math.min(440, prev.left + dx))
-                }))
-              }
-            />
+            {collapsedPanels.left ? (
+              <div className="w-9 shrink-0 rounded-xl border border-white/[0.06] bg-[#121518] flex flex-col items-center py-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCollapsedPanels((current) => ({ ...current, left: false }))}
+                  title="Rozwiń panel Wstaw media"
+                  aria-label="Rozwiń panel Wstaw media"
+                  className="w-8 h-9 rounded-lg flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <span className="text-[9px] [writing-mode:vertical-rl] rotate-180 text-[#7B8696] tracking-[0.12em] uppercase">
+                  Wstaw
+                </span>
+              </div>
+            ) : (
+              <>
+                <div
+                  style={{ width: `${panelWidths.left}px` }}
+                  className="shrink-0 min-w-0 min-h-0 overflow-hidden"
+                >
+                  {sharedResourceBrowser}
+                </div>
+                <DesktopPanelSplitter
+                  label="Zmień szerokość panelu zasobów"
+                  onResizeDelta={(dx) =>
+                    setPanelWidths((prev) => ({
+                      ...prev,
+                      left: Math.max(232, Math.min(440, prev.left + dx))
+                    }))
+                  }
+                />
+              </>
+            )}
             <div className="flex-1 min-w-0 min-h-0 flex flex-col">
               <MontagePreviewStage
                 playerBoxRef={playerBoxRef}
@@ -1806,21 +1857,41 @@ export function MontageView({
                 onUpdateActiveMask={handleUpdateActiveMask}
               />
             </div>
-            <DesktopPanelSplitter
-              label="Zmień szerokość inspektora"
-              onResizeDelta={(dx) =>
-                setPanelWidths((prev) => ({
-                  ...prev,
-                  right: Math.max(244, Math.min(380, prev.right - dx))
-                }))
-              }
-            />
-            <div
-              style={{ width: `${panelWidths.right}px` }}
-              className="shrink-0 min-w-0 min-h-0 overflow-y-auto custom-scrollbar"
-            >
-              {sharedInspector}
-            </div>
+            {!collapsedPanels.right && (
+              <>
+                <DesktopPanelSplitter
+                  label="Zmień szerokość inspektora"
+                  onResizeDelta={(dx) =>
+                    setPanelWidths((prev) => ({
+                      ...prev,
+                      right: Math.max(244, Math.min(380, prev.right - dx))
+                    }))
+                  }
+                />
+                <div
+                  style={{ width: `${panelWidths.right}px` }}
+                  className="shrink-0 min-w-0 min-h-0 overflow-y-auto custom-scrollbar"
+                >
+                  {sharedInspector}
+                </div>
+              </>
+            )}
+            {collapsedPanels.right && (
+              <div className="w-9 shrink-0 rounded-xl border border-white/[0.06] bg-[#121518] flex flex-col items-center py-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCollapsedPanels((current) => ({ ...current, right: false }))}
+                  title="Rozwiń inspektor klipu"
+                  aria-label="Rozwiń inspektor klipu"
+                  className="w-8 h-9 rounded-lg flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="text-[9px] [writing-mode:vertical-rl] text-[#7B8696] tracking-[0.12em] uppercase">
+                  Inspektor
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Desktop Timeline */}
@@ -1965,7 +2036,7 @@ export function MontageView({
                       )}
                     </div>
 
-                    {selectedItem && (
+                    {!selectedOverlay && selectedItem && (
                       <div className="space-y-2 border-t border-white/[0.06] pt-3">
                         <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7B8696]">
                           Zaznaczony klip

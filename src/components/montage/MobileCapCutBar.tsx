@@ -219,9 +219,9 @@ export function MobileCapCutBar({
         {actions.map((action) => {
           const Icon = action.icon;
           const colorClass = action.active
-            ? 'text-[#2DD4DF] bg-[#00C2CB]/[0.14]'
+            ? 'text-[#F1D3A0] bg-[#C7A16B]/[0.14]'
             : action.accent
-              ? 'text-[#2DD4DF] hover:text-white'
+              ? 'text-[#F1D3A0] hover:text-white'
               : 'text-[#B4BECC] hover:text-white';
           return (
             <button

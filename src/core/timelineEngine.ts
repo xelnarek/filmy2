@@ -1252,7 +1252,7 @@ export function getSubtitleStylePalette(
     return {
       backgroundColor: 'transparent',
       textColor: customColor || '#FFFFFF',
-      activeWordColor: '#2DD4DF',
+      activeWordColor: '#F1D3A0',
       borderColor: null,
       textShadow: '0 2px 8px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.9)',
       strokeColor: 'rgba(7, 8, 10, 0.88)',
@@ -1301,7 +1301,7 @@ export function getSubtitleStylePalette(
       backgroundColor: customBackground || 'rgba(10, 12, 16, 0.84)',
       textColor: customColor && customColor !== '#D5D8DE' ? customColor : '#E5E9F0',
       activeWordColor: '#00E5EE',
-      borderColor: 'rgba(0, 194, 203, 0.55)',
+      borderColor: 'rgba(199, 161, 107, 0.72)',
       textShadow: '0 1px 4px rgba(0,0,0,0.75)',
       strokeColor: null,
       fontWeight: 800

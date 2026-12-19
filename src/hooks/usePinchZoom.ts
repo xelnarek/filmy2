@@ -26,12 +26,40 @@ export function usePinchZoom({
   const stateRef = useRef<{ startDist: number; startZoom: number } | null>(null);
   const zoomRef = useRef(zoom);
   const cbRef = useRef(onZoomChange);
+  const pendingZoomRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
   zoomRef.current = zoom;
   cbRef.current = onZoomChange;
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    const flushPendingZoom = () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      const next = pendingZoomRef.current;
+      pendingZoomRef.current = null;
+      if (next !== null && next !== zoomRef.current) {
+        cbRef.current(next);
+      }
+    };
+
+    const scheduleZoom = (next: number) => {
+      pendingZoomRef.current = next;
+      if (rafRef.current !== null) return;
+      // Coalesce high-frequency touchmove events into at most one React update per frame.
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        const scheduled = pendingZoomRef.current;
+        pendingZoomRef.current = null;
+        if (scheduled !== null && scheduled !== zoomRef.current) {
+          cbRef.current(scheduled);
+        }
+      });
+    };
 
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 2) {
@@ -50,14 +78,14 @@ export function usePinchZoom({
       e.preventDefault();
       const rawNext = st.startZoom * (dist / st.startDist);
       const clamped = Math.round(Math.max(minZoom, Math.min(maxZoom, rawNext)) / 5) * 5;
-      if (clamped !== zoomRef.current) {
-        cbRef.current(clamped);
-      }
+      const latestZoom = pendingZoomRef.current ?? zoomRef.current;
+      if (clamped !== latestZoom) scheduleZoom(clamped);
     };
 
     const onTouchEnd = (e: TouchEvent) => {
       if (e.touches.length < 2) {
         stateRef.current = null;
+        flushPendingZoom();
       }
     };
 
@@ -71,6 +99,12 @@ export function usePinchZoom({
       el.removeEventListener('touchmove', onTouchMove);
       el.removeEventListener('touchend', onTouchEnd);
       el.removeEventListener('touchcancel', onTouchEnd);
+      stateRef.current = null;
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      pendingZoomRef.current = null;
     };
   }, [ref, minZoom, maxZoom]);
 }

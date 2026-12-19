@@ -81,14 +81,14 @@ export function TemplatesModal({
               onApplyTemplate(tpl);
               onClose();
             }}
-            className="text-left p-4 rounded-xl bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] hover:border-[#00C2CB]/60 transition-colors space-y-2 cursor-pointer"
+            className="text-left p-4 rounded-xl bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] hover:border-[#C7A16B]/60 transition-colors space-y-2 cursor-pointer"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-display text-sm font-bold text-white">{tpl.title}</span>
-              <Bookmark className="w-4 h-4 text-[#00C2CB] shrink-0" />
+              <Bookmark className="w-4 h-4 text-[#C7A16B] shrink-0" />
             </div>
             <p className="text-[#A9B3C1] leading-relaxed">{tpl.subtitle}</p>
-            <p className="font-mono tabular-nums text-[11px] text-[#2DD4DF] pt-1">
+            <p className="font-mono tabular-nums text-[11px] text-[#F1D3A0] pt-1">
               {tpl.aspectRatio} · {tpl.fps} FPS · {COLOR_GRADE_PRESETS[tpl.colorPreset].name}
             </p>
           </button>
@@ -148,7 +148,7 @@ export function KeyboardShortcutsModal({
       <div className="space-y-4 text-xs">
         {shortcutGroups.map((group, gIdx) => (
           <div key={gIdx} className="space-y-2">
-            <h3 className="font-semibold text-[#00C2CB] uppercase tracking-wider text-[10px]">
+            <h3 className="font-semibold text-[#C7A16B] uppercase tracking-wider text-[10px]">
               {group.title}
             </h3>
             <div className="rounded-xl bg-[#0a0c0e] border border-white/[0.06] divide-y divide-white/[0.04]">

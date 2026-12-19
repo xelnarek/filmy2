@@ -33,7 +33,7 @@ export const TITLE_CARD_TEMPLATES: TitleCardTemplatePreset[] = [
     templateStyle: 'cinema_bar',
     animation: 'zoom_fade',
     backgroundColor: 'rgba(11, 13, 18, 0.78)',
-    accentColor: '#00C2CB',
+    accentColor: '#C7A16B',
     defaultIntroText: 'Rozdział Pierwszy',
     defaultIntroSubtitle: 'Filmowa opowieść w 4K',
     defaultOutroText: 'Dziękujemy za obejrzenie',
@@ -103,7 +103,7 @@ export const TITLE_CARD_TEMPLATES: TitleCardTemplatePreset[] = [
     templateStyle: 'neon_burst',
     animation: 'pop_scale',
     backgroundColor: 'rgba(9, 12, 18, 0.74)',
-    accentColor: '#2DD4DF',
+    accentColor: '#F1D3A0',
     defaultIntroText: 'ZACZYNAMY!',
     defaultIntroSubtitle: 'Najlepsze ujęcia z dziś',
     defaultOutroText: 'SUBSKRYBUJ KANAŁ',
@@ -184,7 +184,7 @@ export const ANIMATED_SUBTITLE_PRESETS: AnimatedSubtitlePreset[] = [
     animation: 'fade_in',
     fontSize: 24,
     positionY: 0.82,
-    accentColor: '#00C2CB',
+    accentColor: '#C7A16B',
     sampleText: 'Wyraźna rozmowa 1:1'
   },
   {
@@ -232,7 +232,7 @@ export const LOWER_THIRD_PRESETS: LowerThirdPreset[] = [
     variant: 'modern_bar',
     defaultTitle: 'Piotr Kowalski',
     defaultSubtitle: 'Twórca wideo · Montaż',
-    accentColor: '#00C2CB',
+    accentColor: '#C7A16B',
     animation: 'slide_left'
   },
   {
@@ -281,8 +281,8 @@ export const STICKER_PRESETS: StickerPreset[] = [
     id: 'new_drop',
     name: 'NOWOŚĆ',
     label: 'NOWOŚĆ',
-    bgColor: '#00C2CB',
-    textColor: '#071618',
+    bgColor: '#C7A16B',
+    textColor: '#1C160D',
     accentColor: '#FFFFFF',
     defaultWidthPct: 0.18
   },
@@ -300,8 +300,8 @@ export const STICKER_PRESETS: StickerPreset[] = [
     name: 'SPRAWDŹ',
     label: 'SPRAWDŹ',
     bgColor: 'rgba(16, 22, 30, 0.9)',
-    textColor: '#2DD4DF',
-    accentColor: '#00C2CB',
+    textColor: '#F1D3A0',
+    accentColor: '#C7A16B',
     defaultWidthPct: 0.2
   },
   {

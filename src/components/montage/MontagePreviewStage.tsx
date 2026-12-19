@@ -508,7 +508,7 @@ export function MontagePreviewStage({
         {!hasClips && activeOverlays.length === 0 ? (
           <div className="w-full max-w-md max-h-full rounded-2xl border border-dashed border-white/[0.12] bg-[#121518] px-3.5 py-3 sm:px-6 sm:py-9 flex flex-col items-center justify-center text-center gap-2 sm:gap-4 overflow-hidden">
             <div className="studio-icon-badge w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0">
-              <Film className="w-4 h-4 sm:w-6 sm:h-6 text-[#2DD4DF]" />
+              <Film className="w-4 h-4 sm:w-6 sm:h-6 text-[#F1D3A0]" />
             </div>
             <div className="space-y-0.5 sm:space-y-1">
               <p className="font-display text-sm sm:text-base font-semibold text-white leading-tight">
@@ -522,7 +522,7 @@ export function MontagePreviewStage({
               <button
                 type="button"
                 onClick={onImportClick}
-                className="inline-flex items-center justify-center px-4 sm:px-5 min-h-[38px] sm:min-h-[44px] lg:h-10 rounded-xl bg-[#00C2CB] hover:bg-[#2DD4DF] text-[#061517] text-xs font-bold active:scale-[0.97] transition-all cursor-pointer"
+                className="inline-flex items-center justify-center px-4 sm:px-5 min-h-[38px] sm:min-h-[44px] lg:h-10 rounded-xl bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D] text-xs font-bold active:scale-[0.97] transition-all cursor-pointer"
               >
                 Importuj media
               </button>
@@ -532,7 +532,7 @@ export function MontagePreviewStage({
                   onClick={onOpenSmartMontage}
                   className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 min-h-[38px] sm:min-h-[44px] lg:h-10 rounded-xl bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F5F7FA] text-xs font-semibold active:scale-[0.97] transition-all cursor-pointer"
                 >
-                  <Wand2 className="w-3.5 h-3.5 text-[#2DD4DF]" />
+                  <Wand2 className="w-3.5 h-3.5 text-[#F1D3A0]" />
                   <span>Auto AI</span>
                 </button>
               )}
@@ -560,7 +560,7 @@ export function MontagePreviewStage({
               activeNeedsCompWebgl ? 'studio-checkerboard' : 'bg-[#0B0D12]'
             } ${
               eyedropperActive
-                ? 'cursor-crosshair ring-2 ring-[#2DD4DF]'
+                ? 'cursor-crosshair ring-2 ring-[#F1D3A0]'
                 : canDragPan
                   ? 'touch-none cursor-grab active:cursor-grabbing'
                   : ''
@@ -568,7 +568,7 @@ export function MontagePreviewStage({
           >
             {!hasClips && (
               <div className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-2 pointer-events-none select-none opacity-45 px-4 text-center">
-                <Film className="w-6 h-6 text-[#2DD4DF]" />
+                <Film className="w-6 h-6 text-[#F1D3A0]" />
                 <span className="text-xs text-[#A9B3C1]">
                   Warstwa V1 pusta — zaimportuj główne wideo lub zdjęcie
                 </span>
@@ -652,7 +652,7 @@ export function MontagePreviewStage({
 
             {/* Eyedropper hint banner */}
             {eyedropperActive && (
-              <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-[48] px-3 py-1 rounded-md bg-[#00C2CB] text-[#051416] text-[11px] font-bold shadow-lg pointer-events-none whitespace-nowrap">
+              <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-[48] px-3 py-1 rounded-md bg-[#C7A16B] text-[#1C160D] text-[11px] font-bold shadow-lg pointer-events-none whitespace-nowrap">
                 Kliknij tło na kadrze, aby pobrać kolor
               </div>
             )}
@@ -681,9 +681,9 @@ export function MontagePreviewStage({
                 aria-hidden="true"
                 className="absolute inset-0 z-30 pointer-events-none"
               >
-                <div className="absolute inset-y-0 left-1/2 w-px bg-[#00C2CB]/45" />
-                <div className="absolute inset-x-0 top-1/2 h-px bg-[#00C2CB]/45" />
-                <div className="absolute bottom-2.5 left-2.5 rounded-md bg-black/80 border border-[#00C2CB]/40 px-2 py-1 font-mono tabular-nums text-[11px] text-[#2DD4DF]">
+                <div className="absolute inset-y-0 left-1/2 w-px bg-[#C7A16B]/45" />
+                <div className="absolute inset-x-0 top-1/2 h-px bg-[#C7A16B]/45" />
+                <div className="absolute bottom-2.5 left-2.5 rounded-md bg-black/80 border border-[#C7A16B]/40 px-2 py-1 font-mono tabular-nums text-[11px] text-[#F1D3A0]">
                   X {panDrag.panX >= 0 ? '+' : ''}{Math.round(panDrag.panX * 100)}% · Y{' '}
                   {panDrag.panY >= 0 ? '+' : ''}{Math.round(panDrag.panY * 100)}%
                 </div>
@@ -699,7 +699,7 @@ export function MontagePreviewStage({
                   onUpdateItemFraming(activeItem.id, { panX: 0, panY: 0 });
                 }}
                 aria-label="Wyśrodkuj kadr"
-                className="absolute top-2.5 left-2.5 z-40 h-7 px-2 rounded-md bg-black/75 hover:bg-black/90 border border-white/15 text-[11px] font-medium text-[#2DD4DF] flex items-center gap-1 cursor-pointer"
+                className="absolute top-2.5 left-2.5 z-40 h-7 px-2 rounded-md bg-black/75 hover:bg-black/90 border border-white/15 text-[11px] font-medium text-[#F1D3A0] flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Wyśrodkuj</span>
@@ -852,7 +852,7 @@ export function MontagePreviewStage({
                   className={`absolute z-[32] select-none ${
                     canDragOv ? 'cursor-move touch-none' : 'pointer-events-none'
                   } ${
-                    isSelectedOv && !isFullBroll ? 'ring-2 ring-[#00C2CB] ring-offset-1 ring-offset-black/40' : ''
+                    isSelectedOv && !isFullBroll ? 'ring-2 ring-[#C7A16B] ring-offset-1 ring-offset-black/40' : ''
                   }`}
                   style={
                     isFullBroll
@@ -942,7 +942,7 @@ export function MontagePreviewStage({
                       style={{
                         borderTopColor:
                           ov.lowerThirdVariant === 'editorial_tag'
-                            ? ov.accentColor || '#00C2CB'
+                            ? ov.accentColor || '#C7A16B'
                             : undefined
                       }}
                     >
@@ -950,7 +950,7 @@ export function MontagePreviewStage({
                         ov.lowerThirdVariant !== 'editorial_tag' && (
                           <span
                             className="w-1 self-stretch rounded-full shrink-0"
-                            style={{ backgroundColor: ov.accentColor || '#00C2CB' }}
+                            style={{ backgroundColor: ov.accentColor || '#C7A16B' }}
                           />
                         )}
                       <div className="min-w-0 text-left">
@@ -964,7 +964,7 @@ export function MontagePreviewStage({
                               color:
                                 ov.lowerThirdVariant === 'editorial_tag'
                                   ? '#CBD5E1'
-                                  : ov.accentColor || '#00C2CB'
+                                  : ov.accentColor || '#C7A16B'
                             }}
                           >
                             {ov.subtitleText}
@@ -1006,7 +1006,7 @@ export function MontagePreviewStage({
                 const cardElapsed =
                   !isPlaying && rawCardElapsed < 0.08 ? Math.min(0.6, card.duration * 0.35) : rawCardElapsed;
                 const anim = computeCardAnimationState(card, cardElapsed);
-                const accent = card.accentColor || '#2DD4DF';
+                const accent = card.accentColor || '#F1D3A0';
                 const cardStyle = card.templateStyle || 'minimal';
                 const rawText = card.text || '';
                 const visibleText =
@@ -1117,7 +1117,7 @@ export function MontagePreviewStage({
             {subDrag && (
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-1/2 h-px bg-[#00C2CB]/45 z-35 pointer-events-none"
+                className="absolute inset-x-0 top-1/2 h-px bg-[#C7A16B]/45 z-35 pointer-events-none"
               />
             )}
             {activeSubs.map((sub) => {
@@ -1207,7 +1207,7 @@ export function MontagePreviewStage({
                     title={canDragSub ? 'Przeciągnij, aby przesunąć napis; kliknij, aby pokazać uchwyty skali i obrotu' : undefined}
                     className={`relative px-3 py-1.5 rounded-lg text-center max-w-[92%] leading-snug select-none ${
                       canDragSub ? 'pointer-events-auto cursor-move touch-none' : ''
-                    } ${subDrag?.subId === sub.id || selectedSubId === sub.id ? 'ring-2 ring-[#00C2CB]' : ''}`}
+                    } ${subDrag?.subId === sub.id || selectedSubId === sub.id ? 'ring-2 ring-[#C7A16B]' : ''}`}
                     style={{
                       fontSize: `calc(clamp(12px, 1.55vw, 19px) * ${sizeRatio.toFixed(2)})`,
                       fontWeight: palette.fontWeight,
@@ -1342,7 +1342,7 @@ export function MontagePreviewStage({
             {trimFeedback && (
               <div
                 aria-live="polite"
-                className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-[47] px-2.5 py-1 rounded-md bg-black/85 border border-[#00C2CB]/55 font-mono tabular-nums text-[11px] font-semibold text-[#2DD4DF] pointer-events-none whitespace-nowrap"
+                className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-[47] px-2.5 py-1 rounded-md bg-black/85 border border-[#C7A16B]/55 font-mono tabular-nums text-[11px] font-semibold text-[#F1D3A0] pointer-events-none whitespace-nowrap"
               >
                 {trimFeedback.label} · {formatTimePrecise(trimFeedback.timeSec)}
               </div>
@@ -1370,7 +1370,7 @@ export function MontagePreviewStage({
             disabled={!hasClips}
             aria-label={isPlaying ? 'Pauza' : 'Odtwórz'}
             title={isPlaying ? 'Pauza (Spacja)' : 'Odtwórz (Spacja)'}
-            className="w-8 h-8 sm:min-w-[42px] sm:min-h-[42px] lg:w-9 lg:h-9 lg:min-w-0 lg:min-h-0 rounded-lg bg-[#00C2CB] hover:bg-[#2DD4DF] disabled:opacity-35 text-[#071618] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-8 h-8 sm:min-w-[42px] sm:min-h-[42px] lg:w-9 lg:h-9 lg:min-w-0 lg:min-h-0 rounded-lg bg-[#C7A16B] hover:bg-[#F1D3A0] disabled:opacity-35 text-[#1C160D] flex items-center justify-center cursor-pointer transition-colors"
           >
             {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
           </button>
@@ -1400,7 +1400,7 @@ export function MontagePreviewStage({
             title="Bezpieczne strefy TikTok/Reels/Shorts lub 90%/95% (tylko podgląd)"
             className={`${!hasClips ? 'hidden sm:flex' : 'flex'} w-8 h-8 sm:min-w-[40px] sm:min-h-[40px] lg:h-8 lg:w-auto lg:min-w-0 lg:min-h-0 lg:px-2 rounded-lg text-[11px] font-medium items-center justify-center gap-1 cursor-pointer transition-colors ${
               showSafeZones
-                ? 'bg-[#00C2CB]/15 border border-[#00C2CB]/50 text-[#2DD4DF]'
+                ? 'bg-[#C7A16B]/15 border border-[#C7A16B]/50 text-[#F1D3A0]'
                 : 'text-[#A9B3C1] hover:text-white hover:bg-white/[0.06]'
             }`}
           >

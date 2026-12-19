@@ -60,8 +60,8 @@ export function DesktopPanelSplitter({ label, onResizeDelta }: DesktopPanelSplit
       <span
         className={`w-[2px] h-10 rounded-full transition-colors ${
           dragging
-            ? 'bg-[#2DD4DF] h-16'
-            : 'bg-white/[0.08] group-hover:bg-[#00C2CB]/75 group-focus-visible:bg-[#2DD4DF]'
+            ? 'bg-[#F1D3A0] h-16'
+            : 'bg-white/[0.08] group-hover:bg-[#C7A16B]/75 group-focus-visible:bg-[#F1D3A0]'
         }`}
       />
     </div>

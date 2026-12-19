@@ -43,6 +43,15 @@ export function describeGeminiFallbackErrorPl(status?: number, rawError?: string
   message: string;
 } {
   const lower = (rawError || '').toLowerCase();
+  if (
+    (status === 401 || status === 403) &&
+    /zaloguj|sesja|zweryfikowane konto|konto google|firebase/i.test(lower)
+  ) {
+    return {
+      code: 'api_error',
+      message: 'Aby używać chmurowego montażu Gemini, zaloguj się w aplikacji przez konto Google i spróbuj ponownie.'
+    };
+  }
   if (status === 429 || /quota|rate|limit|too many/i.test(lower)) {
     return {
       code: 'rate_limit',

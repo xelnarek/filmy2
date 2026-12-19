@@ -15,7 +15,8 @@ import {
   Blend,
   Unlink,
   Plus,
-  Wand2
+  Wand2,
+  PanelRightClose
 } from 'lucide-react';
 import type {
   AspectRatioMode,
@@ -85,6 +86,7 @@ interface ClipInspectorProps {
   onEditingMaskChange?: (active: boolean) => void;
   requestedSection?: 'basic' | 'comp' | 'fx' | null;
   requestedSectionKey?: number;
+  onCollapsePanel?: () => void;
 }
 
 const TRANSITION_OPTIONS: Array<{ value: TransitionType; label: string }> = [
@@ -166,7 +168,8 @@ export function ClipInspector({
   onUpdateOverlayKeyframeEasing,
   onEditingMaskChange,
   requestedSection = null,
-  requestedSectionKey = 0
+  requestedSectionKey = 0,
+  onCollapsePanel
 }: ClipInspectorProps) {
   const [section, setSection] = useState<'basic' | 'comp' | 'fx'>('basic');
   const [ovSection, setOvSection] = useState<'basic' | 'comp'>('basic');
@@ -232,17 +235,30 @@ export function ClipInspector({
               <span>Kompozycja</span>
             </button>
           </div>
-          {onClearSelectedOverlay && (
-            <button
-              type="button"
-              onClick={onClearSelectedOverlay}
-              title="Wróć do ustawień klipu V1"
-              aria-label="Zamknij inspekcję nakładki"
-              className="w-7 h-7 rounded-md flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer shrink-0"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
+          <div className="flex items-center gap-1 shrink-0">
+            {onCollapsePanel && (
+              <button
+                type="button"
+                onClick={onCollapsePanel}
+                title="Zwiń inspektor"
+                aria-label="Zwiń inspektor"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#8490A2] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+              >
+                <PanelRightClose className="w-4 h-4" />
+              </button>
+            )}
+            {onClearSelectedOverlay && (
+              <button
+                type="button"
+                onClick={onClearSelectedOverlay}
+                title="Wróć do ustawień klipu V1"
+                aria-label="Zamknij inspekcję nakładki"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3.5 custom-scrollbar text-xs">
@@ -657,9 +673,22 @@ export function ClipInspector({
   if (!selectedItem || !selectedClip) {
     return (
       <div className="h-full bg-[#121518] border border-white/[0.06] rounded-xl flex flex-col overflow-hidden">
-        <div className="h-11 px-3 border-b border-white/[0.06] flex items-center gap-2 shrink-0">
-          <Sliders className="w-3.5 h-3.5 text-[#00C2CB]" />
-          <span className="text-xs font-semibold text-white">Projekt i kadr</span>
+        <div className="h-11 px-3 border-b border-white/[0.06] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <Sliders className="w-3.5 h-3.5 text-[#00C2CB]" />
+            <span className="text-xs font-semibold text-white">Projekt i kadr</span>
+          </div>
+          {onCollapsePanel && (
+            <button
+              type="button"
+              onClick={onCollapsePanel}
+              title="Zwiń inspektor"
+              aria-label="Zwiń inspektor"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#8490A2] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+            >
+              <PanelRightClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-4 custom-scrollbar text-xs">
@@ -856,6 +885,17 @@ export function ClipInspector({
           >
             <ChevronRight className="w-4 h-4" />
           </button>
+          {onCollapsePanel && (
+            <button
+              type="button"
+              onClick={onCollapsePanel}
+              title="Zwiń inspektor"
+              aria-label="Zwiń inspektor"
+              className="w-8 h-8 flex items-center justify-center rounded-lg text-[#8490A2] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+            >
+              <PanelRightClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 

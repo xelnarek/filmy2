@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import type { Request, RequestHandler, Response, NextFunction } from 'express';
+import type { RequestHandler } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
@@ -178,6 +178,90 @@ function createRateLimiter(
   };
 }
 
+
+function createFirebaseAuthMiddleware(): RequestHandler {
+  const required =
+    process.env.REQUIRE_FIREBASE_AUTH === 'true' ||
+    (isProduction && process.env.REQUIRE_FIREBASE_AUTH !== 'false');
+  const verifiedTokenCache = new Map<string, { uid: string; expiresAt: number }>();
+
+  return (req, res, next) => {
+    if (!required) {
+      next();
+      return;
+    }
+
+    const apiKey = process.env.FIREBASE_WEB_API_KEY?.trim();
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'Backend wymaga konfiguracji FIREBASE_WEB_API_KEY do weryfikacji kont użytkowników.'
+      });
+      return;
+    }
+
+    const authorization = req.get('authorization') || '';
+    const match = authorization.match(/^Bearer\s+(.+)$/i);
+    const token = match?.[1]?.trim() || '';
+    if (!token || token.length > 8192) {
+      res.status(401).json({
+        error: 'Zaloguj się przez konto Google w aplikacji, aby korzystać z chmurowych funkcji AI.'
+      });
+      return;
+    }
+
+    const now = Date.now();
+    const cached = verifiedTokenCache.get(token);
+    if (cached && cached.expiresAt > now) {
+      next();
+      return;
+    }
+    if (cached) verifiedTokenCache.delete(token);
+
+    void (async () => {
+      const response = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: token })
+        }
+      );
+
+      if (!response.ok) {
+        res.status(401).json({
+          error: 'Sesja logowania wygasła lub jest nieprawidłowa. Zaloguj się ponownie przez konto Google.'
+        });
+        return;
+      }
+
+      const payload = (await response.json()) as {
+        users?: Array<{ localId?: string; emailVerified?: boolean; disabled?: boolean }>;
+      };
+      const user = payload.users?.[0];
+      if (!user?.localId || user.disabled || user.emailVerified !== true) {
+        res.status(403).json({
+          error: 'Do korzystania z chmurowego AI wymagane jest aktywne, zweryfikowane konto Google.'
+        });
+        return;
+      }
+
+      verifiedTokenCache.set(token, { uid: user.localId, expiresAt: now + 5 * 60 * 1000 });
+      if (verifiedTokenCache.size > 3000) {
+        for (const [cachedToken, value] of verifiedTokenCache) {
+          if (value.expiresAt <= now) verifiedTokenCache.delete(cachedToken);
+        }
+      }
+      next();
+    })().catch(() => {
+      if (!res.headersSent) {
+        res.status(503).json({
+          error: 'Nie udało się potwierdzić sesji Firebase. Sprawdź połączenie i spróbuj ponownie.'
+        });
+      }
+    });
+  };
+}
+
 function jsonBodyWithLimit(limit: string): RequestHandler {
   const parser = express.json({ limit });
   return (req, res, next) => {
@@ -227,6 +311,7 @@ async function createServer() {
   app.post(
     '/api/tts/generate',
     createRateLimiter('tts', 20, 10 * 60 * 1000),
+    createFirebaseAuthMiddleware(),
     jsonBodyWithLimit('16kb'),
     async (req, res) => {
     try {
@@ -311,6 +396,7 @@ async function createServer() {
   app.post(
     '/api/transcribe-subtitles',
     createRateLimiter('transcription', 6, 10 * 60 * 1000),
+    createFirebaseAuthMiddleware(),
     jsonBodyWithLimit('48mb'),
     async (req, res) => {
     try {
@@ -552,6 +638,7 @@ async function createServer() {
   app.post(
     '/api/smart-montage',
     createRateLimiter('smart-montage', 8, 10 * 60 * 1000),
+    createFirebaseAuthMiddleware(),
     jsonBodyWithLimit('32mb'),
     async (req, res) => {
     try {

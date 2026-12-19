@@ -38,7 +38,7 @@ export function ProxyStatusBadge({
     return (
       <span
         title="Podgląd używa lekkiej kopii Proxy. Eksport MP4 zawsze korzysta z oryginału."
-        className={`inline-flex items-center px-1.5 py-0.5 rounded bg-[#00C2CB]/20 border border-[#00C2CB]/45 text-[9px] font-semibold tracking-wide text-[#2DD4DF] backdrop-blur-sm pointer-events-none ${className}`}
+        className={`inline-flex items-center px-1.5 py-0.5 rounded bg-[#C7A16B]/20 border border-[#C7A16B]/45 text-[9px] font-semibold tracking-wide text-[#F1D3A0] backdrop-blur-sm pointer-events-none ${className}`}
       >
         Proxy
       </span>
@@ -51,7 +51,7 @@ export function ProxyStatusBadge({
         title="Tworzenie lekkiej kopii roboczej Proxy w tle…"
         className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/75 border border-white/15 text-[9px] font-medium text-[#E2E8F0] backdrop-blur-sm pointer-events-none ${className}`}
       >
-        <Loader2 className="w-2.5 h-2.5 animate-spin text-[#2DD4DF]" />
+        <Loader2 className="w-2.5 h-2.5 animate-spin text-[#F1D3A0]" />
         <span>Proxy…</span>
       </span>
     );

@@ -4,6 +4,7 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   RotateCw,
   Trash2,
   Copy,
@@ -15,7 +16,8 @@ import {
   Blend,
   Unlink,
   Plus,
-  Wand2
+  Wand2,
+  PanelRightClose
 } from 'lucide-react';
 import type {
   AspectRatioMode,
@@ -85,6 +87,30 @@ interface ClipInspectorProps {
   onEditingMaskChange?: (active: boolean) => void;
   requestedSection?: 'basic' | 'comp' | 'fx' | null;
   requestedSectionKey?: number;
+  onCollapsePanel?: () => void;
+}
+
+function InspectorAccordion({
+  title,
+  children,
+  defaultOpen = false
+}: {
+  title: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+}) {
+  return (
+    <details
+      open={defaultOpen}
+      className="group overflow-hidden rounded-xl border border-white/[0.07] bg-[#0a0c0e]/45"
+    >
+      <summary className="flex min-h-[42px] list-none cursor-pointer items-center justify-between gap-2 px-3 py-2 text-[11px] font-semibold text-[#D4DCE7] transition-colors hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden">
+        <span>{title}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-[#8490A2] transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="space-y-3 px-3 pb-3 pt-1 text-xs">{children}</div>
+    </details>
+  );
 }
 
 const TRANSITION_OPTIONS: Array<{ value: TransitionType; label: string }> = [
@@ -166,7 +192,8 @@ export function ClipInspector({
   onUpdateOverlayKeyframeEasing,
   onEditingMaskChange,
   requestedSection = null,
-  requestedSectionKey = 0
+  requestedSectionKey = 0,
+  onCollapsePanel
 }: ClipInspectorProps) {
   const [section, setSection] = useState<'basic' | 'comp' | 'fx'>('basic');
   const [ovSection, setOvSection] = useState<'basic' | 'comp'>('basic');
@@ -232,17 +259,30 @@ export function ClipInspector({
               <span>Kompozycja</span>
             </button>
           </div>
-          {onClearSelectedOverlay && (
-            <button
-              type="button"
-              onClick={onClearSelectedOverlay}
-              title="Wróć do ustawień klipu V1"
-              aria-label="Zamknij inspekcję nakładki"
-              className="w-7 h-7 rounded-md flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer shrink-0"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
+          <div className="flex items-center gap-1 shrink-0">
+            {onCollapsePanel && (
+              <button
+                type="button"
+                onClick={onCollapsePanel}
+                title="Zwiń inspektor"
+                aria-label="Zwiń inspektor"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#8490A2] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+              >
+                <PanelRightClose className="w-4 h-4" />
+              </button>
+            )}
+            {onClearSelectedOverlay && (
+              <button
+                type="button"
+                onClick={onClearSelectedOverlay}
+                title="Wróć do ustawień klipu V1"
+                aria-label="Zamknij inspekcję nakładki"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3.5 custom-scrollbar text-xs">
@@ -291,6 +331,8 @@ export function ClipInspector({
           ) : (
             <>
 
+          {(selectedOverlay.kind === 'lower_third' || selectedOverlay.kind === 'sticker') && (
+            <InspectorAccordion title="Treść i styl" defaultOpen>
           {selectedOverlay.kind === 'lower_third' && (
             <div className="space-y-2">
               <label className="text-[#A9B3C1] font-medium block">Tekst belki</label>
@@ -362,9 +404,12 @@ export function ClipInspector({
               />
             </div>
           )}
+            </InspectorAccordion>
+          )}
 
           {/* Timing */}
-          <div className="space-y-2 pt-2.5 border-t border-white/[0.06]">
+          <InspectorAccordion title="Czas na osi" defaultOpen>
+          <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-[#A9B3C1]">Czas startu</span>
               <span className="font-mono tabular-nums text-white">
@@ -403,9 +448,11 @@ export function ClipInspector({
               className="w-full cursor-pointer"
             />
           </div>
+          </InspectorAccordion>
 
           {/* Position, Size, Rotation & Opacity with Keyframes */}
-          <div className="space-y-2.5 pt-2.5 border-t border-white/[0.06]">
+          <InspectorAccordion title="Pozycja i wygląd" defaultOpen>
+          <div className="space-y-2.5">
             <StudioSlider
               label="Szerokość na kadrze"
               ariaLabel="Rozmiar nakładki"
@@ -582,10 +629,12 @@ export function ClipInspector({
               </select>
             </div>
           </div>
+          </InspectorAccordion>
 
           {/* Audio controls for video PiP / B-roll */}
           {selectedOverlayClip?.type === 'video' && selectedOverlayClip.hasAudio && (
-            <div className="space-y-2 pt-2.5 border-t border-white/[0.06]">
+            <InspectorAccordion title="Audio nakładki">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[#A9B3C1]">Dźwięk nakładki</span>
                 <button
@@ -622,6 +671,7 @@ export function ClipInspector({
                 className="w-full cursor-pointer"
               />
             </div>
+            </InspectorAccordion>
           )}
 
           {/* Actions */}
@@ -657,9 +707,22 @@ export function ClipInspector({
   if (!selectedItem || !selectedClip) {
     return (
       <div className="h-full bg-[#121518] border border-white/[0.06] rounded-xl flex flex-col overflow-hidden">
-        <div className="h-11 px-3 border-b border-white/[0.06] flex items-center gap-2 shrink-0">
-          <Sliders className="w-3.5 h-3.5 text-[#00C2CB]" />
-          <span className="text-xs font-semibold text-white">Projekt i kadr</span>
+        <div className="h-11 px-3 border-b border-white/[0.06] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <Sliders className="w-3.5 h-3.5 text-[#00C2CB]" />
+            <span className="text-xs font-semibold text-white">Projekt i kadr</span>
+          </div>
+          {onCollapsePanel && (
+            <button
+              type="button"
+              onClick={onCollapsePanel}
+              title="Zwiń inspektor"
+              aria-label="Zwiń inspektor"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#8490A2] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+            >
+              <PanelRightClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
         <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-4 custom-scrollbar text-xs">
@@ -856,6 +919,17 @@ export function ClipInspector({
           >
             <ChevronRight className="w-4 h-4" />
           </button>
+          {onCollapsePanel && (
+            <button
+              type="button"
+              onClick={onCollapsePanel}
+              title="Zwiń inspektor"
+              aria-label="Zwiń inspektor"
+              className="w-8 h-8 flex items-center justify-center rounded-lg text-[#8490A2] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+            >
+              <PanelRightClose className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -870,6 +944,7 @@ export function ClipInspector({
 
         {section === 'basic' ? (
           <div className="space-y-4">
+            <InspectorAccordion title="Czas i prędkość" defaultOpen>
             {/* Duration */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -977,9 +1052,12 @@ export function ClipInspector({
               </div>
             )}
 
+            </InspectorAccordion>
+
             {/* Audio volume & Detach Audio (for video) */}
             {!isImage && selectedClip.hasAudio && (
-              <div className="space-y-2 pt-3 border-t border-white/[0.06]">
+              <InspectorAccordion title="Audio klipu">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[#A9B3C1] font-medium">Głośność klipu</span>
                   <button
@@ -1016,11 +1094,13 @@ export function ClipInspector({
                   </button>
                 )}
               </div>
+              </InspectorAccordion>
             )}
 
             {/* Fade In / Fade Out for video clips */}
             {!isImage && (
-              <div className="grid grid-cols-2 gap-2 pt-3 border-t border-white/[0.06]">
+              <InspectorAccordion title="Wygaszanie">
+              <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
                   <div className="flex justify-between text-[11px]">
                     <span className="text-[#A9B3C1]">Fade In</span>
@@ -1062,10 +1142,12 @@ export function ClipInspector({
                   />
                 </div>
               </div>
+              </InspectorAccordion>
             )}
 
             {/* Framing, Ken Burns & Rotation */}
-            <div className="space-y-2.5 pt-3 border-t border-white/[0.06]">
+            <InspectorAccordion title="Kadr i ruch">
+            <div className="space-y-2.5">
               <p className="text-[#A9B3C1] font-medium">Kadrowanie, ruch i obrót</p>
               <div className="grid grid-cols-3 gap-1.5">
                 {(['fit', 'fill', 'blur'] as FitMode[]).map((mode) => (
@@ -1249,6 +1331,7 @@ export function ClipInspector({
                 </button>
               </div>
             </div>
+            </InspectorAccordion>
 
             {/* Actions */}
             <div className="grid grid-cols-2 gap-1.5 pt-3 border-t border-white/[0.06]">

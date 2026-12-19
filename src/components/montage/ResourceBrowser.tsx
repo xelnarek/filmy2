@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Film, Layers, Palette, Plus, Music, Type, Mic, Search } from 'lucide-react';
+import { Film, Layers, Palette, Plus, Music, Type, Mic, Search, PanelLeftClose } from 'lucide-react';
 import type {
   AudioTrackItem,
   ColorAdjustments,
@@ -51,6 +51,7 @@ interface ResourceBrowserProps {
   onReplaceTimelineItems: (items: TimelineItem[]) => void;
   onUpdateSettings: (updates: Partial<ProjectSettings>) => void;
   onDetachAudioFromSelected?: () => void;
+  onCollapsePanel?: () => void;
 }
 
 const TABS: Array<{
@@ -58,7 +59,7 @@ const TABS: Array<{
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: 'media', label: 'Media', icon: Film },
+  { id: 'media', label: 'Wstaw', icon: Film },
   { id: 'overlays', label: 'Nakładki', icon: Layers },
   { id: 'subtitles', label: 'Napisy', icon: Type },
   { id: 'audio', label: 'Audio', icon: Mic },
@@ -91,7 +92,8 @@ export function ResourceBrowser({
   onRemoveAudioTrack,
   onReplaceTimelineItems,
   onUpdateSettings,
-  onDetachAudioFromSelected
+  onDetachAudioFromSelected,
+  onCollapsePanel
 }: ResourceBrowserProps) {
   const [mediaSearch, setMediaSearch] = useState('');
   const [mediaTypeFilter, setMediaTypeFilter] = useState<'all' | MediaType>('all');
@@ -107,7 +109,7 @@ export function ResourceBrowser({
 
   return (
     <div className="h-full bg-[#121518] border border-white/[0.06] rounded-xl flex flex-col overflow-hidden">
-      <div className="hidden lg:grid grid-cols-5 px-1 border-b border-white/[0.06] shrink-0">
+      <div className="hidden lg:grid grid-cols-[repeat(5,minmax(0,1fr))_32px] px-1 border-b border-white/[0.06] shrink-0">
         {TABS.map((t) => {
           const Icon = t.icon;
           const isActive = activeTab === t.id;
@@ -137,6 +139,17 @@ export function ResourceBrowser({
             </button>
           );
         })}
+        {onCollapsePanel && (
+          <button
+            type="button"
+            onClick={onCollapsePanel}
+            title="Zwiń panel narzędzi"
+            aria-label="Zwiń panel narzędzi"
+            className="h-[50px] w-full flex items-center justify-center rounded-lg text-[#8490A2] hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+          >
+            <PanelLeftClose className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto studio-scroll p-3 custom-scrollbar space-y-3">

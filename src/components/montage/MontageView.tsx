@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
-import { X } from 'lucide-react';
+import { Blend, ChevronLeft, ChevronRight, Copy, Maximize, Palette, Trash2, Wand2, X } from 'lucide-react';
 import type {
   AspectRatioMode,
   AudioTrackItem,
@@ -86,6 +86,23 @@ import {
   updateKeyframeEasingAtTime,
   upsertKeyframe
 } from '../../core/keyframeEngine';
+
+const PANEL_VISIBILITY_KEY = 'kapi_panel_visibility_v1';
+
+function loadSavedPanelVisibility(): { left: boolean; right: boolean } {
+  if (typeof window === 'undefined') return { left: false, right: false };
+  try {
+    const raw = window.localStorage.getItem(PANEL_VISIBILITY_KEY);
+    if (!raw) return { left: false, right: false };
+    const parsed = JSON.parse(raw) as { left?: unknown; right?: unknown };
+    return {
+      left: parsed.left === true,
+      right: parsed.right === true
+    };
+  } catch {
+    return { left: false, right: false };
+  }
+}
 
 const PANEL_WIDTHS_KEY = 'kapi_panel_widths_v1';
 function loadSavedPanelWidths(): { left: number; right: number } {
@@ -310,12 +327,25 @@ export function MontageView({
   const [requestedInspectorSection, setRequestedInspectorSection] = useState<'basic' | 'comp' | 'fx' | null>(null);
   const [requestedInspectorKey, setRequestedInspectorKey] = useState(0);
   const [panelWidths, setPanelWidths] = useState<{ left: number; right: number }>(loadSavedPanelWidths);
+  const [collapsedPanels, setCollapsedPanels] = useState<{ left: boolean; right: boolean }>(
+    loadSavedPanelVisibility
+  );
 
   useEffect(() => {
     try {
       window.localStorage.setItem(PANEL_WIDTHS_KEY, JSON.stringify(panelWidths));
+      window.localStorage.setItem(PANEL_VISIBILITY_KEY, JSON.stringify(collapsedPanels));
     } catch {}
-  }, [panelWidths]);
+  }, [panelWidths, collapsedPanels]);
+
+  useEffect(() => {
+    if (!mobileSheet) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileSheet(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileSheet]);
 
   const lutMetaId = project.settings.lut?.id;
   const lutMetaHash = project.settings.lut?.hash;
@@ -1396,6 +1426,50 @@ export function MontageView({
     if (!isDesktop) setMobileSheet(tab);
   };
 
+  const openMobileSheet = (sheet: Exclude<MobileCapCutSheet, null>) => {
+    if (
+      sheet === 'media' ||
+      sheet === 'overlays' ||
+      sheet === 'subtitles' ||
+      sheet === 'audio' ||
+      sheet === 'color'
+    ) {
+      setResourceTab(sheet);
+    }
+    setMobileSheet((current) => (current === sheet ? null : sheet));
+    if (sheet === 'inspector') {
+      setRequestedInspectorSection('basic');
+      setRequestedInspectorKey((key) => key + 1);
+    }
+  };
+
+  const openMobileInspectorSection = (section: 'basic' | 'comp' | 'fx') => {
+    if (mobileSheet === 'inspector' && requestedInspectorSection === section) {
+      setMobileSheet(null);
+      return;
+    }
+    setRequestedInspectorSection(section);
+    setRequestedInspectorKey((key) => key + 1);
+    setMobileSheet('inspector');
+  };
+
+  const duplicateMobileSelection = () => {
+    if (selectedOverlayId) onDuplicateOverlayItem(selectedOverlayId);
+    else if (selectedItemId) onDuplicateTimelineItem(selectedItemId);
+    setMobileSheet(null);
+  };
+
+  const deleteMobileSelection = () => {
+    if (selectedOverlayId) {
+      onRemoveOverlayItem(selectedOverlayId);
+      setSelectedOverlayId(null);
+    } else if (selectedItemId) {
+      onDeleteTimelineItem(selectedItemId);
+    }
+    setMobileClipBarActive(false);
+    setMobileSheet(null);
+  };
+
   const handleDetachAudioFromSelected = useCallback(() => {
     if (!selectedItem || !selectedClip || selectedClip.type !== 'video' || !selectedClip.hasAudio || !selectedClip.objectUrl) {
       toast.showInfo('Zaznacz klip wideo z dźwiękiem na osi V1.');
@@ -1448,6 +1522,7 @@ export function MontageView({
       onApplyCardTemplate={handleApplyCardTemplate}
       onSelectOverlay={(id) => {
         setSelectedOverlayId(id);
+        if (!isDesktop) setMobileClipBarActive(true);
         const found = (project.overlayItems || []).find((ov) => ov.id === id);
         if (found) handleSeek(found.timelineStart);
       }}
@@ -1464,6 +1539,7 @@ export function MontageView({
       onReplaceTimelineItems={onReplaceTimelineItems}
       onUpdateSettings={onUpdateSettings}
       onDetachAudioFromSelected={handleDetachAudioFromSelected}
+      onCollapsePanel={() => setCollapsedPanels((current) => ({ ...current, left: true }))}
     />
   );
 
@@ -1536,6 +1612,7 @@ export function MontageView({
       onEditingMaskChange={setEditingMask}
       requestedSection={requestedInspectorSection}
       requestedSectionKey={requestedInspectorKey}
+      onCollapsePanel={() => setCollapsedPanels((current) => ({ ...current, right: true }))}
     />
   );
 
@@ -1680,23 +1757,42 @@ export function MontageView({
 
       {isDesktop ? (
         <>
-          {/* DESKTOP 3-PANE WORKSPACE WITH DRAGGABLE SPLITTERS */}
+          {/* DESKTOP WORKSPACE — collapsible resources and inspector panels */}
           <div className="flex flex-1 min-h-0 gap-1 overflow-hidden">
-            <div
-              style={{ width: `${panelWidths.left}px` }}
-              className="shrink-0 min-w-0 min-h-0 overflow-hidden"
-            >
-              {sharedResourceBrowser}
-            </div>
-            <DesktopPanelSplitter
-              label="Zmień szerokość panelu zasobów"
-              onResizeDelta={(dx) =>
-                setPanelWidths((prev) => ({
-                  ...prev,
-                  left: Math.max(232, Math.min(440, prev.left + dx))
-                }))
-              }
-            />
+            {collapsedPanels.left ? (
+              <div className="w-9 shrink-0 rounded-xl border border-white/[0.06] bg-[#121518] flex flex-col items-center py-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCollapsedPanels((current) => ({ ...current, left: false }))}
+                  title="Rozwiń panel Wstaw media"
+                  aria-label="Rozwiń panel Wstaw media"
+                  className="w-8 h-9 rounded-lg flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <span className="text-[9px] [writing-mode:vertical-rl] rotate-180 text-[#7B8696] tracking-[0.12em] uppercase">
+                  Wstaw
+                </span>
+              </div>
+            ) : (
+              <>
+                <div
+                  style={{ width: `${panelWidths.left}px` }}
+                  className="shrink-0 min-w-0 min-h-0 overflow-hidden"
+                >
+                  {sharedResourceBrowser}
+                </div>
+                <DesktopPanelSplitter
+                  label="Zmień szerokość panelu zasobów"
+                  onResizeDelta={(dx) =>
+                    setPanelWidths((prev) => ({
+                      ...prev,
+                      left: Math.max(232, Math.min(440, prev.left + dx))
+                    }))
+                  }
+                />
+              </>
+            )}
             <div className="flex-1 min-w-0 min-h-0 flex flex-col">
               <MontagePreviewStage
                 playerBoxRef={playerBoxRef}
@@ -1751,28 +1847,51 @@ export function MontageView({
                 onUpdateSubtitleTransform={handleUpdateSubtitleTransform}
                 onUpdateOverlayPosition={handleUpdateOverlayPosition}
                 onUpdateOverlayTransform={handleUpdateOverlayTransform}
-                onSelectOverlay={(id) => setSelectedOverlayId(id)}
+                onSelectOverlay={(id) => {
+        setSelectedOverlayId(id);
+        if (!isDesktop) setMobileClipBarActive(true);
+      }}
                 eyedropperActive={eyedropperActive}
                 onSampleChromaColor={handleSampleChromaColor}
                 editingMask={editingMask}
                 onUpdateActiveMask={handleUpdateActiveMask}
               />
             </div>
-            <DesktopPanelSplitter
-              label="Zmień szerokość inspektora"
-              onResizeDelta={(dx) =>
-                setPanelWidths((prev) => ({
-                  ...prev,
-                  right: Math.max(244, Math.min(380, prev.right - dx))
-                }))
-              }
-            />
-            <div
-              style={{ width: `${panelWidths.right}px` }}
-              className="shrink-0 min-w-0 min-h-0 overflow-y-auto custom-scrollbar"
-            >
-              {sharedInspector}
-            </div>
+            {!collapsedPanels.right && (
+              <>
+                <DesktopPanelSplitter
+                  label="Zmień szerokość inspektora"
+                  onResizeDelta={(dx) =>
+                    setPanelWidths((prev) => ({
+                      ...prev,
+                      right: Math.max(244, Math.min(380, prev.right - dx))
+                    }))
+                  }
+                />
+                <div
+                  style={{ width: `${panelWidths.right}px` }}
+                  className="shrink-0 min-w-0 min-h-0 overflow-y-auto custom-scrollbar"
+                >
+                  {sharedInspector}
+                </div>
+              </>
+            )}
+            {collapsedPanels.right && (
+              <div className="w-9 shrink-0 rounded-xl border border-white/[0.06] bg-[#121518] flex flex-col items-center py-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCollapsedPanels((current) => ({ ...current, right: false }))}
+                  title="Rozwiń inspektor klipu"
+                  aria-label="Rozwiń inspektor klipu"
+                  className="w-8 h-9 rounded-lg flex items-center justify-center text-[#A9B3C1] hover:text-white hover:bg-white/[0.06] cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="text-[9px] [writing-mode:vertical-rl] text-[#7B8696] tracking-[0.12em] uppercase">
+                  Inspektor
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Desktop Timeline */}
@@ -1835,7 +1954,10 @@ export function MontageView({
                 onUpdateSubtitleTransform={handleUpdateSubtitleTransform}
                 onUpdateOverlayPosition={handleUpdateOverlayPosition}
                 onUpdateOverlayTransform={handleUpdateOverlayTransform}
-                onSelectOverlay={(id) => setSelectedOverlayId(id)}
+                onSelectOverlay={(id) => {
+                  setSelectedOverlayId(id);
+                  if (!isDesktop) setMobileClipBarActive(true);
+                }}
                 eyedropperActive={eyedropperActive}
                 onSampleChromaColor={handleSampleChromaColor}
                 editingMask={editingMask}
@@ -1866,6 +1988,7 @@ export function MontageView({
                     {mobileSheet === 'audio' && 'Dźwięk i muzyka'}
                     {mobileSheet === 'color' && 'Kolor i filtry'}
                     {mobileSheet === 'format' && 'Format i kadrowanie'}
+                    {mobileSheet === 'more' && 'Więcej narzędzi'}
                   </span>
                 </div>
                 <button
@@ -1879,6 +2002,101 @@ export function MontageView({
               </div>
               <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-2.5">
                 {mobileSheet === 'inspector' && sharedInspector}
+                {mobileSheet === 'more' && (
+                  <div className="space-y-3 p-1">
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openMobileSheet('color')}
+                        className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
+                      >
+                        <Palette className="w-5 h-5 text-[#2DD4DF]" />
+                        <span className="text-[11px] font-medium">Kolor</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openMobileSheet('format')}
+                        className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
+                      >
+                        <Maximize className="w-5 h-5 text-[#2DD4DF]" />
+                        <span className="text-[11px] font-medium">Format</span>
+                      </button>
+                      {onOpenTemplates && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileSheet(null);
+                            onOpenTemplates();
+                          }}
+                          className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
+                        >
+                          <Wand2 className="w-5 h-5 text-[#2DD4DF]" />
+                          <span className="text-[11px] font-medium">Szablony</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {!selectedOverlay && selectedItem && (
+                      <div className="space-y-2 border-t border-white/[0.06] pt-3">
+                        <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7B8696]">
+                          Zaznaczony klip
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openMobileInspectorSection('comp')}
+                            className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
+                          >
+                            <Blend className="w-4 h-4 text-[#2DD4DF]" />
+                            Kompozycja i maska
+                          </button>
+                          <button
+                            type="button"
+                            onClick={duplicateMobileSelection}
+                            className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
+                          >
+                            <Copy className="w-4 h-4 text-[#2DD4DF]" />
+                            Duplikuj
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={deleteMobileSelection}
+                          className="min-h-[42px] w-full rounded-xl border border-rose-500/20 bg-rose-500/[0.08] hover:bg-rose-500/[0.14] flex items-center justify-center gap-2 text-xs font-semibold text-rose-300 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          Usuń zaznaczony klip
+                        </button>
+                      </div>
+                    )}
+
+                    {selectedOverlay && (
+                      <div className="space-y-2 border-t border-white/[0.06] pt-3">
+                        <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7B8696]">
+                          Zaznaczona nakładka
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={duplicateMobileSelection}
+                            className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
+                          >
+                            <Copy className="w-4 h-4 text-[#2DD4DF]" />
+                            Duplikuj
+                          </button>
+                          <button
+                            type="button"
+                            onClick={deleteMobileSelection}
+                            className="min-h-[44px] rounded-xl border border-rose-500/20 bg-rose-500/[0.08] hover:bg-rose-500/[0.14] flex items-center justify-center gap-2 text-xs font-semibold text-rose-300 cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                            Usuń
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
                 {mobileSheet === 'format' && (
                   <div className="space-y-4 p-1.5 text-xs">
                     <div className="space-y-1.5">
@@ -1981,7 +2199,15 @@ export function MontageView({
 
           {/* CapCut-Style Fixed Bottom Contextual Toolbar */}
           <MobileCapCutBar
-            hasSelectedClip={Boolean(mobileClipBarActive && (selectedItem || selectedOverlay))}
+            selectionKind={
+              mobileClipBarActive
+                ? selectedOverlay
+                  ? 'overlay'
+                  : selectedItem
+                    ? 'clip'
+                    : null
+                : null
+            }
             activeSheet={mobileSheet}
             activeInspectorSection={requestedInspectorSection || 'basic'}
             onDeselectClip={() => {
@@ -1993,50 +2219,9 @@ export function MontageView({
               setMobileSheet(null);
               onOpenSmartMontage?.();
             }}
-            onOpenSheet={(sheet) => {
-              if (mobileSheet === sheet) {
-                setMobileSheet(null);
-                return;
-              }
-              if (
-                sheet === 'media' ||
-                sheet === 'overlays' ||
-                sheet === 'subtitles' ||
-                sheet === 'audio' ||
-                sheet === 'color'
-              ) {
-                setResourceTab(sheet);
-              }
-              setMobileSheet(sheet);
-              if (sheet === 'inspector') {
-                setRequestedInspectorSection('basic');
-                setRequestedInspectorKey((k) => k + 1);
-              }
-            }}
-            onOpenInspectorSection={(section) => {
-              if (mobileSheet === 'inspector' && requestedInspectorSection === section) {
-                setMobileSheet(null);
-                return;
-              }
-              setRequestedInspectorSection(section);
-              setRequestedInspectorKey((k) => k + 1);
-              setMobileSheet('inspector');
-            }}
+            onOpenSheet={openMobileSheet}
+            onOpenInspectorSection={openMobileInspectorSection}
             onSplitAtPlayhead={handleSplitAtPlayhead}
-            onDuplicateSelected={() => {
-              if (selectedOverlayId) onDuplicateOverlayItem(selectedOverlayId);
-              else if (selectedItemId) onDuplicateTimelineItem(selectedItemId);
-            }}
-            onDeleteSelected={() => {
-              if (selectedOverlayId) {
-                onRemoveOverlayItem(selectedOverlayId);
-                setSelectedOverlayId(null);
-              } else if (selectedItemId) {
-                onDeleteTimelineItem(selectedItemId);
-              }
-              setMobileClipBarActive(false);
-              setMobileSheet(null);
-            }}
           />
         </div>
       )}

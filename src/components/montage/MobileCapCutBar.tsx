@@ -7,14 +7,15 @@ import {
   Palette,
   Maximize,
   ChevronLeft,
+  ChevronDown,
   Scissors,
   Gauge,
   Volume2,
   Blend,
-  Crop,
   Copy,
-  Trash2,
-  Layers
+  Layers,
+  MoreHorizontal,
+  Move
 } from 'lucide-react';
 
 export type MobileCapCutSheet =
@@ -25,10 +26,13 @@ export type MobileCapCutSheet =
   | 'audio'
   | 'color'
   | 'inspector'
-  | 'format';
+  | 'format'
+  | 'more';
+
+export type MobileSelectionKind = 'clip' | 'overlay' | null;
 
 interface MobileCapCutBarProps {
-  hasSelectedClip: boolean;
+  selectionKind: MobileSelectionKind;
   activeSheet: MobileCapCutSheet;
   activeInspectorSection?: 'basic' | 'comp' | 'fx';
   onDeselectClip: () => void;
@@ -36,8 +40,6 @@ interface MobileCapCutBarProps {
   onOpenSheet: (sheet: Exclude<MobileCapCutSheet, null>) => void;
   onOpenInspectorSection?: (section: 'basic' | 'comp' | 'fx') => void;
   onSplitAtPlayhead: () => void;
-  onDuplicateSelected: () => void;
-  onDeleteSelected: () => void;
 }
 
 interface BarAction {
@@ -46,22 +48,27 @@ interface BarAction {
   icon: React.ComponentType<{ className?: string }>;
   active?: boolean;
   accent?: boolean;
-  danger?: boolean;
   onClick: () => void;
 }
 
 export function MobileCapCutBar({
-  hasSelectedClip,
+  selectionKind,
   activeSheet,
   activeInspectorSection = 'basic',
   onDeselectClip,
   onOpenSmartMontage,
   onOpenSheet,
   onOpenInspectorSection,
-  onSplitAtPlayhead,
-  onDuplicateSelected,
-  onDeleteSelected
+  onSplitAtPlayhead
 }: MobileCapCutBarProps) {
+  const openSection = (section: 'basic' | 'comp' | 'fx') => {
+    if (onOpenInspectorSection) {
+      onOpenInspectorSection(section);
+    } else {
+      onOpenSheet('inspector');
+    }
+  };
+
   const defaultActions: BarAction[] = [
     {
       id: 'smart',
@@ -79,7 +86,7 @@ export function MobileCapCutBar({
     },
     {
       id: 'overlays',
-      label: 'Nakładki',
+      label: 'Warstwy',
       icon: Layers,
       active: activeSheet === 'overlays',
       onClick: () => onOpenSheet('overlays')
@@ -99,28 +106,13 @@ export function MobileCapCutBar({
       onClick: () => onOpenSheet('audio')
     },
     {
-      id: 'color',
-      label: 'Kolor',
-      icon: Palette,
-      active: activeSheet === 'color',
-      onClick: () => onOpenSheet('color')
-    },
-    {
-      id: 'format',
-      label: 'Format',
-      icon: Maximize,
-      active: activeSheet === 'format',
-      onClick: () => onOpenSheet('format')
+      id: 'more',
+      label: 'Więcej',
+      icon: MoreHorizontal,
+      active: activeSheet === 'more',
+      onClick: () => onOpenSheet('more')
     }
   ];
-
-  const openSection = (sec: 'basic' | 'comp' | 'fx') => {
-    if (onOpenInspectorSection) {
-      onOpenInspectorSection(sec);
-    } else {
-      onOpenSheet('inspector');
-    }
-  };
 
   const clipActions: BarAction[] = [
     {
@@ -144,115 +136,110 @@ export function MobileCapCutBar({
       onClick: () => openSection('basic')
     },
     {
-      id: 'volume',
-      label: 'Dźwięk',
+      id: 'audio',
+      label: 'Audio',
       icon: Volume2,
       active: activeSheet === 'audio',
       onClick: () => onOpenSheet('audio')
     },
     {
-      id: 'compositing',
-      label: 'Maska',
-      icon: Layers,
-      active: activeSheet === 'inspector' && activeInspectorSection === 'comp',
-      onClick: () => openSection('comp')
-    },
-    {
-      id: 'transition',
+      id: 'transitions',
       label: 'Przejścia',
       icon: Blend,
       active: activeSheet === 'inspector' && activeInspectorSection === 'fx',
       onClick: () => openSection('fx')
     },
     {
-      id: 'color',
-      label: 'Kolor',
-      icon: Palette,
-      active: activeSheet === 'color',
-      onClick: () => onOpenSheet('color')
-    },
-    {
-      id: 'crop',
-      label: 'Kadruj',
-      icon: Crop,
-      active: activeSheet === 'format',
-      onClick: () => onOpenSheet('format')
-    },
-    {
-      id: 'duplicate',
-      label: 'Kopiuj',
-      icon: Copy,
-      onClick: onDuplicateSelected
-    },
-    {
-      id: 'delete',
-      label: 'Usuń',
-      icon: Trash2,
-      danger: true,
-      onClick: onDeleteSelected
+      id: 'more',
+      label: 'Więcej',
+      icon: MoreHorizontal,
+      active: activeSheet === 'more',
+      onClick: () => onOpenSheet('more')
     }
   ];
 
-  const actions = hasSelectedClip ? clipActions : defaultActions;
+  const overlayActions: BarAction[] = [
+    {
+      id: 'back',
+      label: 'Wstecz',
+      icon: ChevronLeft,
+      onClick: onDeselectClip
+    },
+    {
+      id: 'position',
+      label: 'Pozycja',
+      icon: Move,
+      active: activeSheet === 'inspector' && activeInspectorSection === 'basic',
+      onClick: () => openSection('basic')
+    },
+    {
+      id: 'composition',
+      label: 'Kompozycja',
+      icon: Blend,
+      active: activeSheet === 'inspector' && activeInspectorSection === 'comp',
+      onClick: () => openSection('comp')
+    },
+    {
+      id: 'audio',
+      label: 'Audio',
+      icon: Volume2,
+      active: activeSheet === 'audio',
+      onClick: () => onOpenSheet('audio')
+    },
+    {
+      id: 'more',
+      label: 'Więcej',
+      icon: MoreHorizontal,
+      active: activeSheet === 'more',
+      onClick: () => onOpenSheet('more')
+    }
+  ];
+
+  const actions =
+    selectionKind === 'overlay'
+      ? overlayActions
+      : selectionKind === 'clip'
+        ? clipActions
+        : defaultActions;
 
   return (
     <div
       role="toolbar"
-      aria-label={hasSelectedClip ? 'Narzędzia zaznaczonego klipu' : 'Narzędzia edytora'}
+      aria-label={
+        selectionKind === 'overlay'
+          ? 'Narzędzia zaznaczonej nakładki'
+          : selectionKind === 'clip'
+            ? 'Narzędzia zaznaczonego klipu'
+            : 'Narzędzia edytora'
+      }
       data-testid="mobile-capcut-bar"
-      className="mobile-editor-toolbar lg:hidden shrink-0 bg-[#121518] border border-white/[0.06] rounded-xl px-0.5 py-0.5"
+      className="mobile-editor-toolbar lg:hidden shrink-0 bg-[#121518] border border-white/[0.06] rounded-xl px-1 py-1"
     >
-      {hasSelectedClip ? (
-        <div className="w-full flex items-center gap-0.5 overflow-x-auto no-scrollbar snap-x snap-mandatory">
-          {actions.map((action) => {
-            const Icon = action.icon;
-            const colorClass = action.danger
-              ? 'text-rose-300 hover:text-rose-200'
-              : action.active
-                ? 'text-[#2DD4DF] bg-[#00C2CB]/[0.14]'
-                : action.accent
-                  ? 'text-[#2DD4DF] hover:text-white'
-                  : 'text-[#B4BECC] hover:text-white';
-            return (
-              <button
-                key={action.id}
-                type="button"
-                onClick={action.onClick}
-                className={`relative snap-start min-w-[54px] min-h-[42px] px-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer shrink-0 ${colorClass}`}
-              >
-                <Icon className="w-[16px] h-[16px] shrink-0" />
-                <span className="text-[10px] leading-none font-medium whitespace-nowrap">
-                  {action.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="w-full grid grid-cols-7 gap-0.5">
-          {actions.map((action) => {
-            const Icon = action.icon;
-            const colorClass = action.active
-              ? 'text-[#2DD4DF] bg-[#00C2CB]/[0.14]'
-              : action.accent
-                ? 'text-[#2DD4DF] hover:text-white'
-                : 'text-[#B4BECC] hover:text-white';
-            return (
-              <button
-                key={action.id}
-                type="button"
-                onClick={action.onClick}
-                className={`relative min-w-0 min-h-[42px] px-0.5 rounded-lg flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer ${colorClass}`}
-              >
-                <Icon className="w-[15px] h-[15px] shrink-0" />
-                <span className="text-[9.5px] sm:text-[10px] leading-none font-medium whitespace-nowrap truncate max-w-full">
-                  {action.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
+      <div className="w-full grid grid-cols-6 gap-0.5">
+        {actions.map((action) => {
+          const Icon = action.icon;
+          const colorClass = action.active
+            ? 'text-[#2DD4DF] bg-[#00C2CB]/[0.14]'
+            : action.accent
+              ? 'text-[#2DD4DF] hover:text-white'
+              : 'text-[#B4BECC] hover:text-white';
+          return (
+            <button
+              key={action.id}
+              type="button"
+              onClick={action.onClick}
+              aria-pressed={action.active}
+              className={`relative min-w-0 min-h-[42px] px-0.5 rounded-lg flex flex-col items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer ${colorClass}`}
+            >
+              <Icon className="w-[16px] h-[16px] shrink-0" />
+              <span className="text-[9.5px] sm:text-[10px] leading-none font-medium whitespace-nowrap truncate max-w-full">
+                {action.label}
+              </span>
+              {action.id === 'more' && <ChevronDown className="sr-only" aria-hidden="true" />}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

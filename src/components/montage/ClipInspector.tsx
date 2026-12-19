@@ -331,6 +331,8 @@ export function ClipInspector({
           ) : (
             <>
 
+          {(selectedOverlay.kind === 'lower_third' || selectedOverlay.kind === 'sticker') && (
+            <InspectorAccordion title="Treść i styl" defaultOpen>
           {selectedOverlay.kind === 'lower_third' && (
             <div className="space-y-2">
               <label className="text-[#A9B3C1] font-medium block">Tekst belki</label>
@@ -402,9 +404,12 @@ export function ClipInspector({
               />
             </div>
           )}
+            </InspectorAccordion>
+          )}
 
           {/* Timing */}
-          <div className="space-y-2 pt-2.5 border-t border-white/[0.06]">
+          <InspectorAccordion title="Czas na osi" defaultOpen>
+          <div className="space-y-2">
             <div className="flex justify-between">
               <span className="text-[#A9B3C1]">Czas startu</span>
               <span className="font-mono tabular-nums text-white">
@@ -443,9 +448,11 @@ export function ClipInspector({
               className="w-full cursor-pointer"
             />
           </div>
+          </InspectorAccordion>
 
           {/* Position, Size, Rotation & Opacity with Keyframes */}
-          <div className="space-y-2.5 pt-2.5 border-t border-white/[0.06]">
+          <InspectorAccordion title="Pozycja i wygląd" defaultOpen>
+          <div className="space-y-2.5">
             <StudioSlider
               label="Szerokość na kadrze"
               ariaLabel="Rozmiar nakładki"
@@ -622,10 +629,12 @@ export function ClipInspector({
               </select>
             </div>
           </div>
+          </InspectorAccordion>
 
           {/* Audio controls for video PiP / B-roll */}
           {selectedOverlayClip?.type === 'video' && selectedOverlayClip.hasAudio && (
-            <div className="space-y-2 pt-2.5 border-t border-white/[0.06]">
+            <InspectorAccordion title="Audio nakładki">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[#A9B3C1]">Dźwięk nakładki</span>
                 <button
@@ -662,6 +671,7 @@ export function ClipInspector({
                 className="w-full cursor-pointer"
               />
             </div>
+            </InspectorAccordion>
           )}
 
           {/* Actions */}

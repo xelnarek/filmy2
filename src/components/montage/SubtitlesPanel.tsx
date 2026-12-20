@@ -503,7 +503,7 @@ export function SubtitlesPanel({
               onClick={() => setSubTab(tab.id)}
               className={`min-h-[36px] px-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors truncate ${
                 active
-                  ? 'bg-[#1b2025] text-[#F1D3A0] border border-white/[0.06]'
+                  ? 'bg-[#1b2025] text-[#F4CC86] border border-white/[0.06]'
                   : 'text-[#A9B3C1] hover:text-white border border-transparent'
               }`}
             >
@@ -522,7 +522,7 @@ export function SubtitlesPanel({
                 Silnik transkrypcji PL
               </label>
               {engineMode !== 'gemini_cloud' && (
-                <span className="inline-flex items-center gap-1 text-[10px] text-[#F1D3A0]">
+                <span className="inline-flex items-center gap-1 text-[10px] text-[#F4CC86]">
                   <HardDrive className="w-3 h-3" />
                   {isModelCached ? 'W cache offline' : 'Cache PWA'}
                 </span>
@@ -534,7 +534,7 @@ export function SubtitlesPanel({
                 value={engineMode}
                 disabled={isGenerating}
                 onChange={(e) => handleSelectEngine(e.target.value as SubtitleEngineMode)}
-                className="toolbar-select flex-1 min-w-0 min-h-[44px] lg:min-h-[38px] lg:h-[38px] px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white focus:border-[#C7A16B] focus:outline-none disabled:opacity-55"
+                className="toolbar-select flex-1 min-w-0 min-h-[44px] lg:min-h-[38px] lg:h-[38px] px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white focus:border-[#D6A75F] focus:outline-none disabled:opacity-55"
               >
                 {ENGINE_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -550,7 +550,7 @@ export function SubtitlesPanel({
                 title="Informacje o modelu i rozmiarze wag (560–600 MB / 250 MB)"
                 className={`min-w-[44px] min-h-[44px] lg:min-w-[38px] lg:min-h-[38px] lg:w-[38px] lg:h-[38px] rounded-lg border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                   showEngineInfo
-                    ? 'bg-[#C7A16B]/15 border-[#C7A16B] text-[#F1D3A0]'
+                    ? 'bg-[#D6A75F]/15 border-[#D6A75F] text-[#F4CC86]'
                     : 'bg-[#1b2025] border-white/[0.06] text-[#A9B3C1] hover:text-white'
                 }`}
               >
@@ -579,7 +579,7 @@ export function SubtitlesPanel({
               type="button"
               onClick={handleGenerateAi}
               disabled={isGenerating || isCloudUnavailable}
-              className="flex-1 min-h-[44px] px-3 rounded-lg bg-[#C7A16B] hover:bg-[#F1D3A0] disabled:opacity-45 text-[#1C160D] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="flex-1 min-h-[44px] px-3 rounded-lg bg-[#D6A75F] hover:bg-[#F4CC86] disabled:opacity-45 text-[#1C160D] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               {isGenerating ? (
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
@@ -602,18 +602,18 @@ export function SubtitlesPanel({
           </div>
 
           {downloadProgress && (
-            <div className="rounded-lg bg-[#121518] border border-[#C7A16B]/30 p-2.5 space-y-1.5">
+            <div className="rounded-lg bg-[#121518] border border-[#D6A75F]/30 p-2.5 space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-medium text-[#E5E9F0] truncate">
                   Pobieranie wag modelu{downloadProgress.activeFile ? `: ${downloadProgress.activeFile}` : '…'}
                 </span>
-                <span className="font-mono tabular-nums text-[#C7A16B] shrink-0">
+                <span className="font-mono tabular-nums text-[#D6A75F] shrink-0">
                   {downloadProgress.percent}%
                 </span>
               </div>
               <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
                 <div
-                  className="h-full bg-[#C7A16B] transition-all duration-150"
+                  className="h-full bg-[#D6A75F] transition-all duration-150"
                   style={{ width: `${downloadProgress.percent}%` }}
                 />
               </div>
@@ -634,13 +634,13 @@ export function SubtitlesPanel({
             <div className="rounded-lg bg-[#121518] border border-white/[0.06] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="font-medium text-[#E5E9F0]">Postęp transkrypcji mowy</span>
-                <span className="font-mono tabular-nums text-[#F1D3A0] font-semibold">
+                <span className="font-mono tabular-nums text-[#F4CC86] font-semibold">
                   {transcribePercent}%
                 </span>
               </div>
               <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
                 <div
-                  className="h-full bg-[#F1D3A0] transition-all duration-200"
+                  className="h-full bg-[#F4CC86] transition-all duration-200"
                   style={{ width: `${transcribePercent}%` }}
                 />
               </div>
@@ -675,7 +675,7 @@ export function SubtitlesPanel({
               onClick={() => srtInputRef.current?.click()}
               className="min-h-[44px] lg:min-h-[38px] rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F5F7FA] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
-              <Upload className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Upload className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Wczytaj SRT</span>
             </button>
             <button
@@ -684,7 +684,7 @@ export function SubtitlesPanel({
               disabled={sortedLayers.length === 0}
               className="min-h-[44px] lg:min-h-[38px] rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] disabled:opacity-40 text-[#F5F7FA] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Download className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Eksport SRT</span>
             </button>
           </div>
@@ -696,7 +696,7 @@ export function SubtitlesPanel({
         <section className="space-y-2.5">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-[#F5F7FA]">Biblioteka animowanych napisów</span>
-            <span className="font-mono tabular-nums text-[11px] text-[#C7A16B]">
+            <span className="font-mono tabular-nums text-[11px] text-[#D6A75F]">
               {formatTimeSimple(currentTime)}
             </span>
           </div>
@@ -711,7 +711,7 @@ export function SubtitlesPanel({
                   onClick={() => handleSelectSubtitlePreset(preset)}
                   className={`p-2 rounded-xl border text-left transition-colors cursor-pointer space-y-1 ${
                     isSelected
-                      ? 'bg-[#C7A16B]/14 border-[#C7A16B] ring-1 ring-[#C7A16B]/35'
+                      ? 'bg-[#D6A75F]/14 border-[#D6A75F] ring-1 ring-[#D6A75F]/35'
                       : 'bg-[#0a0c0e] border-white/[0.06] hover:border-white/20'
                   }`}
                 >
@@ -755,7 +755,7 @@ export function SubtitlesPanel({
               value={newStyle}
               onChange={(e) => setNewStyle(e.target.value as SubtitleStyle)}
               aria-label="Styl napisu"
-              className="toolbar-select h-10 px-2 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white focus:border-[#C7A16B] focus:outline-none"
+              className="toolbar-select h-10 px-2 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white focus:border-[#D6A75F] focus:outline-none"
             >
               <option value="tiktok_bounce">TikTok Bounce (żółty akcent)</option>
               <option value="reel_glow">Reels Glow (neon turkus)</option>
@@ -769,7 +769,7 @@ export function SubtitlesPanel({
               value={newAnimation}
               onChange={(e) => setNewAnimation(e.target.value as TitleEntranceStyle)}
               aria-label="Animacja wejścia napisów"
-              className="toolbar-select h-10 px-2 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white focus:border-[#C7A16B] focus:outline-none"
+              className="toolbar-select h-10 px-2 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs text-white focus:border-[#D6A75F] focus:outline-none"
             >
               <option value="pop_scale">Animacja: Pop (sprężysta)</option>
               <option value="slide_up">Animacja: Wysunięcie</option>
@@ -807,7 +807,7 @@ export function SubtitlesPanel({
                 value={newDuration}
                 onChange={(e) => setNewDuration(e.target.value)}
                 aria-label="Czas trwania w sekundach"
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs font-mono tabular-nums text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs font-mono tabular-nums text-white focus:border-[#D6A75F] focus:outline-none"
               />
             </div>
           </div>
@@ -823,7 +823,7 @@ export function SubtitlesPanel({
                   onClick={() => setNewPositionY(pos.value)}
                   className={`min-h-[44px] lg:min-h-[38px] rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                     active
-                      ? 'bg-[#C7A16B]/15 border border-[#C7A16B] text-[#F1D3A0] font-semibold'
+                      ? 'bg-[#D6A75F]/15 border border-[#D6A75F] text-[#F4CC86] font-semibold'
                       : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                   }`}
                 >
@@ -837,7 +837,7 @@ export function SubtitlesPanel({
             <button
               type="button"
               onClick={() => handleApplyStyleToAll()}
-              className="w-full min-h-[44px] lg:min-h-[38px] rounded-lg bg-[#C7A16B]/12 hover:bg-[#C7A16B]/22 border border-[#C7A16B]/35 text-[#F1D3A0] text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="w-full min-h-[44px] lg:min-h-[38px] rounded-lg bg-[#D6A75F]/12 hover:bg-[#D6A75F]/22 border border-[#D6A75F]/35 text-[#F4CC86] text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <CheckCheck className="w-3.5 h-3.5" />
               <span>Zastosuj styl i animację do wszystkich ({sortedLayers.length})</span>
@@ -849,7 +849,7 @@ export function SubtitlesPanel({
             value={newText}
             onChange={(e) => setNewText(e.target.value)}
             placeholder="Wpisz treść nowego napisu..."
-            className="w-full rounded-lg bg-[#0a0c0e] border border-white/[0.06] px-2.5 py-2 text-xs text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none resize-none"
+            className="w-full rounded-lg bg-[#0a0c0e] border border-white/[0.06] px-2.5 py-2 text-xs text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none resize-none"
           />
           <button
             type="button"
@@ -857,7 +857,7 @@ export function SubtitlesPanel({
             disabled={!newText.trim()}
             className="w-full min-h-[44px] lg:min-h-[40px] rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] disabled:opacity-40 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Plus className="w-3.5 h-3.5 text-[#C7A16B]" />
+            <Plus className="w-3.5 h-3.5 text-[#D6A75F]" />
             <span>Dodaj napis w miejscu kursora</span>
           </button>
         </section>
@@ -926,7 +926,7 @@ export function SubtitlesPanel({
               <button
                 type="button"
                 onClick={() => setSubTab('ai')}
-                className="px-3 h-8 rounded-lg bg-[#C7A16B]/15 text-[#F1D3A0] text-[11px] font-semibold cursor-pointer"
+                className="px-3 h-8 rounded-lg bg-[#D6A75F]/15 text-[#F4CC86] text-[11px] font-semibold cursor-pointer"
               >
                 Przejdź do Auto AI
               </button>
@@ -942,13 +942,13 @@ export function SubtitlesPanel({
                     <button
                       type="button"
                       onClick={() => onSeek(layer.timelineStart)}
-                      className="font-mono tabular-nums text-[11px] text-[#C7A16B] hover:underline cursor-pointer"
+                      className="font-mono tabular-nums text-[11px] text-[#D6A75F] hover:underline cursor-pointer"
                     >
                       {formatTimeSimple(layer.timelineStart)} → {formatTimeSimple(layer.timelineStart + layer.duration)}
                     </button>
                     <div className="flex items-center gap-1.5">
                       {Array.isArray(layer.words) && layer.words.length > 0 && (
-                        <span className="text-[10px] text-[#F1D3A0]/80 font-mono tabular-nums">
+                        <span className="text-[10px] text-[#F4CC86]/80 font-mono tabular-nums">
                           {layer.words.length} sł.
                         </span>
                       )}
@@ -967,7 +967,7 @@ export function SubtitlesPanel({
                     value={layer.text}
                     aria-label="Treść napisu"
                     onChange={(e) => handleUpdateLayer(layer.id, { text: e.target.value })}
-                    className="w-full bg-[#0a0c0e] border border-white/[0.06] rounded-md px-2 py-1.5 text-xs text-white focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full bg-[#0a0c0e] border border-white/[0.06] rounded-md px-2 py-1.5 text-xs text-white focus:border-[#D6A75F] focus:outline-none"
                   />
                   <div className="grid grid-cols-2 gap-1.5">
                     <select
@@ -976,7 +976,7 @@ export function SubtitlesPanel({
                         handleUpdateLayer(layer.id, { style: e.target.value as SubtitleStyle })
                       }
                       aria-label="Styl tego napisu"
-                      className="toolbar-select h-9 px-1.5 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] text-[#F5F7FA] focus:border-[#C7A16B] focus:outline-none"
+                      className="toolbar-select h-9 px-1.5 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] text-[#F5F7FA] focus:border-[#D6A75F] focus:outline-none"
                     >
                       <option value="tiktok_bounce">TikTok Bounce</option>
                       <option value="reel_glow">Reels Glow</option>
@@ -994,7 +994,7 @@ export function SubtitlesPanel({
                         })
                       }
                       aria-label="Animacja tego napisu"
-                      className="toolbar-select h-9 px-1.5 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] text-[#F5F7FA] focus:border-[#C7A16B] focus:outline-none"
+                      className="toolbar-select h-9 px-1.5 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] text-[#F5F7FA] focus:border-[#D6A75F] focus:outline-none"
                     >
                       <option value="none">Bez animacji</option>
                       <option value="pop_scale">Pop (skala)</option>
@@ -1018,7 +1018,7 @@ export function SubtitlesPanel({
                           });
                         }
                       }}
-                      className="h-9 px-2 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] font-mono tabular-nums text-[#F5F7FA] focus:border-[#C7A16B] focus:outline-none"
+                      className="h-9 px-2 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] font-mono tabular-nums text-[#F5F7FA] focus:border-[#D6A75F] focus:outline-none"
                     />
                     <input
                       type="number"
@@ -1034,7 +1034,7 @@ export function SubtitlesPanel({
                           });
                         }
                       }}
-                      className="h-9 px-2 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] font-mono tabular-nums text-[#F5F7FA] focus:border-[#C7A16B] focus:outline-none"
+                      className="h-9 px-2 rounded-md bg-[#0a0c0e] border border-white/[0.06] text-[11px] font-mono tabular-nums text-[#F5F7FA] focus:border-[#D6A75F] focus:outline-none"
                     />
                   </div>
                 </div>

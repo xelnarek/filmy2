@@ -232,7 +232,7 @@ export function ResourceBrowser({
                           } group-hover:scale-105 transition-transform duration-200`}
                         />
                       ) : clip.type === 'audio' ? (
-                        <Music className="w-5 h-5 text-emerald-300" />
+                        <Music className="w-5 h-5 text-[#D6A75F]" />
                       ) : (
                         <Film className="w-5 h-5 text-[#7B8696]" />
                       )}

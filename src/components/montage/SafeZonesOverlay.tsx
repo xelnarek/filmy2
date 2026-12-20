@@ -40,8 +40,8 @@ export function SafeZonesOverlay({ aspectMode }: SafeZonesOverlayProps) {
         </div>
 
         {/* Inner safe frame */}
-        <div className="absolute top-[10%] bottom-[22%] left-[4%] right-[16%] border border-[#00C2CB]/55 rounded-sm">
-          <span className="absolute top-1 left-1 text-[8px] font-mono uppercase tracking-wider text-[#2DD4DF]/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+        <div className="absolute top-[10%] bottom-[22%] left-[4%] right-[16%] border border-[#D6A75F]/55 rounded-sm">
+          <span className="absolute top-1 left-1 text-[8px] font-mono uppercase tracking-wider text-[#F4CC86]/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
             Bezpieczne pole
           </span>
         </div>
@@ -63,8 +63,8 @@ export function SafeZonesOverlay({ aspectMode }: SafeZonesOverlayProps) {
       </div>
 
       {/* 90% Title Safe */}
-      <div className="absolute inset-[5%] border border-dashed border-[#00C2CB]/75">
-        <span className="absolute bottom-1 left-1.5 text-[9px] font-mono tabular-nums text-[#2DD4DF]/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+      <div className="absolute inset-[5%] border border-dashed border-[#D6A75F]/75">
+        <span className="absolute bottom-1 left-1.5 text-[9px] font-mono tabular-nums text-[#F4CC86]/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
           Tekst 90%
         </span>
       </div>

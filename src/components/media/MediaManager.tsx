@@ -119,6 +119,11 @@ export function MediaManager({
     [safeClips]
   );
 
+  const favoriteClips = useMemo(
+    () => safeClips.filter((clip) => clip.isFavorite),
+    [safeClips]
+  );
+
   const filteredClips = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = safeClips.filter((clip) => {
@@ -318,26 +323,26 @@ export function MediaManager({
                   )}
                   <button
                     type="button"
+                    disabled={visibleIds.length === 0}
                     onClick={() => {
                       setIsOverflowOpen(false);
                       toggleSelectAll();
                     }}
-                    className="w-full px-3 py-2 min-h-[44px] rounded-lg text-left text-xs text-[#F5F7FA] hover:bg-[#1b2025] cursor-pointer"
+                    className="w-full px-3 py-2 min-h-[44px] rounded-lg text-left text-xs text-[#F5F7FA] hover:bg-[#1b2025] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {allVisibleSelected ? 'Odznacz widoczne' : 'Zaznacz wszystkie widoczne'}
                   </button>
                   <button
                     type="button"
+                    disabled={favoriteClips.length === 0}
                     onClick={() => {
                       setIsOverflowOpen(false);
-                      safeClips.forEach((c) => {
-                        if (c.isFavorite) onUpdateClip(c.id, { isFavorite: false });
-                      });
+                      favoriteClips.forEach((clip) => onUpdateClip(clip.id, { isFavorite: false }));
                       toast.showInfo('Wyczyszczono oznaczenia ulubionych.');
                     }}
-                    className="w-full px-3 py-2 min-h-[44px] rounded-lg text-left text-xs text-[#F5F7FA] hover:bg-[#1b2025] cursor-pointer"
+                    className="w-full px-3 py-2 min-h-[44px] rounded-lg text-left text-xs text-[#F5F7FA] hover:bg-[#1b2025] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    Wyczyść gwiazdki ulubionych
+                    Wyczyść gwiazdki ulubionych ({favoriteClips.length})
                   </button>
                   <button
                     type="button"

@@ -113,7 +113,7 @@ export function TransitionPopover({
       {/* Header */}
       <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.06]">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Blend className="w-4 h-4 text-[#00C2CB] shrink-0" />
+          <Blend className="w-4 h-4 text-[#D6A75F] shrink-0" />
           <span className="font-semibold text-white truncate">Przejście wideo · {title}</span>
         </div>
         <button
@@ -130,7 +130,7 @@ export function TransitionPopover({
       <div className="relative rounded-xl overflow-hidden bg-[#07090b] border border-white/[0.08] p-2 space-y-1.5">
         <div className="flex items-center justify-between text-[11px]">
           <div className="flex items-center gap-1 text-[#A9B3C1]">
-            <Sparkles className="w-3 h-3 text-[#2DD4DF]" />
+            <Sparkles className="w-3 h-3 text-[#F4CC86]" />
             <span>Podgląd na żywo:</span>
             <strong className="text-white font-medium">
               {QUICK_TRANSITION_OPTIONS.find((o) => o.value === activePreviewType)?.shortLabel ||
@@ -142,7 +142,7 @@ export function TransitionPopover({
               type="button"
               onClick={handleTimelineScrub}
               title="Odtwórz przejście na głównej osi czasu"
-              className="px-2 py-0.5 rounded bg-[#00C2CB]/15 hover:bg-[#00C2CB]/25 text-[#2DD4DF] text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 text-[#F4CC86] text-[10px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
             >
               <Play className="w-2.5 h-2.5 fill-current" />
               <span>Na osi</span>
@@ -179,7 +179,7 @@ export function TransitionPopover({
             }}
           >
             <span className="text-[10px] uppercase tracking-wider font-semibold opacity-75">Kadr B</span>
-            <span className="text-xs font-bold text-[#2DD4DF]">Następne ujęcie</span>
+            <span className="text-xs font-bold text-[#F4CC86]">Następne ujęcie</span>
           </div>
 
           {/* Overlay effect layer (for dip_black, dip_white, light_leak) */}
@@ -193,7 +193,7 @@ export function TransitionPopover({
           {/* Mini progress tracker */}
           <div className="absolute bottom-1 inset-x-2 h-1 rounded-full bg-black/40 overflow-hidden z-20">
             <div
-              className="h-full bg-[#00C2CB] transition-none"
+              className="h-full bg-[#D6A75F] transition-none"
               style={{ width: `${(previewProgress * 100).toFixed(0)}%` }}
             />
           </div>
@@ -217,7 +217,7 @@ export function TransitionPopover({
               }}
               className={`min-h-[40px] px-2 py-1.5 rounded-lg text-left transition-all cursor-pointer flex flex-col justify-center ${
                 active
-                  ? 'bg-[#00C2CB] text-[#071618] font-bold shadow-sm'
+                  ? 'bg-[#D6A75F] text-[#1D160D] font-bold shadow-sm'
                   : 'bg-[#1b2025] text-[#F5F7FA] hover:bg-[#232930] hover:border-white/[0.12] border border-transparent'
               }`}
             >
@@ -239,7 +239,7 @@ export function TransitionPopover({
         <div className="space-y-1.5 pt-2 border-t border-white/[0.06]">
           <div className="flex items-center justify-between text-[11px]">
             <span className="text-[#A9B3C1]">Czas trwania przejścia</span>
-            <span className="font-mono tabular-nums text-[#2DD4DF] font-semibold">
+            <span className="font-mono tabular-nums text-[#F4CC86] font-semibold">
               {clampedDur.toFixed(1)} s
             </span>
           </div>
@@ -251,7 +251,7 @@ export function TransitionPopover({
             value={clampedDur}
             aria-label="Czas trwania przejścia"
             onChange={(e) => onSelect(value, parseFloat(e.target.value))}
-            className="w-full cursor-pointer accent-[#00C2CB]"
+            className="w-full cursor-pointer accent-[#D6A75F]"
           />
           <div className="flex items-center gap-1">
             {TRANSITION_DURATION_PRESETS.filter((p) => p <= safeMax + 0.05).map((preset) => (
@@ -261,7 +261,7 @@ export function TransitionPopover({
                 onClick={() => onSelect(value, Math.min(safeMax, preset))}
                 className={`flex-1 h-7 rounded-md font-mono tabular-nums text-[10px] cursor-pointer transition-colors ${
                   Math.abs(clampedDur - preset) < 0.06
-                    ? 'bg-[#00C2CB]/20 text-[#2DD4DF] border border-[#00C2CB]/45 font-semibold'
+                    ? 'bg-[#D6A75F]/20 text-[#F4CC86] border border-[#D6A75F]/45 font-semibold'
                     : 'bg-[#0a0c0e] text-[#A9B3C1] border border-white/[0.06] hover:text-white'
                 }`}
               >

@@ -289,7 +289,7 @@ export function MontageTimeline({
             value={project.activeSequenceId}
             onChange={(e) => onSwitchSequence(e.target.value)}
             aria-label="Aktywna sekwencja"
-            className="toolbar-select h-9 lg:h-8 pl-2 pr-6 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs font-medium text-[#F5F7FA] max-w-[165px] min-w-0 flex-1 sm:flex-initial focus:border-[#C7A16B] focus:outline-none cursor-pointer"
+            className="toolbar-select h-9 lg:h-8 pl-2 pr-6 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs font-medium text-[#F5F7FA] max-w-[165px] min-w-0 flex-1 sm:flex-initial focus:border-[#D6A75F] focus:outline-none cursor-pointer"
           >
             {project.sequences.map((seq) => (
               <option key={seq.id} value={seq.id}>
@@ -305,7 +305,7 @@ export function MontageTimeline({
             aria-label="Nowa sekwencja"
             className="h-9 w-9 sm:w-auto lg:h-8 sm:px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F5F7FA] text-xs font-medium flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
-            <Plus className="w-3.5 h-3.5 text-[#C7A16B]" />
+            <Plus className="w-3.5 h-3.5 text-[#D6A75F]" />
             <span className="hidden sm:inline">Nowa</span>
           </button>
 
@@ -314,7 +314,7 @@ export function MontageTimeline({
               type="button"
               onClick={onDuplicateAsReels}
               title="Sklonuj aktywną sekwencję do pionowego formatu 9:16"
-              className="hidden sm:flex h-9 lg:h-8 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F1D3A0] text-xs font-medium items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+              className="hidden sm:flex h-9 lg:h-8 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F4CC86] text-xs font-medium items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               <Smartphone className="w-3.5 h-3.5" />
               <span>9:16</span>
@@ -337,7 +337,7 @@ export function MontageTimeline({
             value={aspectMode}
             onChange={(e) => onChangeAspectRatio(e.target.value as AspectRatioMode)}
             aria-label="Proporcje kadru"
-            className="toolbar-select h-9 lg:h-8 pl-2 pr-6 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs font-mono tabular-nums text-[#F5F7FA] focus:border-[#C7A16B] focus:outline-none cursor-pointer shrink-0"
+            className="toolbar-select h-9 lg:h-8 pl-2 pr-6 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-xs font-mono tabular-nums text-[#F5F7FA] focus:border-[#D6A75F] focus:outline-none cursor-pointer shrink-0"
           >
             <option value="16:9">16:9</option>
             <option value="9:16">9:16</option>
@@ -352,7 +352,7 @@ export function MontageTimeline({
               title="Wybierz szybki szablon formatu i FPS"
               className="hidden lg:flex h-8 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F5F7FA] text-xs font-medium items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
-              <Bookmark className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Bookmark className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Formaty</span>
             </button>
           )}
@@ -374,7 +374,7 @@ export function MontageTimeline({
               }
               className={`h-9 w-9 sm:w-auto lg:h-8 sm:px-2 rounded-lg border text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 snapEnabled
-                  ? 'bg-[#C7A16B]/15 border-[#C7A16B]/45 text-[#F1D3A0] font-semibold'
+                  ? 'bg-[#D6A75F]/15 border-[#D6A75F]/45 text-[#F4CC86] font-semibold'
                   : 'bg-[#0a0c0e] border-white/[0.06] text-[#8E99AA] hover:text-white'
               }`}
             >
@@ -468,7 +468,7 @@ export function MontageTimeline({
               aria-label="Rozdziel klip"
               className="h-11 lg:h-8 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] disabled:opacity-35 text-[#F5F7FA] text-xs font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors"
             >
-              <Scissors className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Scissors className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Rozdziel</span>
             </button>
 
@@ -523,7 +523,7 @@ export function MontageTimeline({
                 type="button"
                 onClick={onOpenSmartMontage}
                 title="Inteligentny Montażysta AI"
-                className="hidden lg:flex h-8 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-[#C7A16B]/35 text-[#F1D3A0] text-xs font-semibold items-center gap-1 active:scale-95 cursor-pointer whitespace-nowrap transition-all"
+                className="hidden lg:flex h-8 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-[#D6A75F]/35 text-[#F4CC86] text-xs font-semibold items-center gap-1 active:scale-95 cursor-pointer whitespace-nowrap transition-all"
               >
                 <Wand2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Auto AI</span>
@@ -544,7 +544,7 @@ export function MontageTimeline({
               type="button"
               onClick={onImportClick}
               title="Dodaj plik na oś czasu"
-              className="h-11 lg:h-8 px-2.5 rounded-lg bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors"
+              className="h-11 lg:h-8 px-2.5 rounded-lg bg-[#D6A75F] hover:bg-[#F4CC86] text-[#1C160D] text-xs font-bold flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Plik</span>
@@ -565,7 +565,7 @@ export function MontageTimeline({
                 disabled={timelineZoom === 100}
                 title="Dopasuj całą oś czasu do szerokości ekranu"
                 aria-label="Dopasuj powiększenie osi czasu"
-                className="text-[11px] font-mono tabular-nums text-[#F5F7FA] hover:text-[#F1D3A0] disabled:hover:text-[#F5F7FA] w-10 text-center cursor-pointer disabled:cursor-default"
+                className="text-[11px] font-mono tabular-nums text-[#F5F7FA] hover:text-[#F4CC86] disabled:hover:text-[#F5F7FA] w-10 text-center cursor-pointer disabled:cursor-default"
               >
                 {timelineZoom}%
               </button>
@@ -583,7 +583,7 @@ export function MontageTimeline({
                 type="button"
                 onClick={() => onZoomChange(100)}
                 title="Dopasuj całą oś do okna"
-                className="hidden lg:inline-flex h-8 px-2 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[11px] font-medium text-[#F1D3A0] items-center cursor-pointer whitespace-nowrap"
+                className="hidden lg:inline-flex h-8 px-2 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[11px] font-medium text-[#F4CC86] items-center cursor-pointer whitespace-nowrap"
               >
                 Dopasuj
               </button>
@@ -612,7 +612,7 @@ export function MontageTimeline({
               </div>
             ))}
           </div>
-          <div className="h-16 sm:h-[72px] rounded-md bg-[#0a0c0e] border border-white/[0.06] border-l-2 border-l-[#C7A16B]/80 flex items-center justify-center text-[10px] font-mono font-semibold text-[#F1D3A0]">
+          <div className="h-16 sm:h-[72px] rounded-md bg-[#0a0c0e] border border-white/[0.06] border-l-2 border-l-[#D6A75F]/80 flex items-center justify-center text-[10px] font-mono font-semibold text-[#F4CC86]">
             V1
           </div>
           <div
@@ -633,7 +633,7 @@ export function MontageTimeline({
                   key={track.id}
                   className={`h-8 rounded-md bg-[#0a0c0e] border border-white/[0.06] border-l-2 flex items-center justify-center text-[10px] font-mono font-semibold ${
                     track.trackType === 'voiceover'
-                      ? 'text-[#F1D3A0] border-l-[#C7A16B]/80'
+                      ? 'text-[#F4CC86] border-l-[#D6A75F]/80'
                       : track.trackType === 'sfx'
                         ? 'text-violet-300 border-l-violet-400/75'
                         : 'text-[#D6A75F] border-l-[#B99A6B]/75'
@@ -710,10 +710,10 @@ export function MontageTimeline({
                   );
                 })}
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[#C7A16B] pointer-events-none z-10"
+                className="absolute top-0 bottom-0 w-0.5 bg-[#D6A75F] pointer-events-none z-10"
                 style={{ left: `${playheadPct}%` }}
               >
-                <span className="block w-3 h-2.5 -ml-[5px] bg-[#C7A16B] rounded-b-sm" />
+                <span className="block w-3 h-2.5 -ml-[5px] bg-[#D6A75F] rounded-b-sm" />
               </div>
             </div>
           )}
@@ -812,7 +812,7 @@ export function MontageTimeline({
                           {hasAnyKeyframes(ov.keyframes) && (
                             <span
                               aria-label="Zawiera klatki kluczowe"
-                              className="w-1.5 h-1.5 rotate-45 bg-[#F1D3A0] shrink-0"
+                              className="w-1.5 h-1.5 rotate-45 bg-[#F4CC86] shrink-0"
                             />
                           )}
                           <span className="text-[10px] font-medium text-violet-100 truncate select-none pointer-events-none">
@@ -868,7 +868,7 @@ export function MontageTimeline({
             )}
             {displayDuration > 0 && (
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[#C7A16B] pointer-events-none z-20"
+                className="absolute top-0 bottom-0 w-0.5 bg-[#D6A75F] pointer-events-none z-20"
                 style={{ left: `${playheadPct}%` }}
               />
             )}
@@ -946,7 +946,7 @@ export function MontageTimeline({
             }}
             className={`relative ${
               displayItems.length === 0 ? 'h-12 sm:h-[72px]' : 'h-14 sm:h-[72px]'
-            } bg-[#0a0c0e] rounded-lg border border-[#C7A16B]/20 overflow-visible flex cursor-pointer`}
+            } bg-[#0a0c0e] rounded-lg border border-[#D6A75F]/20 overflow-visible flex cursor-pointer`}
           >
             {displayItems.length === 0 ? (
               <div className="w-full h-full px-3 flex items-center justify-center text-center text-xs text-[#7B8696] truncate">
@@ -1044,7 +1044,7 @@ export function MontageTimeline({
                       dragOverIdx === idx ? 'ring-2 ring-inset ring-[#F4CC86]' : ''
                     } ${
                       isSelected
-                        ? 'ring-2 ring-inset ring-[#C7A16B] z-10 bg-[#44331F]'
+                        ? 'ring-2 ring-inset ring-[#D6A75F] z-10 bg-[#44331F]'
                         : 'bg-[#2A241D]/95'
                     }`}
                   >
@@ -1065,8 +1065,8 @@ export function MontageTimeline({
                           aria-label={`Przejście między ujęciem ${idx} a ${idx + 1}`}
                           className={`w-5 h-5 rounded-md border flex items-center justify-center shadow-md cursor-pointer transition-transform hover:scale-110 ${
                             item.transitionIn !== 'cut'
-                              ? 'bg-[#C7A16B] border-white text-[#1C160D]'
-                              : 'bg-[#121518] border-white/25 text-[#F5F7FA] hover:border-[#C7A16B] hover:text-[#F1D3A0]'
+                              ? 'bg-[#D6A75F] border-white text-[#1C160D]'
+                              : 'bg-[#121518] border-white/25 text-[#F5F7FA] hover:border-[#D6A75F] hover:text-[#F4CC86]'
                           }`}
                         >
                           {item.transitionIn !== 'cut' ? (
@@ -1123,7 +1123,7 @@ export function MontageTimeline({
                               waveformKey={wfKey}
                               startRatio={startRatio}
                               endRatio={endRatio}
-                              color="#F1D3A0"
+                              color="#F4CC86"
                               align="bottom"
                               fadeInSec={effectiveFadeIn}
                               fadeOutSec={effectiveFadeOut}
@@ -1138,18 +1138,18 @@ export function MontageTimeline({
                             <span>#{idx + 1}</span>
                             {hasTransition && (
                               <Blend
-                                className="w-2.5 h-2.5 text-[#F1D3A0] shrink-0"
+                                className="w-2.5 h-2.5 text-[#F4CC86] shrink-0"
                                 aria-label="Ma przejście"
                               />
                             )}
                             {hasAnyKeyframes(item.keyframes) && (
                               <span
                                 aria-label="Zawiera klatki kluczowe"
-                                className="w-1.5 h-1.5 rotate-45 bg-[#F1D3A0] shrink-0"
+                                className="w-1.5 h-1.5 rotate-45 bg-[#F4CC86] shrink-0"
                               />
                             )}
                           </span>
-                          <span className="text-[#F1D3A0] font-semibold shrink-0">
+                          <span className="text-[#F4CC86] font-semibold shrink-0">
                             {formatTimeSimple(item.duration)}
                           </span>
                         </div>
@@ -1187,7 +1187,7 @@ export function MontageTimeline({
                           fadeInSec={effectiveFadeIn}
                           fadeOutSec={effectiveFadeOut}
                           label={clip.name}
-                          accentColor="#F1D3A0"
+                          accentColor="#F4CC86"
                           onChangeFade={(fi, fo, commit) => {
                             if (commit) {
                               setFadePreviewById((prev) => {
@@ -1233,7 +1233,7 @@ export function MontageTimeline({
                           >
                             <span
                               className={`w-1 h-7 rounded-full transition-colors ${
-                                isTrimming || isSelected ? 'bg-[#C7A16B]' : 'bg-white/35 hover:bg-[#C7A16B]'
+                                isTrimming || isSelected ? 'bg-[#D6A75F]' : 'bg-white/35 hover:bg-[#D6A75F]'
                               }`}
                             />
                           </div>
@@ -1256,7 +1256,7 @@ export function MontageTimeline({
 
             {displayDuration > 0 && (
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[#C7A16B] pointer-events-none z-20"
+                className="absolute top-0 bottom-0 w-0.5 bg-[#D6A75F] pointer-events-none z-20"
                 style={{ left: `${playheadPct}%` }}
               />
             )}
@@ -1377,7 +1377,7 @@ export function MontageTimeline({
             )}
             {displayDuration > 0 && (
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[#C7A16B] pointer-events-none z-20"
+                className="absolute top-0 bottom-0 w-0.5 bg-[#D6A75F] pointer-events-none z-20"
                 style={{ left: `${playheadPct}%` }}
               />
             )}
@@ -1438,7 +1438,7 @@ export function MontageTimeline({
                         const srcDur = Math.max(0.2, track.sourceDuration || track.duration);
                         const ratio = Math.max(0.05, Math.min(1, track.duration / srcDur));
                         const fadePrev = fadePreviewById[track.id];
-                        const waveColor = isVoice ? '#F1D3A0' : isSfx ? '#C4B5FD' : '#C9A97A';
+                        const waveColor = isVoice ? '#F4CC86' : isSfx ? '#C4B5FD' : '#C9A97A';
                         return (
                           <WaveformCanvas
                             waveformKey={wfKey}
@@ -1456,7 +1456,7 @@ export function MontageTimeline({
 
                       {onUpdateAudioFade && (() => {
                         const fadePrev = fadePreviewById[track.id];
-                        const accent = isVoice ? '#F1D3A0' : isSfx ? '#C4B5FD' : '#C9A97A';
+                        const accent = isVoice ? '#F4CC86' : isSfx ? '#C4B5FD' : '#C9A97A';
                         return (
                           <ClipFadeHandles
                             durationSec={track.duration}
@@ -1499,7 +1499,7 @@ export function MontageTimeline({
                         className="relative z-10 h-full pr-5 flex items-center gap-1.5 px-2 cursor-grab active:cursor-grabbing touch-none"
                       >
                         {isVoice ? (
-                          <Mic className="w-3.5 h-3.5 text-[#F1D3A0] shrink-0" />
+                          <Mic className="w-3.5 h-3.5 text-[#F4CC86] shrink-0" />
                         ) : isSfx ? (
                           <Zap className="w-3.5 h-3.5 text-violet-300 shrink-0" />
                         ) : (
@@ -1577,7 +1577,7 @@ export function MontageTimeline({
 
             {displayDuration > 0 && (
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[#C7A16B] pointer-events-none z-20"
+                className="absolute top-0 bottom-0 w-0.5 bg-[#D6A75F] pointer-events-none z-20"
                 style={{ left: `${playheadPct}%` }}
               />
             )}

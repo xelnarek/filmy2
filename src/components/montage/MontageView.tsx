@@ -2137,7 +2137,7 @@ export function MontageView({
                             }}
                             className={`min-h-[44px] rounded-lg font-medium cursor-pointer ${
                               (selectedItem?.fitMode || project.settings.fitMode) === opt.id
-                                ? 'bg-[#00C2CB] text-[#071618] font-bold'
+                                ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
                                 : 'bg-[#0a0c0e] text-[#A9B3C1] border border-white/[0.06]'
                             }`}
                           >
@@ -2162,7 +2162,7 @@ export function MontageView({
                             onClick={() => onUpdateSettings({ letterbox: opt.id })}
                             className={`min-h-[44px] rounded-lg font-mono tabular-nums font-medium cursor-pointer ${
                               project.settings.letterbox === opt.id
-                                ? 'bg-[#00C2CB] text-[#071618] font-bold'
+                                ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
                                 : 'bg-[#0a0c0e] text-[#A9B3C1] border border-white/[0.06]'
                             }`}
                           >

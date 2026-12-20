@@ -194,7 +194,7 @@ export function StudioLayout({
 
   const driveDotClass =
     cloudStatus === 'syncing'
-      ? 'bg-[#C7A16B] animate-pulse'
+      ? 'bg-[#D6A75F] animate-pulse'
       : cloudStatus === 'error'
         ? 'bg-rose-400'
         : cloudStatus === 'synced'
@@ -214,7 +214,7 @@ export function StudioLayout({
             title="Kapi-Studio"
             aria-label="Kapi-Studio — przejdź do edytora"
           >
-            <div className="w-[26px] h-[26px] rounded-lg bg-[#C7A16B] text-[#1C160D] flex items-center justify-center transition-transform group-hover:scale-105">
+            <div className="w-[26px] h-[26px] rounded-lg bg-[#D6A75F] text-[#1C160D] flex items-center justify-center transition-transform group-hover:scale-105">
               <Scissors className="w-3.5 h-3.5 stroke-[2.4]" />
             </div>
             <span className="hidden lg:inline font-display font-bold text-[15px] tracking-tight text-white whitespace-nowrap">
@@ -237,7 +237,7 @@ export function StudioLayout({
               }}
               aria-label="Nazwa projektu"
               autoFocus
-              className="bg-[#0a0c0e] border border-[#C7A16B] rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white w-full max-w-[220px] focus:outline-none"
+              className="bg-[#0a0c0e] border border-[#D6A75F] rounded-lg px-2.5 py-1.5 text-sm font-semibold text-white w-full max-w-[220px] focus:outline-none"
             />
           ) : (
             <button
@@ -249,7 +249,7 @@ export function StudioLayout({
               <span className="font-display font-semibold text-[12px] sm:text-sm text-white truncate">
                 {projectName}
               </span>
-              <Edit2 className="w-3.5 h-3.5 text-[#8894A6] group-hover:text-[#F1D3A0] shrink-0 transition-colors" />
+              <Edit2 className="w-3.5 h-3.5 text-[#8894A6] group-hover:text-[#F4CC86] shrink-0 transition-colors" />
             </button>
           )}
         </div>
@@ -297,7 +297,7 @@ export function StudioLayout({
                 aria-current={isActive ? 'page' : undefined}
                 className={`h-8 px-3 xl:px-3.5 rounded-lg flex items-center justify-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                   isActive
-                    ? 'bg-[#C7A16B]/16 text-[#F1D3A0] border border-[#C7A16B]/35'
+                    ? 'bg-[#D6A75F]/16 text-[#F4CC86] border border-[#D6A75F]/35'
                     : 'text-[#B2BCCB] hover:text-white hover:bg-[#1b2025] border border-transparent'
                 }`}
               >
@@ -318,7 +318,7 @@ export function StudioLayout({
             className="w-8 h-8 sm:min-h-[40px] sm:min-w-[40px] lg:min-h-8 lg:min-w-0 lg:w-auto lg:px-2.5 flex items-center justify-center gap-1.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-xs font-medium text-[#C8D0DC] hover:text-white active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
             <span className="relative flex items-center justify-center shrink-0">
-              <Cloud className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Cloud className="w-3.5 h-3.5 text-[#D6A75F]" />
               {driveDotClass && (
                 <span
                   aria-hidden="true"
@@ -338,12 +338,12 @@ export function StudioLayout({
               hasError
                 ? 'bg-rose-500/15 text-rose-300 border border-rose-500/35 hover:bg-rose-500/25'
                 : saveStatus === 'unsaved'
-                  ? 'bg-[#C7A16B]/15 text-[#F1D3A0] border border-[#C7A16B]/40 hover:bg-[#C7A16B]/25'
+                  ? 'bg-[#D6A75F]/15 text-[#F4CC86] border border-[#D6A75F]/40 hover:bg-[#D6A75F]/25'
                   : 'bg-[#1b2025] text-[#B4BECC] hover:text-white hover:bg-[#232930] border border-white/[0.06]'
             }`}
           >
             {isBusySaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#C7A16B]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D6A75F]" />
             ) : hasError ? (
               <AlertCircle className="w-3.5 h-3.5" />
             ) : saveStatus === 'saved' ? (
@@ -383,7 +383,7 @@ export function StudioLayout({
                     }}
                     className="w-full flex items-center gap-2.5 px-3 min-h-[42px] rounded-xl text-xs font-medium text-[#F5F7FA] hover:bg-[#1b2025] disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer text-left"
                   >
-                    <Undo2 className="w-4 h-4 text-[#F1D3A0] shrink-0" />
+                    <Undo2 className="w-4 h-4 text-[#F4CC86] shrink-0" />
                     <span>Cofnij ostatnią zmianę</span>
                   </button>
                   <button
@@ -396,7 +396,7 @@ export function StudioLayout({
                     }}
                     className="w-full flex items-center gap-2.5 px-3 min-h-[42px] rounded-xl text-xs font-medium text-[#F5F7FA] hover:bg-[#1b2025] disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer text-left"
                   >
-                    <Redo2 className="w-4 h-4 text-[#F1D3A0] shrink-0" />
+                    <Redo2 className="w-4 h-4 text-[#F4CC86] shrink-0" />
                     <span>Ponów ostatnią zmianę</span>
                   </button>
                 </div>
@@ -419,7 +419,7 @@ export function StudioLayout({
                     }}
                     className="w-full flex items-center gap-2.5 px-3 min-h-[42px] rounded-xl text-xs font-medium text-[#F5F7FA] hover:bg-[#1b2025] active:scale-[0.98] transition-all cursor-pointer text-left"
                   >
-                    <Share2 className="w-4 h-4 text-[#C7A16B] shrink-0" />
+                    <Share2 className="w-4 h-4 text-[#D6A75F] shrink-0" />
                     <span className="truncate">Kopiuj publiczny link</span>
                   </button>
 
@@ -433,7 +433,7 @@ export function StudioLayout({
                       }}
                       className="w-full flex items-center gap-2.5 px-3 min-h-[42px] rounded-xl text-xs font-medium text-[#F5F7FA] hover:bg-[#1b2025] active:scale-[0.98] transition-all cursor-pointer text-left"
                     >
-                      <Keyboard className="w-4 h-4 text-[#F1D3A0] shrink-0" />
+                      <Keyboard className="w-4 h-4 text-[#F4CC86] shrink-0" />
                       <span className="truncate">Skróty klawiszowe (Ctrl+/)</span>
                     </button>
                   )}
@@ -450,7 +450,7 @@ export function StudioLayout({
                       }}
                       className="w-full flex items-center gap-2.5 px-3 min-h-[42px] rounded-xl text-xs font-medium text-[#F5F7FA] hover:bg-[#1b2025] active:scale-[0.98] transition-all cursor-pointer text-left"
                     >
-                      <Smartphone className="w-4 h-4 text-[#F1D3A0] shrink-0" />
+                      <Smartphone className="w-4 h-4 text-[#F4CC86] shrink-0" />
                       <span className="truncate">Zainstaluj aplikację</span>
                     </button>
                   </div>
@@ -486,14 +486,14 @@ export function StudioLayout({
                 aria-current={isActive ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] rounded-xl active:scale-[0.97] transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'text-[#F1D3A0] font-semibold bg-[#C7A16B]/[0.12]'
+                    ? 'text-[#F4CC86] font-semibold bg-[#D6A75F]/[0.12]'
                     : 'text-[#B2BCCB] hover:text-white hover:bg-[#1b2025] font-medium'
                 }`}
               >
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-[2px] rounded-full bg-[#F1D3A0]"
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-[2px] rounded-full bg-[#F4CC86]"
                   />
                 )}
                 <Icon className="w-[18px] h-[18px] shrink-0" />
@@ -549,7 +549,7 @@ export function StudioLayout({
             <button
               type="button"
               onClick={() => setInstallHelpOpen(false)}
-              className="min-h-[44px] w-full rounded-xl bg-[#C7A16B] text-xs font-bold text-[#1C160D] hover:bg-[#F1D3A0] active:scale-[0.98] transition-all cursor-pointer"
+              className="min-h-[44px] w-full rounded-xl bg-[#D6A75F] text-xs font-bold text-[#1C160D] hover:bg-[#F4CC86] active:scale-[0.98] transition-all cursor-pointer"
             >
               Gotowe
             </button>

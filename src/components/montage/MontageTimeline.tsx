@@ -226,6 +226,7 @@ export function MontageTimeline({
   const [fadePreviewById, setFadePreviewById] = useState<Record<string, { fadeIn: number; fadeOut: number }>>({});
   const longPressTimerRef = useRef<number | null>(null);
   const longPressDragIdxRef = useRef<number | null>(null);
+  const suppressNextTrackClickRef = useRef(false);
   const [touchReorderIdx, setTouchReorderIdx] = useState<number | null>(null);
 
   usePinchZoom({
@@ -393,7 +394,7 @@ export function MontageTimeline({
               }
               className={`h-11 lg:h-8 px-2 rounded-lg border text-[11px] font-mono tabular-nums flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 beatSnapEnabled
-                  ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-300 font-semibold'
+                  ? 'bg-[#D6A75F]/[0.16] border-[#D6A75F]/45 text-[#F4CC86] font-semibold'
                   : 'bg-[#0a0c0e] border-white/[0.06] text-[#8E99AA] hover:text-white'
               }`}
             >
@@ -410,14 +411,14 @@ export function MontageTimeline({
               title={showBeatMarkers ? 'Kropki beatów widoczne na ścieżce audio' : 'Kropki beatów ukryte'}
               className={`h-11 lg:h-8 px-2 rounded-lg border text-[11px] font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                 showBeatMarkers
-                  ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-200'
+                  ? 'bg-[#D6A75F]/[0.16] border-[#D6A75F]/45 text-[#F4CC86]'
                   : 'bg-[#0a0c0e] border-white/[0.06] text-[#8E99AA] hover:text-white'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`w-1.5 h-1.5 rounded-full ${
-                  showBeatMarkers ? 'bg-emerald-300' : 'bg-[#6B7685]'
+                  showBeatMarkers ? 'bg-[#D6A75F]' : 'bg-[#6B7685]'
                 }`}
               />
               <span className="hidden sm:inline">Beaty</span>
@@ -532,7 +533,7 @@ export function MontageTimeline({
               type="button"
               onClick={onOpenAudioTab}
               title="Dodaj muzykę, lektora lub SFX na ścieżkę A1"
-              className="lg:hidden h-11 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-emerald-400/30 text-emerald-300 text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors"
+              className="lg:hidden h-11 px-2.5 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-[#D6A75F]/35 text-[#F4CC86] text-xs font-semibold flex items-center gap-1 cursor-pointer whitespace-nowrap transition-colors"
             >
               <Music className="w-3.5 h-3.5 shrink-0" />
               <span>+ Audio</span>
@@ -622,7 +623,7 @@ export function MontageTimeline({
           </div>
           <div className="flex flex-col gap-1">
             {displayAudioTracks.length === 0 ? (
-              <div className="h-[30px] rounded-md bg-[#0a0c0e] border border-white/[0.06] border-l-2 border-l-emerald-400/75 flex items-center justify-center text-[10px] font-mono font-semibold text-emerald-300">
+              <div className="h-[30px] rounded-md bg-[#0a0c0e] border border-white/[0.06] border-l-2 border-l-[#B99A6B]/75 flex items-center justify-center text-[10px] font-mono font-semibold text-[#D6A75F]">
                 A1
               </div>
             ) : (
@@ -634,7 +635,7 @@ export function MontageTimeline({
                       ? 'text-[#F1D3A0] border-l-[#C7A16B]/80'
                       : track.trackType === 'sfx'
                         ? 'text-violet-300 border-l-violet-400/75'
-                        : 'text-emerald-300 border-l-emerald-400/75'
+                        : 'text-[#D6A75F] border-l-[#B99A6B]/75'
                   }`}
                 >
                   {track.trackType === 'sfx' ? 'SFX' : `A${idx + 1}`}
@@ -702,7 +703,7 @@ export function MontageTimeline({
                       aria-hidden="true"
                       style={{ left: `${(bt / displayDuration) * 100}%` }}
                       className={`absolute bottom-0 w-px pointer-events-none ${
-                        isBar ? 'h-2.5 bg-emerald-400/75' : 'h-1.5 bg-emerald-400/30'
+                        isBar ? 'h-2.5 bg-[#D6A75F]/75' : 'h-1.5 bg-[#D6A75F]/30'
                       }`}
                     />
                   );
@@ -872,7 +873,7 @@ export function MontageTimeline({
             )}
           </div>
 
-          {/* Track V1: Video & Images (Teal semantic lane) */}
+          {/* Track V1: Video & Images — graphite lane with warm selected state. */}
           <div
             data-testid="video-timeline-track"
             ref={videoTrackRef}
@@ -881,25 +882,25 @@ export function MontageTimeline({
                 ? { width: `${timelineZoom}%`, minWidth: `${trackMinWidthPx}px` }
                 : { width: '100%' }
             }
-            onClick={(e) => onSeekPointer(e.clientX, e.currentTarget.getBoundingClientRect())}
-            onTouchStart={(e) => {
-              if (e.touches.length === 1 && touchReorderIdx === null) {
-                onSeekPointer(e.touches[0].clientX, e.currentTarget.getBoundingClientRect());
-              }
-            }}
-            onTouchMove={(e) => {
-              if (e.touches.length !== 1) return;
-              if (longPressDragIdxRef.current !== null) {
-                const trackRect = e.currentTarget.getBoundingClientRect();
-                const relX = Math.max(0, Math.min(1, (e.touches[0].clientX - trackRect.left) / Math.max(1, trackRect.width)));
-                const targetIdx = Math.min(
-                  displayItems.length - 1,
-                  Math.max(0, Math.floor(relX * displayItems.length))
-                );
-                if (dragOverIdx !== targetIdx) onSetDragOverIdx(targetIdx);
+            onClick={(e) => {
+              // A horizontal finger swipe scrolls the timeline; only a tap seeks.
+              if (suppressNextTrackClickRef.current) {
+                suppressNextTrackClickRef.current = false;
                 return;
               }
-              onSeekPointer(e.touches[0].clientX, e.currentTarget.getBoundingClientRect());
+              onSeekPointer(e.clientX, e.currentTarget.getBoundingClientRect());
+            }}
+            onTouchMove={(e) => {
+              // Keep native one-finger scrolling responsive. React updates are needed
+              // here only after a clip's long-press reorder gesture has started.
+              if (e.touches.length !== 1 || longPressDragIdxRef.current === null) return;
+              const trackRect = e.currentTarget.getBoundingClientRect();
+              const relX = Math.max(0, Math.min(1, (e.touches[0].clientX - trackRect.left) / Math.max(1, trackRect.width)));
+              const targetIdx = Math.min(
+                displayItems.length - 1,
+                Math.max(0, Math.floor(relX * displayItems.length))
+              );
+              if (dragOverIdx !== targetIdx) onSetDragOverIdx(targetIdx);
             }}
             onTouchEnd={() => {
               if (longPressTimerRef.current !== null) {
@@ -907,6 +908,10 @@ export function MontageTimeline({
                 longPressTimerRef.current = null;
               }
               if (longPressDragIdxRef.current !== null) {
+                suppressNextTrackClickRef.current = true;
+                window.setTimeout(() => {
+                  suppressNextTrackClickRef.current = false;
+                }, 400);
                 const from = longPressDragIdxRef.current;
                 const to = dragOverIdx;
                 longPressDragIdxRef.current = null;
@@ -1009,11 +1014,11 @@ export function MontageTimeline({
                     className={`h-full shrink-0 relative border-r border-[#0a0c0e] overflow-visible transition-colors first:rounded-l-lg last:rounded-r-lg ${
                       draggedIdx === idx || isTouchDragging ? 'opacity-65 scale-[0.98] z-20' : ''
                     } ${
-                      dragOverIdx === idx ? 'ring-2 ring-inset ring-emerald-400' : ''
+                      dragOverIdx === idx ? 'ring-2 ring-inset ring-[#F4CC86]' : ''
                     } ${
                       isSelected
-                        ? 'ring-2 ring-inset ring-[#C7A16B] z-10 bg-[#153139]'
-                        : 'bg-[#12262c]/90'
+                        ? 'ring-2 ring-inset ring-[#C7A16B] z-10 bg-[#44331F]'
+                        : 'bg-[#2A241D]/95'
                     }`}
                   >
                     {/* Quick "+" Transition Button between adjacent V1 clips */}
@@ -1367,7 +1372,7 @@ export function MontageTimeline({
                 onClick={onOpenAudioTab}
                 className="w-full h-[28px] sm:h-[30px] px-2.5 rounded-lg bg-[#0a0c0e] border border-dashed border-emerald-400/25 flex items-center gap-1.5 text-[11px] text-[#A9B3C1] hover:text-white cursor-pointer"
               >
-                <Music className="w-3 h-3 text-emerald-300 shrink-0" />
+                <Music className="w-3 h-3 text-[#D6A75F] shrink-0" />
                 <span className="sm:hidden truncate">A1 — muzyka, lektor, SFX</span>
                 <span className="hidden sm:inline truncate">Audio (A1/A2) — dodaj muzykę lub nagraj lektora</span>
               </button>
@@ -1389,10 +1394,10 @@ export function MontageTimeline({
                       style={{ left: `${leftPct}%`, width: `max(${widthPct}%, 78px)` }}
                       className={`absolute inset-y-0 rounded-md border overflow-hidden ${
                         isVoice
-                          ? 'bg-[#163644]/90 border-[#C7A16B]/45 text-[#F1D3A0]'
+                          ? 'bg-[#4A3924]/95 border-[#D6A75F]/55 text-[#FBE4BA]'
                           : isSfx
                             ? 'bg-violet-950/90 border-violet-400/50 text-violet-100'
-                            : 'bg-[#1B4332]/90 border-emerald-400/35 text-emerald-100'
+                            : 'bg-[#3C3024]/95 border-[#B99A6B]/40 text-[#EBD7B8]'
                       } ${track.muted ? 'opacity-45' : ''}`}
                     >
                       {!track.muted && (() => {
@@ -1406,7 +1411,7 @@ export function MontageTimeline({
                         const srcDur = Math.max(0.2, track.sourceDuration || track.duration);
                         const ratio = Math.max(0.05, Math.min(1, track.duration / srcDur));
                         const fadePrev = fadePreviewById[track.id];
-                        const waveColor = isVoice ? '#F1D3A0' : isSfx ? '#C4B5FD' : '#34D399';
+                        const waveColor = isVoice ? '#F1D3A0' : isSfx ? '#C4B5FD' : '#C9A97A';
                         return (
                           <WaveformCanvas
                             waveformKey={wfKey}
@@ -1424,7 +1429,7 @@ export function MontageTimeline({
 
                       {onUpdateAudioFade && (() => {
                         const fadePrev = fadePreviewById[track.id];
-                        const accent = isVoice ? '#F1D3A0' : isSfx ? '#C4B5FD' : '#34D399';
+                        const accent = isVoice ? '#F1D3A0' : isSfx ? '#C4B5FD' : '#C9A97A';
                         return (
                           <ClipFadeHandles
                             durationSec={track.duration}
@@ -1471,7 +1476,7 @@ export function MontageTimeline({
                         ) : isSfx ? (
                           <Zap className="w-3.5 h-3.5 text-violet-300 shrink-0" />
                         ) : (
-                          <Music className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                          <Music className="w-3.5 h-3.5 text-[#D6A75F] shrink-0" />
                         )}
                         <span className="truncate text-[11px] font-medium drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                           {track.name}
@@ -1515,13 +1520,13 @@ export function MontageTimeline({
                     <span
                       className={`rounded-full ${
                         isStrong
-                          ? 'w-2 h-2 bg-emerald-300 shadow-[0_0_6px_rgba(110,231,183,0.9)]'
-                          : 'w-1.5 h-1.5 bg-emerald-400/75'
+                          ? 'w-2 h-2 bg-[#F4CC86] shadow-[0_0_6px_rgba(244,204,134,0.42)]'
+                          : 'w-1.5 h-1.5 bg-[#D6A75F]/75'
                       }`}
                     />
                     <span
                       className={`w-px flex-1 ${
-                        isStrong ? 'bg-emerald-400/35' : 'bg-emerald-400/15'
+                        isStrong ? 'bg-[#D6A75F]/35' : 'bg-[#D6A75F]/15'
                       }`}
                     />
                   </div>
@@ -1537,7 +1542,7 @@ export function MontageTimeline({
                     aria-hidden="true"
                     style={{ left: `${(bt / timelineScaleDuration) * 100}%` }}
                     className={`absolute top-0 bottom-0 w-px pointer-events-none z-10 ${
-                      isBar ? 'bg-emerald-400/35' : 'bg-emerald-400/15'
+                      isBar ? 'bg-[#D6A75F]/35' : 'bg-[#D6A75F]/15'
                     }`}
                   />
                 );

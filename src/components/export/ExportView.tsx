@@ -732,12 +732,12 @@ export function ExportView({
             <div className="flex items-center gap-2 text-sm">
               <h2 className="font-display font-semibold text-white">Profil eksportu</h2>
               <span className="text-[#8894A6]" aria-hidden="true">·</span>
-              <span className="text-xs font-semibold text-[#F1D3A0]">{activeProfileLabel}</span>
+              <span className="text-xs font-semibold text-[#F4CC86]">{activeProfileLabel}</span>
             </div>
             <span className="text-[11px] font-mono tabular-nums text-[#B2BCCB] flex items-center gap-1.5">
               {webCodecsReady && enginePreference !== 'mediarecorder_realtime' ? (
                 <>
-                  <Zap className="w-3.5 h-3.5 text-[#C7A16B]" />
+                  <Zap className="w-3.5 h-3.5 text-[#D6A75F]" />
                   <span>
                     {workerExportReady
                       ? 'WebCodecs Worker MP4 (OffscreenCanvas)'
@@ -761,20 +761,20 @@ export function ExportView({
                   onClick={() => applyPreset(preset)}
                   className={`p-3.5 min-h-[44px] rounded-xl border text-left flex flex-col justify-between transition-colors duration-150 cursor-pointer disabled:opacity-50 ${
                     isSelected
-                      ? 'bg-[#C7A16B]/14 border-[#C7A16B] text-white'
+                      ? 'bg-[#D6A75F]/14 border-[#D6A75F] text-white'
                       : 'bg-[#121518] border-white/[0.06] hover:border-white/[0.16] text-[#F5F7FA]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-2">
                     {preset.id === 'reels_9_16' || preset.id === 'yt_shorts' ? (
-                      <Smartphone className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#F1D3A0]' : 'text-[#8894A6]'}`} />
+                      <Smartphone className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#F4CC86]' : 'text-[#8894A6]'}`} />
                     ) : preset.id === 'master_4k' ? (
-                      <Sparkles className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#F1D3A0]' : 'text-[#8894A6]'}`} />
+                      <Sparkles className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#F4CC86]' : 'text-[#8894A6]'}`} />
                     ) : (
-                      <Film className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#F1D3A0]' : 'text-[#8894A6]'}`} />
+                      <Film className={`w-4 h-4 shrink-0 ${isSelected ? 'text-[#F4CC86]' : 'text-[#8894A6]'}`} />
                     )}
                     {isSelected ? (
-                      <span className="text-[10px] font-bold text-[#F1D3A0] whitespace-nowrap">
+                      <span className="text-[10px] font-bold text-[#F4CC86] whitespace-nowrap">
                         Aktywny
                       </span>
                     ) : (
@@ -803,16 +803,16 @@ export function ExportView({
               onClick={applyCustomFromTimeline}
               className={`p-3.5 min-h-[44px] rounded-xl border text-left flex flex-col justify-between transition-colors duration-150 cursor-pointer disabled:opacity-50 ${
                 selectedPreset === null
-                  ? 'bg-[#C7A16B]/14 border-[#C7A16B] text-white'
+                  ? 'bg-[#D6A75F]/14 border-[#D6A75F] text-white'
                   : 'bg-[#121518] border-white/[0.06] hover:border-white/[0.16] text-[#F5F7FA]'
               }`}
             >
               <div className="flex items-center justify-between gap-1 mb-2">
                 <SlidersHorizontal
-                  className={`w-4 h-4 shrink-0 ${selectedPreset === null ? 'text-[#F1D3A0]' : 'text-[#8894A6]'}`}
+                  className={`w-4 h-4 shrink-0 ${selectedPreset === null ? 'text-[#F4CC86]' : 'text-[#8894A6]'}`}
                 />
                 {selectedPreset === null ? (
-                  <span className="text-[10px] font-bold text-[#F1D3A0] whitespace-nowrap">
+                  <span className="text-[10px] font-bold text-[#F4CC86] whitespace-nowrap">
                     Aktywny
                   </span>
                 ) : (
@@ -855,7 +855,7 @@ export function ExportView({
                   id="exp-quality"
                   value={quality}
                   onChange={(e) => setQuality(e.target.value as ExportQuality)}
-                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
                 >
                   <option value="standard">Standardowy (mniejszy plik)</option>
                   <option value="high">Wysoki (zalecany na YouTube / Social)</option>
@@ -875,7 +875,7 @@ export function ExportView({
                     onUpdateSettings({ letterbox: lb });
                     setIncludeLetterbox(lb !== 'none');
                   }}
-                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
                 >
                   <option value="none">Brak pasów (pełny kadr)</option>
                   <option value="1.85:1">Kinowy 1.85:1 (subtelne pasy)</option>
@@ -893,7 +893,7 @@ export function ExportView({
                   value={project.settings.watermarkText}
                   placeholder="np. © Kapi-Studio"
                   onChange={(e) => onUpdateSettings({ watermarkText: e.target.value })}
-                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                 />
               </div>
 
@@ -905,7 +905,7 @@ export function ExportView({
                   id="exp-engine"
                   value={enginePreference}
                   onChange={(e) => setEnginePreference(e.target.value as ExportEnginePreference)}
-                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                  className="w-full h-11 sm:h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
                 >
                   <option value="auto">
                     {webCodecsReady
@@ -927,7 +927,7 @@ export function ExportView({
                     type="checkbox"
                     checked={includeSubtitles}
                     onChange={(e) => setIncludeSubtitles(e.target.checked)}
-                    className="accent-[#C7A16B] w-4 h-4 cursor-pointer"
+                    className="accent-[#D6A75F] w-4 h-4 cursor-pointer"
                   />
                   <span>Wypal napisy bezpośrednio w obrazie wideo</span>
                 </label>
@@ -938,7 +938,7 @@ export function ExportView({
                     onChange={(e) =>
                       onUpdateSettings({ autoNormalizeLoudness: e.target.checked })
                     }
-                    className="accent-[#C7A16B] w-4 h-4 cursor-pointer"
+                    className="accent-[#D6A75F] w-4 h-4 cursor-pointer"
                   />
                   <span>Auto-normalizacja głośności (-14 LUFS) i limiter -1 dBTP</span>
                 </label>
@@ -981,7 +981,7 @@ export function ExportView({
                       scalingInfo.status === 'upscale'
                         ? 'text-amber-300'
                         : scalingInfo.status === 'downscale'
-                          ? 'text-[#F1D3A0]'
+                          ? 'text-[#F4CC86]'
                           : 'text-[#8894A6]'
                     }`}
                   >
@@ -1010,7 +1010,7 @@ export function ExportView({
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
                     <Zap
                       className={`w-3.5 h-3.5 shrink-0 ${
-                        fastRemuxCheck.eligible ? 'text-[#F1D3A0]' : 'text-[#8894A6]'
+                        fastRemuxCheck.eligible ? 'text-[#F4CC86]' : 'text-[#8894A6]'
                       }`}
                     />
                     <span>Tryb Błysk (bez straty jakości)</span>
@@ -1030,7 +1030,7 @@ export function ExportView({
                   onClick={() => setFastRemuxEnabled((prev) => !prev)}
                   className={`relative shrink-0 w-12 h-7 min-h-[28px] rounded-full transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                     fastRemuxEnabled && fastRemuxCheck.eligible
-                      ? 'bg-[#C7A16B]'
+                      ? 'bg-[#D6A75F]'
                       : 'bg-[#1b2025] border border-white/[0.12]'
                   }`}
                 >
@@ -1083,7 +1083,7 @@ export function ExportView({
                   <CheckCircle2
                     className={`w-3.5 h-3.5 shrink-0 ${
                       readinessSummary.subtitleCount > 0 && includeSubtitles
-                        ? 'text-[#C7A16B]'
+                        ? 'text-[#D6A75F]'
                         : 'text-[#8894A6]'
                     }`}
                   />
@@ -1105,9 +1105,9 @@ export function ExportView({
                   className="px-4 min-h-[44px] rounded-xl border border-white/[0.06] bg-[#1b2025] hover:bg-[#232930] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
                 >
                   {isSigningInDrive || (isUploadingDrive && !uploadingItemId) ? (
-                    <LoaderCircle className="w-4 h-4 animate-spin text-[#C7A16B]" />
+                    <LoaderCircle className="w-4 h-4 animate-spin text-[#D6A75F]" />
                   ) : (
-                    <Cloud className="w-4 h-4 text-[#C7A16B]" />
+                    <Cloud className="w-4 h-4 text-[#D6A75F]" />
                   )}
                   <span>
                     {driveToken ? 'Renderuj i wyślij na Dysk' : 'Eksportuj na Dysk Google'}
@@ -1118,7 +1118,7 @@ export function ExportView({
                   type="button"
                   onClick={() => void runExport(false)}
                   disabled={isBusyAny}
-                  className="sm:ml-auto px-6 min-h-[44px] rounded-xl bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D] text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+                  className="sm:ml-auto px-6 min-h-[44px] rounded-xl bg-[#D6A75F] hover:bg-[#F4CC86] text-[#1C160D] text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
                 >
                   <Download className="w-4 h-4 stroke-[2.5]" />
                   <span>Rozpocznij renderowanie</span>
@@ -1133,7 +1133,7 @@ export function ExportView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-white flex items-center gap-2">
-                <Camera className="w-4 h-4 text-[#C7A16B]" />
+                <Camera className="w-4 h-4 text-[#D6A75F]" />
                 <span>Okładka filmu (Miniaturka 1080p)</span>
               </h3>
               <p className="text-xs text-[#A9B3C1] mt-0.5">
@@ -1145,7 +1145,7 @@ export function ExportView({
                 type="button"
                 disabled={isCapturingThumb || project.timelineItems.length === 0}
                 onClick={() => void handleDownloadThumbnail('image/jpeg')}
-                className="px-3.5 min-h-[44px] sm:min-h-[38px] rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/40 text-[#F1D3A0] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                className="px-3.5 min-h-[44px] sm:min-h-[38px] rounded-lg bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 border border-[#D6A75F]/40 text-[#F4CC86] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Pobierz okładkę JPG (1080p)</span>
@@ -1170,9 +1170,9 @@ export function ExportView({
                 step={0.1}
                 value={thumbTime}
                 onChange={(e) => setThumbTime(parseFloat(e.target.value) || 0)}
-                className="flex-1 accent-[#C7A16B] cursor-pointer"
+                className="flex-1 accent-[#D6A75F] cursor-pointer"
               />
-              <span className="font-mono tabular-nums text-xs font-semibold text-[#C7A16B] shrink-0">
+              <span className="font-mono tabular-nums text-xs font-semibold text-[#D6A75F] shrink-0">
                 {formatTimeSimple(thumbTime)} / {formatTimeSimple(totalDuration)}
               </span>
             </div>
@@ -1200,7 +1200,7 @@ export function ExportView({
                 />
                 {isCapturingThumb && (
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center backdrop-blur-xs">
-                    <LoaderCircle className="w-5 h-5 animate-spin text-[#C7A16B]" />
+                    <LoaderCircle className="w-5 h-5 animate-spin text-[#D6A75F]" />
                   </div>
                 )}
               </div>
@@ -1248,12 +1248,12 @@ export function ExportView({
                   >
                     {isUploadingDrive && uploadingItemId === latestOutput.id ? (
                       <>
-                        <LoaderCircle className="w-4 h-4 animate-spin text-[#C7A16B]" />
+                        <LoaderCircle className="w-4 h-4 animate-spin text-[#D6A75F]" />
                         <span>Wysyłanie ({driveUploadPct}%)</span>
                       </>
                     ) : (
                       <>
-                        <UploadCloud className="w-4 h-4 text-[#C7A16B]" />
+                        <UploadCloud className="w-4 h-4 text-[#D6A75F]" />
                         <span>Wyślij na Dysk</span>
                       </>
                     )}
@@ -1326,7 +1326,7 @@ export function ExportView({
                         onClick={() => setLatestOutput(item)}
                         className="px-3 min-h-[38px] rounded-lg bg-[#1b2025] hover:bg-[#232930] text-[#F5F7FA] flex items-center gap-1 cursor-pointer"
                       >
-                        <Play className="w-3 h-3 text-[#C7A16B]" />
+                        <Play className="w-3 h-3 text-[#D6A75F]" />
                         <span>Podgląd</span>
                       </button>
 
@@ -1350,7 +1350,7 @@ export function ExportView({
                           {isUploadingThis ? (
                             <LoaderCircle className="w-3 h-3 animate-spin" />
                           ) : (
-                            <Cloud className="w-3 h-3 text-[#C7A16B]" />
+                            <Cloud className="w-3 h-3 text-[#D6A75F]" />
                           )}
                           <span>{isUploadingThis ? `${driveUploadPct}%` : 'Na Dysk'}</span>
                         </button>
@@ -1359,7 +1359,7 @@ export function ExportView({
                       <a
                         href={item.blobUrl}
                         download={item.fileName}
-                        className="px-3 min-h-[38px] rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 text-[#F1D3A0] font-semibold flex items-center"
+                        className="px-3 min-h-[38px] rounded-lg bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 text-[#F4CC86] font-semibold flex items-center"
                       >
                         Pobierz
                       </a>
@@ -1395,7 +1395,7 @@ export function ExportView({
                       href={rec.driveWebViewLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 min-h-[38px] rounded-lg bg-[#1b2025] hover:bg-[#232930] text-[#F1D3A0] font-medium flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap"
+                      className="px-3 min-h-[38px] rounded-lg bg-[#1b2025] hover:bg-[#232930] text-[#F4CC86] font-medium flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap"
                     >
                       <ExternalLink className="w-3 h-3" />
                       <span>Otwórz na Dysku</span>

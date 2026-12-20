@@ -52,7 +52,7 @@ export function ExportProgressCard({ telemetry, onCancel }: ExportProgressCardPr
             <span className="text-sm font-semibold text-white truncate">
               {telemetry.statusLabel || 'Renderowanie wideo…'}
             </span>
-            <span className="text-base font-mono tabular-nums font-bold text-[#2DD4DF] shrink-0">
+            <span className="text-base font-mono tabular-nums font-bold text-[#F4CC86] shrink-0">
               {pct}%
             </span>
           </div>
@@ -65,7 +65,7 @@ export function ExportProgressCard({ telemetry, onCancel }: ExportProgressCardPr
             className="h-2.5 w-full rounded-full bg-[#0a0c0e] overflow-hidden"
           >
             <div
-              className="h-full bg-[#00C2CB] transition-[width] duration-150 ease-out"
+              className="h-full bg-[#D6A75F] transition-[width] duration-150 ease-out"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -101,9 +101,9 @@ export function ExportProgressCard({ telemetry, onCancel }: ExportProgressCardPr
           {telemetry.acceleration && (
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               {telemetry.acceleration === 'remux' ? (
-                <Zap className="w-3.5 h-3.5 text-[#2DD4DF]" />
+                <Zap className="w-3.5 h-3.5 text-[#F4CC86]" />
               ) : (
-                <Cpu className="w-3.5 h-3.5 text-[#00C2CB]" />
+                <Cpu className="w-3.5 h-3.5 text-[#D6A75F]" />
               )}
               <span>{formatAccelerationLabelPl(telemetry.acceleration)}</span>
             </span>

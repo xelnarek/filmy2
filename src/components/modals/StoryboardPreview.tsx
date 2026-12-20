@@ -87,9 +87,9 @@ const TRANSITION_LABELS_PL: Record<string, string> = {
 const SPEED_CHIPS = [0.5, 1, 1.5, 2] as const;
 
 const TAG_BADGE_CLASSES: Record<string, string> = {
-  Hook: 'bg-[#00C2CB]/20 border-[#00C2CB]/50 text-[#2DD4DF]',
+  Hook: 'bg-[#D6A75F]/20 border-[#D6A75F]/50 text-[#F4CC86]',
   Ulubione: 'bg-amber-500/20 border-amber-400/50 text-amber-200',
-  'Pod beat': 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200',
+  'Pod beat': 'bg-violet-500/18 border-violet-400/45 text-violet-200',
   'Bez ciszy': 'bg-sky-500/20 border-sky-400/50 text-sky-200',
   'Ostry kadr': 'bg-violet-500/20 border-violet-400/50 text-violet-200',
   Finał: 'bg-rose-500/20 border-rose-400/50 text-rose-200',
@@ -147,7 +147,7 @@ export function StoryboardPreview({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                <Clock className="w-3.5 h-3.5 text-[#00C2CB] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#D6A75F] shrink-0" />
                 <span className="font-mono tabular-nums">
                   {formatTimeSimple(plannedDur)}
                   {targetDurationSec > 0 ? ` / ${formatTimeSimple(targetDurationSec)}` : ' (Auto)'}
@@ -160,7 +160,7 @@ export function StoryboardPreview({
               type="button"
               disabled={isBusy}
               onClick={onRegenerateVariant}
-              className="min-h-[44px] px-3 rounded-lg bg-[#00C2CB]/15 hover:bg-[#00C2CB]/25 border border-[#00C2CB]/45 text-[#2DD4DF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-40 shrink-0 transition-colors"
+              className="min-h-[44px] px-3 rounded-lg bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 border border-[#D6A75F]/45 text-[#F4CC86] text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-40 shrink-0 transition-colors"
             >
               <Shuffle className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
               <span>Inny wariant</span>
@@ -177,7 +177,7 @@ export function StoryboardPreview({
                   onClick={() => onChangeTargetDuration(chip.sec)}
                   className={`min-h-[36px] px-2.5 rounded-lg text-[11px] font-mono tabular-nums border cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? 'bg-[#00C2CB]/20 border-[#00C2CB]/60 text-[#2DD4DF] font-semibold'
+                      ? 'bg-[#D6A75F]/20 border-[#D6A75F]/60 text-[#F4CC86] font-semibold'
                       : 'bg-[#15191f] border-white/[0.06] text-[#A9B3C1] hover:text-white'
                   }`}
                 >
@@ -186,7 +186,7 @@ export function StoryboardPreview({
               );
             })}
             {plan.includeSfxAccents && (
-              <span className="ml-auto inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-500/12 border border-emerald-400/30 text-[10px] font-medium text-emerald-200 whitespace-nowrap shrink-0">
+              <span className="ml-auto inline-flex items-center gap-1 px-2 py-1 rounded-md bg-violet-500/12 border border-violet-400/30 text-[10px] font-medium text-violet-200 whitespace-nowrap shrink-0">
                 <Volume2 className="w-3 h-3" />
                 SFX kluczowe
               </span>
@@ -201,7 +201,7 @@ export function StoryboardPreview({
             }}
             className="flex items-center gap-1.5 pt-1 border-t border-white/[0.06]"
           >
-            <Wand2 className="w-3.5 h-3.5 text-[#00C2CB] shrink-0" />
+            <Wand2 className="w-3.5 h-3.5 text-[#D6A75F] shrink-0" />
             <input
               type="text"
               value={feedback}
@@ -209,12 +209,12 @@ export function StoryboardPreview({
               disabled={isBusy}
               placeholder="Popraw plan przez AI (np. „szybsze cięcia, slow-mo w 2 ujęciu”)..."
               aria-label="Popraw plan montażu przez AI"
-              className="flex-1 min-w-0 h-9 px-2.5 rounded-lg bg-[#080a0d] border border-white/[0.06] text-xs text-white placeholder:text-[#7B8696] focus:border-[#00C2CB] focus:outline-none disabled:opacity-50"
+              className="flex-1 min-w-0 h-9 px-2.5 rounded-lg bg-[#080a0d] border border-white/[0.06] text-xs text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={!feedback.trim() || isBusy}
-              className="h-9 px-3 rounded-lg bg-[#1b2025] hover:bg-[#00C2CB] hover:text-[#071618] disabled:opacity-40 border border-white/[0.08] text-xs font-semibold text-[#F5F7FA] flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
+              className="h-9 px-3 rounded-lg bg-[#1b2025] hover:bg-[#D6A75F] hover:text-[#1D160D] disabled:opacity-40 border border-white/[0.08] text-xs font-semibold text-[#F5F7FA] flex items-center gap-1 cursor-pointer shrink-0 transition-colors"
             >
               <Send className="w-3 h-3" />
               <span className="hidden sm:inline">Popraw</span>
@@ -242,7 +242,7 @@ export function StoryboardPreview({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div className="rounded-xl bg-[#0e1116] border border-white/[0.06] p-2.5 space-y-1.5">
             <span className="text-[11px] font-semibold text-[#A9B3C1] flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-[#00C2CB]" />
+              <Sparkles className="w-3 h-3 text-[#D6A75F]" />
               Motyw koloru
             </span>
             <div className="flex flex-wrap gap-1">
@@ -255,7 +255,7 @@ export function StoryboardPreview({
                     onClick={() => onSelectColorPreset(preset.legacyPreset)}
                     className={`min-h-[34px] px-2 rounded-md text-[10px] font-medium border flex items-center gap-1.5 cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#00C2CB]/18 border-[#00C2CB]/60 text-white font-semibold'
+                        ? 'bg-[#D6A75F]/18 border-[#D6A75F]/60 text-white font-semibold'
                         : 'bg-[#15191f] border-white/[0.06] text-[#A9B3C1] hover:text-white'
                     }`}
                   >
@@ -279,7 +279,7 @@ export function StoryboardPreview({
                     onClick={() => onSelectSubtitleStyle(opt.id)}
                     className={`min-h-[34px] px-2 rounded-md text-[10px] font-medium border cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#00C2CB]/18 border-[#00C2CB]/60 text-[#2DD4DF] font-semibold'
+                        ? 'bg-[#D6A75F]/18 border-[#D6A75F]/60 text-[#F4CC86] font-semibold'
                         : 'bg-[#15191f] border-white/[0.06] text-[#A9B3C1] hover:text-white'
                     }`}
                   >
@@ -310,7 +310,7 @@ export function StoryboardPreview({
                 onClick={() => onToggleApplyOption(key)}
                 className={`min-h-[34px] px-2.5 rounded-lg text-[11px] font-medium border flex items-center gap-1 cursor-pointer transition-colors ${
                   on
-                    ? 'bg-[#00C2CB]/15 border-[#00C2CB]/45 text-[#2DD4DF]'
+                    ? 'bg-[#D6A75F]/15 border-[#D6A75F]/45 text-[#F4CC86]'
                     : 'bg-[#121518] border-white/[0.06] text-[#7B8696]'
                 }`}
               >
@@ -375,7 +375,7 @@ export function StoryboardPreview({
                       <span>
                         {shot.sourceStart.toFixed(1)}–{shot.sourceEnd.toFixed(1)}s
                       </span>
-                      <span className="text-[#2DD4DF] font-semibold">({dur.toFixed(1)}s)</span>
+                      <span className="text-[#F4CC86] font-semibold">({dur.toFixed(1)}s)</span>
                       {!shot.skipped && !isFirstActive && (
                         <button
                           type="button"
@@ -405,7 +405,7 @@ export function StoryboardPreview({
                               onClick={() => onChangeClipSpeed(idx, sp)}
                               className={`px-1.5 h-6 rounded text-[10px] font-mono tabular-nums cursor-pointer transition-colors ${
                                 active
-                                  ? 'bg-[#00C2CB]/20 text-[#2DD4DF] border border-[#00C2CB]/55 font-semibold'
+                                  ? 'bg-[#D6A75F]/20 text-[#F4CC86] border border-[#D6A75F]/55 font-semibold'
                                   : 'bg-[#0b0e12] text-[#94A0B2] border border-white/[0.06] hover:text-white'
                               }`}
                             >
@@ -446,7 +446,7 @@ export function StoryboardPreview({
                     onClick={() => onShiftMoment(idx)}
                     aria-label="Inny moment w tym klipie"
                     title="Inny moment"
-                    className="min-h-[44px] px-1 rounded-lg bg-[#1b2025] hover:bg-[#232930] disabled:opacity-30 text-[#2DD4DF] text-[10px] font-medium flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+                    className="min-h-[44px] px-1 rounded-lg bg-[#1b2025] hover:bg-[#232930] disabled:opacity-30 text-[#F4CC86] text-[10px] font-medium flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span className="leading-none">Moment</span>
@@ -458,7 +458,7 @@ export function StoryboardPreview({
                     title="Podmień"
                     className={`min-h-[44px] px-1 rounded-lg text-[10px] font-medium flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
                       isSwapping
-                        ? 'bg-[#00C2CB]/20 border border-[#00C2CB]/55 text-[#2DD4DF]'
+                        ? 'bg-[#D6A75F]/20 border border-[#D6A75F]/55 text-[#F4CC86]'
                         : 'bg-[#1b2025] hover:bg-[#232930] text-[#F5F7FA]'
                     }`}
                   >
@@ -499,7 +499,7 @@ export function StoryboardPreview({
                               onReplaceClip(idx, alt.id);
                               setSwappingIndex(null);
                             }}
-                            className="min-h-[44px] px-2 rounded-lg bg-[#0b0e12] hover:bg-[#00C2CB]/15 border border-white/[0.08] hover:border-[#00C2CB]/50 text-left flex items-center gap-2 cursor-pointer min-w-0"
+                            className="min-h-[44px] px-2 rounded-lg bg-[#0b0e12] hover:bg-[#D6A75F]/15 border border-white/[0.08] hover:border-[#D6A75F]/50 text-left flex items-center gap-2 cursor-pointer min-w-0"
                           >
                             <div className="w-8 h-6 rounded overflow-hidden bg-black shrink-0">
                               {alt.thumbnailUrl && (
@@ -532,7 +532,7 @@ export function StoryboardPreview({
           type="button"
           disabled={activeCount === 0 || isBusy}
           onClick={onApplyToTimeline}
-          className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#00C2CB] hover:bg-[#2DD4DF] disabled:opacity-40 text-[#061517] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+          className="flex-1 min-h-[44px] px-4 rounded-xl bg-[#D6A75F] hover:bg-[#F4CC86] disabled:opacity-40 text-[#1D160D] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
         >
           <Check className="w-4 h-4" />
           <span>Zastosuj na oś czasu ({formatShotCountPl(activeCount)})</span>

@@ -62,9 +62,9 @@ export function KeyframeDiamondButton({
         }
         className={`w-6 h-6 lg:w-5 lg:h-5 rounded flex items-center justify-center transition-colors cursor-pointer ${
           hasCurrent
-            ? 'text-[#2DD4DF] bg-[#00C2CB]/18'
+            ? 'text-[#F4CC86] bg-[#D6A75F]/18'
             : hasAny
-              ? 'text-[#00C2CB]/80 hover:text-[#2DD4DF] hover:bg-white/[0.06]'
+              ? 'text-[#D6A75F]/80 hover:text-[#F4CC86] hover:bg-white/[0.06]'
               : 'text-[#6E7A8B] hover:text-white hover:bg-white/[0.06]'
         }`}
       >
@@ -72,9 +72,9 @@ export function KeyframeDiamondButton({
           aria-hidden="true"
           className={`w-2 h-2 rotate-45 block transition-transform ${
             hasCurrent
-              ? 'bg-[#2DD4DF] border border-[#2DD4DF] scale-110'
+              ? 'bg-[#F4CC86] border border-[#F4CC86] scale-110'
               : hasAny
-                ? 'border-[1.5px] border-[#00C2CB] bg-[#00C2CB]/25'
+                ? 'border-[1.5px] border-[#D6A75F] bg-[#D6A75F]/25'
                 : 'border-[1.5px] border-current'
           }`}
         />
@@ -146,7 +146,7 @@ export function StudioSlider({
               onClick={() => onChange(defaultValue)}
               title={`Przywróć ${label.toLowerCase()} (${formatValue ? formatValue(defaultValue) : defaultValue})`}
               aria-label={`Resetuj: ${label}`}
-              className="w-4 h-4 rounded flex items-center justify-center text-[#7E8A9B] hover:text-[#2DD4DF] cursor-pointer shrink-0"
+              className="w-4 h-4 rounded flex items-center justify-center text-[#7E8A9B] hover:text-[#F4CC86] cursor-pointer shrink-0"
             >
               <RotateCcw className="w-2.5 h-2.5 stroke-[2]" />
             </button>
@@ -213,7 +213,7 @@ export function KeyframeEasingSelector({ value, onChange }: EasingSelectorProps)
             onClick={() => onChange(opt.id)}
             className={`h-8 lg:h-7 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer ${
               value === opt.id
-                ? 'bg-[#00C2CB] text-[#051416]'
+                ? 'bg-[#D6A75F] text-[#051416]'
                 : 'bg-[#1b2025] text-[#B2BCCB] hover:text-white hover:bg-[#232930]'
             }`}
           >

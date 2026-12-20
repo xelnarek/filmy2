@@ -44,6 +44,7 @@ import {
   type TtsVoiceProfile
 } from '../../core/ttsEngine';
 import { probeAudioDuration } from '../../core/mediaProber';
+import { isAudioCapableVideoClip } from '../../core/audioPanelUtils';
 import { studioStorage, urlRegistry } from '../../core/storage';
 import { useStudioToast } from '../common/ToastContext';
 
@@ -83,10 +84,13 @@ export function AudioPanel({
   const toast = useStudioToast();
   const audioInputRef = useRef<HTMLInputElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const recordingStreamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
 
   const [subTab, setSubTab] = useState<AudioSubTab>('voice');
   const [isRecording, setIsRecording] = useState(false);
+  const [isStartingRecording, setIsStartingRecording] = useState(false);
+  const isMountedRef = useRef(true);
   const [recordingSec, setRecordingSec] = useState(0);
 
   // Gemini Polish AI TTS Voiceover state
@@ -112,6 +116,27 @@ export function AudioPanel({
       if (sfxPreviewAudioRef.current) {
         sfxPreviewAudioRef.current.pause();
         sfxPreviewAudioRef.current = null;
+      }
+    };
+  }, []);
+
+  // A panel switch or route change must never leave the microphone running.
+  // Let MediaRecorder emit its final data before its onstop handler releases tracks.
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      const recorder = mediaRecorderRef.current;
+      if (recorder && recorder.state !== 'inactive') {
+        try {
+          recorder.stop();
+        } catch {
+          recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
+          recordingStreamRef.current = null;
+        }
+      } else {
+        recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
+        recordingStreamRef.current = null;
       }
     };
   }, []);
@@ -152,14 +177,9 @@ export function AudioPanel({
     sfxFilter === 'all' ? SFX_LIBRARY : SFX_LIBRARY.filter((item) => item.category === sfxFilter);
 
   const musicTrack = audioTracks.find((t) => t.trackType === 'music' && t.objectUrl) || null;
-  const canCutSilence = Boolean(selectedItem && selectedClip?.type === 'video' && selectedClip.objectUrl);
-  const canDetachAudio = Boolean(
-    onDetachAudioFromSelected &&
-      selectedItem &&
-      selectedClip?.type === 'video' &&
-      selectedClip.hasAudio &&
-      selectedClip.objectUrl
-  );
+  const hasSelectedVideoAudio = isAudioCapableVideoClip(selectedClip);
+  const canCutSilence = Boolean(selectedItem && hasSelectedVideoAudio);
+  const canDetachAudio = Boolean(onDetachAudioFromSelected && selectedItem && hasSelectedVideoAudio);
 
   const handleGenerateTts = async () => {
     const clean = ttsText.trim();
@@ -276,11 +296,15 @@ export function AudioPanel({
   const handleUploadAudio = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    let objectUrl: string | null = null;
     try {
       const id = `au_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
-      const objectUrl = urlRegistry.create(file);
-      await studioStorage.saveMediaBlob(id, file);
+      objectUrl = urlRegistry.create(file);
       const duration = await probeAudioDuration(objectUrl);
+      if (!Number.isFinite(duration) || duration <= 0) {
+        throw new Error('Nie można odczytać czasu trwania pliku audio.');
+      }
+      await studioStorage.saveMediaBlob(id, file);
       onAddAudioTrack({
         id,
         name: file.name,
@@ -291,13 +315,17 @@ export function AudioPanel({
         sourceDuration: duration,
         timelineStart: 0,
         volume: 0.75,
-        fadeIn: 1.0,
-        fadeOut: 1.5,
+        fadeIn: Math.min(1.0, duration / 2),
+        fadeOut: Math.min(1.5, duration / 2),
         muted: false
       });
+      objectUrl = null;
       toast.showSuccess(`Dodano podkład „${file.name}”.`);
-    } catch {
-      toast.showError('Nie udało się wczytać pliku audio.');
+    } catch (error) {
+      if (objectUrl) urlRegistry.release(objectUrl);
+      toast.showError(
+        error instanceof Error ? error.message : 'Nie udało się wczytać pliku audio.'
+      );
     } finally {
       e.target.value = '';
     }
@@ -305,18 +333,27 @@ export function AudioPanel({
 
   const handleToggleRecording = async () => {
     if (isRecording) {
-      mediaRecorderRef.current?.stop();
+      const recorder = mediaRecorderRef.current;
+      if (recorder && recorder.state !== 'inactive') recorder.stop();
       setIsRecording(false);
       return;
     }
+    if (isStartingRecording) return;
 
-    if (!navigator.mediaDevices?.getUserMedia) {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
       toast.showError('Ta przeglądarka nie obsługuje nagrywania mikrofonu.');
       return;
     }
 
+    setIsStartingRecording(true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!isMountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
+      recordingStreamRef.current = stream;
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
       const startTime = Number(currentTime.toFixed(2));
@@ -325,8 +362,17 @@ export function AudioPanel({
         if (ev.data.size > 0) chunksRef.current.push(ev.data);
       };
       recorder.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
+        stream.getTracks().forEach((track) => track.stop());
+        if (recordingStreamRef.current === stream) recordingStreamRef.current = null;
+        if (mediaRecorderRef.current === recorder) mediaRecorderRef.current = null;
+
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        chunksRef.current = [];
+        if (blob.size === 0) {
+          if (isMountedRef.current) toast.showInfo('Nagranie jest puste — nie dodano ścieżki.');
+          return;
+        }
+
         const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
         const name = `Lektor ${new Date().toLocaleTimeString('pl-PL', {
           hour: '2-digit',
@@ -335,30 +381,49 @@ export function AudioPanel({
         const file = new File([blob], name, { type: blob.type });
         const id = `vo_${Date.now()}`;
         const objectUrl = urlRegistry.create(file);
-        await studioStorage.saveMediaBlob(id, file);
-        const duration = Math.max(0.5, await probeAudioDuration(objectUrl));
-        onAddAudioTrack({
-          id,
-          name,
-          trackType: 'voiceover',
-          objectUrl,
-          file,
-          duration,
-          sourceDuration: duration,
-          timelineStart: startTime,
-          volume: 1.0,
-          fadeIn: 0.15,
-          fadeOut: 0.25,
-          muted: false
-        });
-        toast.showSuccess('Dodano nagranie lektora na oś czasu.');
+        try {
+          const detectedDuration = await probeAudioDuration(objectUrl);
+          if (!Number.isFinite(detectedDuration) || detectedDuration <= 0) {
+            throw new Error('Nie można odczytać czasu trwania nagrania.');
+          }
+          await studioStorage.saveMediaBlob(id, file);
+          const duration = detectedDuration;
+          onAddAudioTrack({
+            id,
+            name,
+            trackType: 'voiceover',
+            objectUrl,
+            file,
+            duration,
+            sourceDuration: duration,
+            timelineStart: startTime,
+            volume: 1.0,
+            fadeIn: Math.min(0.15, duration / 2),
+            fadeOut: Math.min(0.25, duration / 2),
+            muted: false
+          });
+          if (isMountedRef.current) toast.showSuccess('Dodano nagranie lektora na oś czasu.');
+        } catch (error) {
+          urlRegistry.release(objectUrl);
+          if (isMountedRef.current) {
+            toast.showError(
+              error instanceof Error ? error.message : 'Nie udało się zapisać nagrania z mikrofonu.'
+            );
+          }
+        }
       };
 
       mediaRecorderRef.current = recorder;
       recorder.start();
       setIsRecording(true);
     } catch {
-      toast.showError('Brak dostępu do mikrofonu. Sprawdź uprawnienia w przeglądarce.');
+      recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
+      recordingStreamRef.current = null;
+      if (isMountedRef.current) {
+        toast.showError('Brak dostępu do mikrofonu lub nie udało się uruchomić nagrywania.');
+      }
+    } finally {
+      if (isMountedRef.current) setIsStartingRecording(false);
     }
   };
 
@@ -382,7 +447,7 @@ export function AudioPanel({
           [
             { id: 'voice', label: 'Lektor AI' },
             { id: 'rhythm', label: 'Muzyka BPM' },
-            { id: 'tracks', label: `SFX (${audioTracks.length})` }
+            { id: 'tracks', label: 'SFX + tory' }
           ] as const
         ).map((tab) => {
           const active = subTab === tab.id;
@@ -497,6 +562,7 @@ export function AudioPanel({
             <button
               type="button"
               onClick={handleToggleRecording}
+              disabled={isStartingRecording}
               className={`w-full min-h-[42px] px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                 isRecording
                   ? 'bg-rose-500 hover:bg-rose-400 text-white'
@@ -510,6 +576,11 @@ export function AudioPanel({
                   <span className="font-mono tabular-nums">
                     Zatrzymaj ({formatTimeSimple(recordingSec)})
                   </span>
+                </>
+              ) : isStartingRecording ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-[#D6A75F]" />
+                  <span>Otwieram mikrofon…</span>
                 </>
               ) : (
                 <>
@@ -859,10 +930,10 @@ export function AudioPanel({
                       key={track.id}
                       className={`rounded-lg p-2.5 space-y-2 border ${
                         isVoice
-                          ? 'bg-[#163644]/40 border-[#D6A75F]/30'
+                          ? 'bg-[#44331F]/35 border-[#D6A75F]/35'
                           : isSfx
                             ? 'bg-violet-950/35 border-violet-400/30'
-                            : 'bg-[#1B4332]/40 border-emerald-500/25'
+                            : 'bg-[#302B25]/65 border-[#B99A6B]/30'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -872,7 +943,7 @@ export function AudioPanel({
                           ) : isSfx ? (
                             <Zap className="w-3.5 h-3.5 text-violet-300 shrink-0" />
                           ) : (
-                            <Music className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                            <Music className="w-3.5 h-3.5 text-[#D6A75F] shrink-0" />
                           )}
                           <span className="text-xs font-medium text-white truncate">{track.name}</span>
                         </div>

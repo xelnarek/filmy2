@@ -111,14 +111,14 @@ export function PreviewTransformHandles({
   };
 
   const cornerClass =
-    'absolute w-4 h-4 rounded-full bg-white border-2 border-[#00C2CB] shadow-[0_1px_6px_rgba(0,0,0,0.65)] touch-none cursor-nwse-resize z-50 hover:scale-125 transition-transform';
+    'absolute w-4 h-4 rounded-full bg-white border-2 border-[#D6A75F] shadow-[0_1px_6px_rgba(0,0,0,0.65)] touch-none cursor-nwse-resize z-50 hover:scale-125 transition-transform';
 
   return (
     <>
       {/* Center crosshair dot */}
       <span
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#00C2CB] ring-2 ring-black/60 pointer-events-none z-50"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#D6A75F] ring-2 ring-black/60 pointer-events-none z-50"
       />
 
       {/* Top rotation handle */}
@@ -132,11 +132,11 @@ export function PreviewTransformHandles({
           onClick={(e) => e.stopPropagation()}
           title={`Obróć: ${label}`}
           aria-label={`Obróć: ${label}`}
-          className="w-5 h-5 rounded-full bg-[#00C2CB] border border-white text-[#071618] flex items-center justify-center shadow-[0_2px_6px_rgba(0,0,0,0.6)] cursor-grab active:cursor-grabbing touch-none"
+          className="w-5 h-5 rounded-full bg-[#D6A75F] border border-white text-[#1D160D] flex items-center justify-center shadow-[0_2px_6px_rgba(0,0,0,0.6)] cursor-grab active:cursor-grabbing touch-none"
         >
           <RotateCw className="w-2.5 h-2.5 stroke-[2.5]" />
         </button>
-        <span className="w-px h-2 bg-[#00C2CB]/80 pointer-events-none" />
+        <span className="w-px h-2 bg-[#D6A75F]/80 pointer-events-none" />
       </div>
 
       {/* Corner scale handles */}
@@ -189,7 +189,7 @@ export function PreviewTransformHandles({
       {activeMode && (
         <div
           aria-live="polite"
-          className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded bg-black/85 border border-[#00C2CB]/50 font-mono tabular-nums text-[10px] text-[#2DD4DF] pointer-events-none z-50"
+          className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded bg-black/85 border border-[#D6A75F]/50 font-mono tabular-nums text-[10px] text-[#F4CC86] pointer-events-none z-50"
         >
           {activeMode === 'rotate' ? `${rotationDeg}°` : `${Math.round(widthPct * 100)}%`}
         </div>

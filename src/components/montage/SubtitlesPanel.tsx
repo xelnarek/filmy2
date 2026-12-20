@@ -524,7 +524,7 @@ export function SubtitlesPanel({
               {engineMode !== 'gemini_cloud' && (
                 <span className="inline-flex items-center gap-1 text-[10px] text-[#F4CC86]">
                   <HardDrive className="w-3 h-3" />
-                  {isModelCached ? 'W cache offline' : 'Cache PWA'}
+                  {isModelCached ? 'Model dostępny offline' : 'Model niepobrany'}
                 </span>
               )}
             </div>

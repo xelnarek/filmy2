@@ -31,7 +31,7 @@ export function WaveformCanvas({
   waveformKey,
   startRatio = 0,
   endRatio = 1,
-  color = '#2DD4DF',
+  color = '#F4CC86',
   align = 'center',
   fadeInSec = 0,
   fadeOutSec = 0,

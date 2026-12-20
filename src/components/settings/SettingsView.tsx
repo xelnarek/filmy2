@@ -287,7 +287,7 @@ export function SettingsView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="studio-icon-badge w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
-                <FolderOpen className="w-4 h-4 text-[#F1D3A0]" />
+                <FolderOpen className="w-4 h-4 text-[#F4CC86]" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-display text-sm font-bold text-white">Moje projekty</h2>
@@ -302,7 +302,7 @@ export function SettingsView({
                 <button
                   type="button"
                   onClick={onOpenSaveDestination}
-                  className="px-3.5 min-h-[40px] rounded-xl bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="px-3.5 min-h-[40px] rounded-xl bg-[#D6A75F] hover:bg-[#F4CC86] text-[#1C160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Gdzie zapisać?</span>
@@ -314,7 +314,7 @@ export function SettingsView({
                   onClick={() => void onCreateNewProject()}
                   className="px-3 min-h-[40px] rounded-xl bg-[#1b2025] hover:bg-[#232930] text-xs font-medium text-[#F5F7FA] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#C7A16B]" />
+                  <Plus className="w-3.5 h-3.5 text-[#D6A75F]" />
                   <span>Nowy projekt</span>
                 </button>
               )}
@@ -343,7 +343,7 @@ export function SettingsView({
             </div>
             <div>
               <span className="text-[11px] text-[#8E99AA] block">Czas filmu</span>
-              <span className="font-mono tabular-nums font-semibold text-[#F1D3A0]">
+              <span className="font-mono tabular-nums font-semibold text-[#F4CC86]">
                 {formatTimeSimple(
                   project.timelineItems.reduce((acc, item) => acc + item.duration, 0)
                 )}
@@ -362,10 +362,10 @@ export function SettingsView({
                   >
                     <div className="min-w-0">
                       <p className="font-semibold text-white truncate flex items-center gap-1.5">
-                        <HardDrive className="w-3.5 h-3.5 text-[#C7A16B] shrink-0" />
+                        <HardDrive className="w-3.5 h-3.5 text-[#D6A75F] shrink-0" />
                         <span className="truncate">{item.name}</span>
                         {isCurrent && (
-                          <span className="font-normal text-[#F1D3A0] shrink-0">· Aktywny</span>
+                          <span className="font-normal text-[#F4CC86] shrink-0">· Aktywny</span>
                         )}
                       </p>
                       <p className="text-[#A9B3C1] font-mono tabular-nums mt-0.5">
@@ -378,7 +378,7 @@ export function SettingsView({
                         <button
                           type="button"
                           onClick={() => void onOpenLocalProject(item.id)}
-                          className="px-3 min-h-[36px] rounded-lg bg-[#1b2025] hover:bg-[#C7A16B] hover:text-[#1C160D] text-[#F5F7FA] font-semibold cursor-pointer"
+                          className="px-3 min-h-[36px] rounded-lg bg-[#1b2025] hover:bg-[#D6A75F] hover:text-[#1C160D] text-[#F5F7FA] font-semibold cursor-pointer"
                         >
                           Otwórz
                         </button>
@@ -406,7 +406,7 @@ export function SettingsView({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="studio-icon-badge w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
-                <Cloud className="w-4 h-4 text-[#F1D3A0]" />
+                <Cloud className="w-4 h-4 text-[#F4CC86]" />
               </div>
               <div className="min-w-0">
                 <h2 className="font-display text-sm font-bold text-white">Synchronizacja w chmurze</h2>
@@ -434,7 +434,7 @@ export function SettingsView({
                       void onForceCloudSync().then(() => void refreshCloudProjects());
                     }
                   }}
-                  className="px-3.5 min-h-[40px] rounded-xl bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                  className="px-3.5 min-h-[40px] rounded-xl bg-[#D6A75F] hover:bg-[#F4CC86] text-[#1C160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                 >
                   {cloudStatus === 'syncing' ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -496,7 +496,7 @@ export function SettingsView({
                   type="button"
                   onClick={() => void refreshCloudProjects()}
                   disabled={loadingCloud}
-                  className="text-xs text-[#F1D3A0] hover:text-[#C7A16B] flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="text-xs text-[#F4CC86] hover:text-[#D6A75F] flex items-center gap-1 cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loadingCloud ? 'animate-spin' : ''}`} />
                   <span>Odśwież</span>
@@ -525,7 +525,7 @@ export function SettingsView({
                         <div className="min-w-0">
                           <p className="font-semibold text-white truncate">
                             {item.name}
-                            {isCurrent && <span className="ml-2 font-normal text-[#F1D3A0]">· Bieżący</span>}
+                            {isCurrent && <span className="ml-2 font-normal text-[#F4CC86]">· Bieżący</span>}
                           </p>
                           <p className="text-[#A9B3C1] font-mono tabular-nums mt-0.5">
                             {item.aspectRatio} · {item.clipCount} plików · {formatTimeSimple(item.totalDurationSec)} ·{' '}
@@ -543,7 +543,7 @@ export function SettingsView({
                                 setCloudBusyId(item.id);
                                 void onLoadCloudProject(item.id).finally(() => setCloudBusyId(null));
                               }}
-                              className="px-3 min-h-[36px] rounded-lg bg-[#1b2025] hover:bg-[#C7A16B] hover:text-[#1C160D] text-[#F5F7FA] font-semibold cursor-pointer disabled:opacity-50"
+                              className="px-3 min-h-[36px] rounded-lg bg-[#1b2025] hover:bg-[#D6A75F] hover:text-[#1C160D] text-[#F5F7FA] font-semibold cursor-pointer disabled:opacity-50"
                             >
                               {cloudBusyId === item.id ? 'Wczytywanie…' : 'Wczytaj'}
                             </button>
@@ -584,7 +584,7 @@ export function SettingsView({
                 id="set-fit"
                 value={project.settings.fitMode}
                 onChange={(e) => onUpdateSettings({ fitMode: e.target.value as FitMode })}
-                className="w-full h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               >
                 <option value="fit">Dopasuj cały kadr</option>
                 <option value="fill">Wypełnij ekran</option>
@@ -600,7 +600,7 @@ export function SettingsView({
                 id="set-letterbox"
                 value={project.settings.letterbox}
                 onChange={(e) => onUpdateSettings({ letterbox: e.target.value as LetterboxMode })}
-                className="w-full h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               >
                 <option value="none">Brak pasów (pełny kadr)</option>
                 <option value="1.85:1">Kinowy 1.85:1</option>
@@ -618,7 +618,7 @@ export function SettingsView({
                 value={project.settings.watermarkText}
                 placeholder="np. © Kapi-Studio"
                 onChange={(e) => onUpdateSettings({ watermarkText: e.target.value })}
-                className="w-full h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-10 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
               />
             </div>
           </div>
@@ -664,8 +664,8 @@ export function SettingsView({
                 aria-checked={proxyEnabled}
                 aria-label="Używaj proxy do podglądu"
                 onClick={() => onUpdateSettings({ usePreviewProxy: !proxyEnabled })}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#C7A16B] ${
-                  proxyEnabled ? 'bg-[#C7A16B]' : 'bg-[#232930]'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#D6A75F] ${
+                  proxyEnabled ? 'bg-[#D6A75F]' : 'bg-[#232930]'
                 }`}
               >
                 <span
@@ -698,8 +698,8 @@ export function SettingsView({
                 aria-checked={project.settings.audioDucking}
                 aria-label="Automatyczne ściszanie muzyki (Ducking)"
                 onClick={() => onUpdateSettings({ audioDucking: !project.settings.audioDucking })}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#C7A16B] ${
-                  project.settings.audioDucking ? 'bg-[#C7A16B]' : 'bg-[#232930]'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#D6A75F] ${
+                  project.settings.audioDucking ? 'bg-[#D6A75F]' : 'bg-[#232930]'
                 }`}
               >
                 <span
@@ -717,7 +717,7 @@ export function SettingsView({
             >
               <div className="flex justify-between">
                 <span className="font-semibold text-white">Siła ściszania (Ducking)</span>
-                <span className="font-mono tabular-nums text-[#F1D3A0]">
+                <span className="font-mono tabular-nums text-[#F4CC86]">
                   {project.settings.duckingIntensity}%
                 </span>
               </div>
@@ -731,7 +731,7 @@ export function SettingsView({
                 onChange={(e) =>
                   onUpdateSettings({ duckingIntensity: parseInt(e.target.value, 10) })
                 }
-                className="w-full accent-[#C7A16B] cursor-pointer disabled:cursor-not-allowed"
+                className="w-full accent-[#D6A75F] cursor-pointer disabled:cursor-not-allowed"
               />
             </div>
 
@@ -739,7 +739,7 @@ export function SettingsView({
               <div className="space-y-2">
                 <div className="flex justify-between gap-2">
                   <span className="font-semibold text-white">Głośność odsłuchu w edytorze</span>
-                  <span className="font-mono tabular-nums text-[#F1D3A0]">
+                  <span className="font-mono tabular-nums text-[#F4CC86]">
                     {Math.round((project.settings.previewVolume ?? 0.9) * 100)}%
                   </span>
                 </div>
@@ -752,7 +752,7 @@ export function SettingsView({
                   onChange={(e) =>
                     onUpdateSettings({ previewVolume: parseInt(e.target.value, 10) / 100 })
                   }
-                  className="w-full accent-[#C7A16B] cursor-pointer"
+                  className="w-full accent-[#D6A75F] cursor-pointer"
                 />
                 <p className="text-[11px] text-[#7B8696]">
                   Nie zmienia głośności wyeksportowanego filmu.
@@ -762,7 +762,7 @@ export function SettingsView({
               <div className="space-y-2">
                 <div className="flex justify-between gap-2">
                   <span className="font-semibold text-white">Poziom wyjściowy eksportu</span>
-                  <span className="font-mono tabular-nums text-[#F1D3A0]">
+                  <span className="font-mono tabular-nums text-[#F4CC86]">
                     {Math.round((project.settings.masterVolume ?? 0.9) * 100)}%
                   </span>
                 </div>
@@ -775,7 +775,7 @@ export function SettingsView({
                   onChange={(e) =>
                     onUpdateSettings({ masterVolume: parseInt(e.target.value, 10) / 100 })
                   }
-                  className="w-full accent-[#C7A16B] cursor-pointer"
+                  className="w-full accent-[#D6A75F] cursor-pointer"
                 />
                 <p className="text-[11px] text-[#7B8696]">
                   Wpływa wyłącznie na miks dźwięku w pliku końcowym.
@@ -800,7 +800,7 @@ export function SettingsView({
             <div className="min-w-0">
               <p className="text-xs font-semibold text-white">
                 Pamięć przeglądarki ·{' '}
-                <span className={browserStorageInfo?.persistent ? 'text-[#22C55E]' : 'text-[#F1D3A0]'}>
+                <span className={browserStorageInfo?.persistent ? 'text-[#22C55E]' : 'text-[#F4CC86]'}>
                   {browserStorageInfo?.persistent ? 'Ochrona aktywna' : 'Ochrona nieaktywna'}
                 </span>
               </p>
@@ -862,7 +862,7 @@ export function SettingsView({
               onClick={handleDownloadJson}
               className="px-4 min-h-[42px] rounded-xl bg-[#1b2025] hover:bg-[#232930] text-xs sm:text-sm font-medium text-white flex items-center gap-2 cursor-pointer"
             >
-              <Download className="w-4 h-4 text-[#C7A16B]" />
+              <Download className="w-4 h-4 text-[#D6A75F]" />
               <span>Zapisz strukturę (.json)</span>
             </button>
 
@@ -871,7 +871,7 @@ export function SettingsView({
               onClick={() => jsonInputRef.current?.click()}
               className="px-4 min-h-[42px] rounded-xl bg-[#1b2025] hover:bg-[#232930] text-xs sm:text-sm font-medium text-white flex items-center gap-2 cursor-pointer"
             >
-              <Upload className="w-4 h-4 text-[#C7A16B]" />
+              <Upload className="w-4 h-4 text-[#D6A75F]" />
               <span>Wczytaj strukturę (.json)</span>
             </button>
           </div>

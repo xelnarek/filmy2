@@ -122,14 +122,14 @@ export function MaskPreviewOverlay({
         }}
         className={`pointer-events-auto absolute cursor-move touch-none ${
           isLinear
-            ? 'bg-[#2DD4DF] shadow-[0_0_8px_rgba(45,212,223,0.75)]'
-            : 'border-[1.5px] border-dashed border-[#2DD4DF] bg-[#00C2CB]/[0.06] shadow-[0_0_0_1px_rgba(0,0,0,0.45)]'
+            ? 'bg-[#F4CC86] shadow-[0_0_8px_rgba(45,212,223,0.75)]'
+            : 'border-[1.5px] border-dashed border-[#F4CC86] bg-[#D6A75F]/[0.06] shadow-[0_0_0_1px_rgba(0,0,0,0.45)]'
         }`}
       >
         {/* Center drag handle */}
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#2DD4DF] border border-[#071618] pointer-events-none"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#F4CC86] border border-[#1D160D] pointer-events-none"
         />
 
         {/* Rotation knob */}
@@ -141,7 +141,7 @@ export function MaskPreviewOverlay({
           onPointerCancel={end}
           aria-label="Obróć maskę"
           title="Obróć maskę"
-          className="absolute left-1/2 -top-6 -translate-x-1/2 w-5 h-5 rounded-full bg-[#00C2CB] border border-white text-[#071618] flex items-center justify-center cursor-grab active:cursor-grabbing touch-none"
+          className="absolute left-1/2 -top-6 -translate-x-1/2 w-5 h-5 rounded-full bg-[#D6A75F] border border-white text-[#1D160D] flex items-center justify-center cursor-grab active:cursor-grabbing touch-none"
         >
           <RotateCw className="w-2.5 h-2.5 stroke-[2.4]" />
         </button>
@@ -156,7 +156,7 @@ export function MaskPreviewOverlay({
             onPointerCancel={end}
             aria-label="Skaluj maskę"
             title="Przeciągnij, aby zmienić rozmiar maski"
-            className="absolute -bottom-2 -right-2 w-4 h-4 rounded-full bg-white border-2 border-[#00C2CB] cursor-nwse-resize touch-none"
+            className="absolute -bottom-2 -right-2 w-4 h-4 rounded-full bg-white border-2 border-[#D6A75F] cursor-nwse-resize touch-none"
           />
         )}
       </div>

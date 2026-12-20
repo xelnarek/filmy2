@@ -89,6 +89,8 @@ export function AudioPanel({
 
   const [subTab, setSubTab] = useState<AudioSubTab>('voice');
   const [isRecording, setIsRecording] = useState(false);
+  const [isStartingRecording, setIsStartingRecording] = useState(false);
+  const isMountedRef = useRef(true);
   const [recordingSec, setRecordingSec] = useState(0);
 
   // Gemini Polish AI TTS Voiceover state
@@ -119,19 +121,23 @@ export function AudioPanel({
   }, []);
 
   // A panel switch or route change must never leave the microphone running.
-  // MediaRecorder still emits its final data on stop, so the finished take is saved.
+  // Let MediaRecorder emit its final data before its onstop handler releases tracks.
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       const recorder = mediaRecorderRef.current;
       if (recorder && recorder.state !== 'inactive') {
         try {
           recorder.stop();
         } catch {
-          // The device may already have stopped recording.
+          recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
+          recordingStreamRef.current = null;
         }
+      } else {
+        recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
+        recordingStreamRef.current = null;
       }
-      recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
-      recordingStreamRef.current = null;
     };
   }, []);
 
@@ -332,14 +338,21 @@ export function AudioPanel({
       setIsRecording(false);
       return;
     }
+    if (isStartingRecording) return;
 
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
       toast.showError('Ta przeglądarka nie obsługuje nagrywania mikrofonu.');
       return;
     }
 
+    setIsStartingRecording(true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!isMountedRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+
       recordingStreamRef.current = stream;
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
@@ -356,7 +369,7 @@ export function AudioPanel({
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
         chunksRef.current = [];
         if (blob.size === 0) {
-          toast.showInfo('Nagranie jest puste — nie dodano ścieżki.');
+          if (isMountedRef.current) toast.showInfo('Nagranie jest puste — nie dodano ścieżki.');
           return;
         }
 
@@ -385,12 +398,14 @@ export function AudioPanel({
             fadeOut: 0.25,
             muted: false
           });
-          toast.showSuccess('Dodano nagranie lektora na oś czasu.');
+          if (isMountedRef.current) toast.showSuccess('Dodano nagranie lektora na oś czasu.');
         } catch (error) {
           urlRegistry.release(objectUrl);
-          toast.showError(
-            error instanceof Error ? error.message : 'Nie udało się zapisać nagrania z mikrofonu.'
-          );
+          if (isMountedRef.current) {
+            toast.showError(
+              error instanceof Error ? error.message : 'Nie udało się zapisać nagrania z mikrofonu.'
+            );
+          }
         }
       };
 
@@ -400,7 +415,11 @@ export function AudioPanel({
     } catch {
       recordingStreamRef.current?.getTracks().forEach((track) => track.stop());
       recordingStreamRef.current = null;
-      toast.showError('Brak dostępu do mikrofonu lub nie udało się uruchomić nagrywania.');
+      if (isMountedRef.current) {
+        toast.showError('Brak dostępu do mikrofonu lub nie udało się uruchomić nagrywania.');
+      }
+    } finally {
+      if (isMountedRef.current) setIsStartingRecording(false);
     }
   };
 
@@ -539,6 +558,7 @@ export function AudioPanel({
             <button
               type="button"
               onClick={handleToggleRecording}
+              disabled={isStartingRecording}
               className={`w-full min-h-[42px] px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                 isRecording
                   ? 'bg-rose-500 hover:bg-rose-400 text-white'
@@ -552,6 +572,11 @@ export function AudioPanel({
                   <span className="font-mono tabular-nums">
                     Zatrzymaj ({formatTimeSimple(recordingSec)})
                   </span>
+                </>
+              ) : isStartingRecording ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-[#D6A75F]" />
+                  <span>Otwieram mikrofon…</span>
                 </>
               ) : (
                 <>

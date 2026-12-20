@@ -763,7 +763,7 @@ export function SmartMontageModal({
         <div className="px-3 sm:px-5 py-3 sm:py-4 border-b border-white/[0.06] flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
-              <Wand2 className="w-4 h-4 text-[#C7A16B] shrink-0" />
+              <Wand2 className="w-4 h-4 text-[#D6A75F] shrink-0" />
               <span>{step === 'setup' ? 'Inteligentny Montażysta AI' : 'Podgląd propozycji montażu'}</span>
             </h2>
             <p className="text-xs text-[#A9B3C1] mt-0.5">
@@ -797,7 +797,7 @@ export function SmartMontageModal({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[#A9B3C1] font-semibold text-[11px]">
               <span>SILNIK MONTAŻYSTY AI</span>
-              <span className="text-[#C7A16B]">
+              <span className="text-[#D6A75F]">
                 {engineMode === 'local_ai' ? 'Lokalna analiza · bez wysyłania plików' : 'Gemini · wymaga serwera API'}
               </span>
             </div>
@@ -810,7 +810,7 @@ export function SmartMontageModal({
                 }}
                 className={`min-h-[44px] sm:min-h-[36px] py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   engineMode === 'local_ai'
-                    ? 'bg-[#C7A16B] text-[#1C160D]'
+                    ? 'bg-[#D6A75F] text-[#1C160D]'
                     : 'text-[#A9B3C1] hover:text-white'
                 }`}
               >
@@ -826,7 +826,7 @@ export function SmartMontageModal({
                 title={aiReady === false ? 'Gemini wymaga osobnego serwera API; dostępny jest lokalny reżyser.' : 'Analiza klatek przez Gemini'}
                 className={`min-h-[44px] sm:min-h-[36px] py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                   engineMode === 'gemini_cloud'
-                    ? 'bg-[#C7A16B] text-[#1C160D]'
+                    ? 'bg-[#D6A75F] text-[#1C160D]'
                     : 'text-[#A9B3C1] hover:text-white'
                 }`}
               >
@@ -873,7 +873,7 @@ export function SmartMontageModal({
                   setGeminiFallbackOffer('');
                   void handleGenerate(false, { mode: 'local_ai' });
                 }}
-                className="w-full min-h-[44px] px-3 rounded-lg bg-[#C7A16B] hover:bg-[#F1D3A0] text-[#1C160D] text-xs font-bold cursor-pointer transition-colors"
+                className="w-full min-h-[44px] px-3 rounded-lg bg-[#D6A75F] hover:bg-[#F4CC86] text-[#1C160D] text-xs font-bold cursor-pointer transition-colors"
               >
                 Ułóż przez Reżyser lokalny (zachowaj prompt i ustawienia)
               </button>
@@ -917,7 +917,7 @@ export function SmartMontageModal({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="h-9 sm:h-8 px-3 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F1D3A0] font-medium flex items-center gap-1.5 cursor-pointer"
+                      className="h-9 sm:h-8 px-3 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F4CC86] font-medium flex items-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Dodaj pliki</span>
@@ -944,9 +944,9 @@ export function SmartMontageModal({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full py-7 px-4 rounded-xl border border-dashed border-white/[0.12] hover:border-[#C7A16B]/70 bg-[#0a0c0e] flex flex-col items-center gap-2 text-center cursor-pointer transition-colors"
+                    className="w-full py-7 px-4 rounded-xl border border-dashed border-white/[0.12] hover:border-[#D6A75F]/70 bg-[#0a0c0e] flex flex-col items-center gap-2 text-center cursor-pointer transition-colors"
                   >
-                    <Film className="w-6 h-6 text-[#C7A16B]" />
+                    <Film className="w-6 h-6 text-[#D6A75F]" />
                     <span className="text-sm font-semibold text-white">Dodaj filmy lub zdjęcia</span>
                     <span className="text-[11px] text-[#7B8696]">
                       Możesz zaznaczyć kilka plików naraz z galerii lub dysku
@@ -963,7 +963,7 @@ export function SmartMontageModal({
                           onClick={() => toggleClip(clip.id)}
                           className={`relative h-20 rounded-xl overflow-hidden text-left border transition-colors cursor-pointer ${
                             active
-                              ? 'border-[#C7A16B] ring-1 ring-[#C7A16B]/50'
+                              ? 'border-[#D6A75F] ring-1 ring-[#D6A75F]/50'
                               : 'border-white/[0.06] opacity-65 hover:opacity-100'
                           }`}
                         >
@@ -989,14 +989,14 @@ export function SmartMontageModal({
                           )}
                           <div
                             className={`absolute top-1.5 right-1.5 w-5 h-5 rounded-md flex items-center justify-center ${
-                              active ? 'bg-[#C7A16B] text-[#1C160D]' : 'bg-black/60 text-transparent border border-white/25'
+                              active ? 'bg-[#D6A75F] text-[#1C160D]' : 'bg-black/60 text-transparent border border-white/25'
                             }`}
                           >
                             <Check className="w-3 h-3 stroke-[3]" />
                           </div>
                           <div className="absolute inset-x-1.5 bottom-1">
                             <p className="text-[10px] font-medium text-white truncate">{clip.name}</p>
-                            <p className="text-[10px] font-mono tabular-nums text-[#F1D3A0]">
+                            <p className="text-[10px] font-mono tabular-nums text-[#F4CC86]">
                               {formatTimeSimple(clip.duration)}
                             </p>
                           </div>
@@ -1009,7 +1009,7 @@ export function SmartMontageModal({
 
               {/* Music / Audio Context Notice */}
               {musicTrack && (
-                <div className="rounded-xl bg-[#C7A16B]/10 border border-[#C7A16B]/25 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-[#F1D3A0]">
+                <div className="rounded-xl bg-[#D6A75F]/10 border border-[#D6A75F]/25 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-[#F4CC86]">
                   <div className="flex items-center gap-2 min-w-0">
                     <Music className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">
@@ -1025,7 +1025,7 @@ export function SmartMontageModal({
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-white flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C7A16B]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#D6A75F]" />
                     <span>Gotowy kierunek montażu (1 kliknięcie)</span>
                   </span>
                   {activeRecipeId && (
@@ -1048,7 +1048,7 @@ export function SmartMontageModal({
                         onClick={() => applyDirectorRecipe(recipe)}
                         className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer space-y-0.5 ${
                           active
-                            ? 'bg-[#C7A16B]/15 border-[#C7A16B] text-white'
+                            ? 'bg-[#D6A75F]/15 border-[#D6A75F] text-white'
                             : 'bg-[#0a0c0e] border-white/[0.06] hover:border-white/20 text-[#F5F7FA]'
                         }`}
                       >
@@ -1071,7 +1071,7 @@ export function SmartMontageModal({
                     setActiveRecipeId(null);
                   }}
                   placeholder="np. Dynamiczny montaż ok. 30 s, żywe kolory, slow-mo w 2 ujęciu, napisy i przejścia"
-                  className="w-full rounded-xl bg-[#0a0c0e] border border-white/[0.06] px-3 py-2 text-xs text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none resize-none"
+                  className="w-full rounded-xl bg-[#0a0c0e] border border-white/[0.06] px-3 py-2 text-xs text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none resize-none"
                 />
               </div>
 
@@ -1087,7 +1087,7 @@ export function SmartMontageModal({
                         onClick={() => setPacing(opt.id)}
                         className={`min-h-[44px] sm:min-h-[36px] rounded-lg font-medium transition-colors cursor-pointer ${
                           pacing === opt.id
-                            ? 'bg-[#C7A16B] text-[#1C160D] font-bold'
+                            ? 'bg-[#D6A75F] text-[#1C160D] font-bold'
                             : 'bg-[#0a0c0e] text-[#A9B3C1] hover:text-white border border-white/[0.06]'
                         }`}
                       >
@@ -1107,7 +1107,7 @@ export function SmartMontageModal({
                         id="sm-aspect"
                         value={targetAspect}
                         onChange={(e) => setTargetAspect(e.target.value as AspectRatioMode)}
-                        className="w-full h-10 sm:h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                        className="w-full h-10 sm:h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
                       >
                         <option value="16:9">16:9 Poziomo</option>
                         <option value="9:16">9:16 Pionowo</option>
@@ -1124,7 +1124,7 @@ export function SmartMontageModal({
                           onClick={() => setTargetDuration(0)}
                           className={`h-9 sm:h-8 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
                             targetDuration === 0
-                              ? 'bg-[#C7A16B] text-[#1C160D]'
+                              ? 'bg-[#D6A75F] text-[#1C160D]'
                               : 'text-[#A9B3C1] hover:text-white'
                           }`}
                         >
@@ -1136,7 +1136,7 @@ export function SmartMontageModal({
                           onClick={() => setTargetDuration((prev) => (prev > 0 ? prev : 30))}
                           className={`h-9 sm:h-8 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
                             targetDuration > 0
-                              ? 'bg-[#C7A16B] text-[#1C160D]'
+                              ? 'bg-[#D6A75F] text-[#1C160D]'
                               : 'text-[#A9B3C1] hover:text-white'
                           }`}
                         >
@@ -1165,7 +1165,7 @@ export function SmartMontageModal({
                             onClick={() => setTargetDuration(preset.val)}
                             className={`px-2 h-6 rounded text-[10px] font-mono tabular-nums cursor-pointer transition-colors ${
                               targetDuration === preset.val
-                                ? 'bg-[#C7A16B]/20 text-[#F1D3A0] border border-[#C7A16B]/45'
+                                ? 'bg-[#D6A75F]/20 text-[#F4CC86] border border-[#D6A75F]/45'
                                 : 'bg-[#1b2025] text-[#A9B3C1] border border-white/[0.06] hover:text-white'
                             }`}
                           >
@@ -1189,7 +1189,7 @@ export function SmartMontageModal({
                             const v = parseInt(e.target.value, 10);
                             setTargetDuration(Number.isFinite(v) && v > 0 ? v : 5);
                           }}
-                          className="w-full h-9 pl-2.5 pr-6 rounded-lg bg-[#0a0c0e] border border-white/[0.06] font-mono tabular-nums text-white focus:border-[#C7A16B] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                          className="w-full h-9 pl-2.5 pr-6 rounded-lg bg-[#0a0c0e] border border-white/[0.06] font-mono tabular-nums text-white focus:border-[#D6A75F] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         />
                         <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#7B8696]">
                           s
@@ -1209,7 +1209,7 @@ export function SmartMontageModal({
                             onClick={() => setTargetDuration(preset.val)}
                             className={`px-2 h-7 rounded text-[10px] font-mono tabular-nums cursor-pointer transition-colors ${
                               targetDuration === preset.val
-                                ? 'bg-[#C7A16B]/20 text-[#F1D3A0] border border-[#C7A16B]/45'
+                                ? 'bg-[#D6A75F]/20 text-[#F4CC86] border border-[#D6A75F]/45'
                                 : 'bg-[#0a0c0e] text-[#A9B3C1] border border-white/[0.06] hover:text-white'
                             }`}
                           >
@@ -1234,7 +1234,7 @@ export function SmartMontageModal({
                     value={introText}
                     onChange={(e) => setIntroText(e.target.value)}
                     placeholder="np. Podsumowanie roku"
-                    className="w-full h-10 sm:h-9 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full h-10 sm:h-9 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1">
@@ -1247,7 +1247,7 @@ export function SmartMontageModal({
                     value={outroText}
                     onChange={(e) => setOutroText(e.target.value)}
                     placeholder="np. Dziękujemy za oglądanie"
-                    className="w-full h-10 sm:h-9 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full h-10 sm:h-9 px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1260,7 +1260,7 @@ export function SmartMontageModal({
                       type="checkbox"
                       checked={includeTransitions}
                       onChange={(e) => setIncludeTransitions(e.target.checked)}
-                      className="accent-[#C7A16B] w-4 h-4 rounded"
+                      className="accent-[#D6A75F] w-4 h-4 rounded"
                     />
                     <span className="text-[#F5F7FA]">Dobierz przejścia wideo</span>
                   </label>
@@ -1270,7 +1270,7 @@ export function SmartMontageModal({
                       type="checkbox"
                       checked={includeColor}
                       onChange={(e) => setIncludeColor(e.target.checked)}
-                      className="accent-[#C7A16B] w-4 h-4 rounded"
+                      className="accent-[#D6A75F] w-4 h-4 rounded"
                     />
                     <span className="text-[#F5F7FA]">Kolorystyka i kadrowanie</span>
                   </label>
@@ -1280,7 +1280,7 @@ export function SmartMontageModal({
                       type="checkbox"
                       checked={generateSubtitles}
                       onChange={(e) => setGenerateSubtitles(e.target.checked)}
-                      className="accent-[#C7A16B] w-4 h-4 rounded"
+                      className="accent-[#D6A75F] w-4 h-4 rounded"
                     />
                     <span className="text-[#F5F7FA]">Napisy AI z mowy (PL)</span>
                   </label>
@@ -1290,7 +1290,7 @@ export function SmartMontageModal({
                       type="checkbox"
                       checked={muteOriginalAudio}
                       onChange={(e) => setMuteOriginalAudio(e.target.checked)}
-                      className="accent-[#C7A16B] w-4 h-4 rounded"
+                      className="accent-[#D6A75F] w-4 h-4 rounded"
                     />
                     <span className="text-[#F5F7FA]">Wycisz dźwięk z klipów pod muzykę</span>
                   </label>
@@ -1307,7 +1307,7 @@ export function SmartMontageModal({
                           onClick={() => setSubtitleStyle(opt.id)}
                           className={`h-9 sm:h-8 px-2.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors flex items-center gap-1.5 ${
                             subtitleStyle === opt.id
-                              ? 'bg-[#C7A16B] text-[#1C160D]'
+                              ? 'bg-[#D6A75F] text-[#1C160D]'
                               : 'bg-[#0a0c0e] text-[#A9B3C1] border border-white/[0.06] hover:text-white hover:border-white/20'
                           }`}
                         >
@@ -1326,7 +1326,7 @@ export function SmartMontageModal({
                   className="w-full min-h-[40px] px-3 rounded-lg bg-[#0a0c0e] hover:bg-[#171b20] border border-white/[0.06] flex items-center justify-between text-[11px] font-semibold text-[#A9B3C1] hover:text-white cursor-pointer transition-colors"
                 >
                   <span className="flex items-center gap-1.5">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#C7A16B]" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#D6A75F]" />
                     <span>Opcje zaawansowane AI (Beat-Sync, SFX, cisza, ulubione)</span>
                   </span>
                   {showAdvancedOptions ? (
@@ -1353,7 +1353,7 @@ export function SmartMontageModal({
                         checked={beatSync}
                         disabled={!musicTrack}
                         onChange={(e) => setBeatSync(e.target.checked)}
-                        className="accent-[#C7A16B] w-4 h-4 rounded disabled:opacity-40"
+                        className="accent-[#D6A75F] w-4 h-4 rounded disabled:opacity-40"
                       />
                       <div className="flex-1 min-w-0 flex items-center justify-between gap-1.5">
                         <div className="min-w-0">
@@ -1382,7 +1382,7 @@ export function SmartMontageModal({
                                 onChange={(e) =>
                                   setCustomBpm(Math.max(50, Math.min(220, parseInt(e.target.value) || 120)))
                                 }
-                                className="w-12 h-6 px-1 text-center bg-[#1b2025] border border-white/[0.06] rounded text-[11px] font-mono tabular-nums text-[#C7A16B]"
+                                className="w-12 h-6 px-1 text-center bg-[#1b2025] border border-white/[0.06] rounded text-[11px] font-mono tabular-nums text-[#D6A75F]"
                               />
                               <span className="text-[10px] text-[#A9B3C1]">BPM</span>
                             </div>
@@ -1396,7 +1396,7 @@ export function SmartMontageModal({
                         type="checkbox"
                         checked={boostFavorites}
                         onChange={(e) => setBoostFavorites(e.target.checked)}
-                        className="accent-[#C7A16B] w-4 h-4 rounded"
+                        className="accent-[#D6A75F] w-4 h-4 rounded"
                       />
                       <span className="text-[#F5F7FA]">Wyróżnij ulubione ujęcia (★)</span>
                     </label>
@@ -1406,7 +1406,7 @@ export function SmartMontageModal({
                         type="checkbox"
                         checked={trimSilence}
                         onChange={(e) => setTrimSilence(e.target.checked)}
-                        className="accent-[#C7A16B] w-4 h-4 rounded"
+                        className="accent-[#D6A75F] w-4 h-4 rounded"
                       />
                       <span className="text-[#F5F7FA]">Pomijaj ciszę / pauzy (offline RMS)</span>
                     </label>
@@ -1416,7 +1416,7 @@ export function SmartMontageModal({
                         type="checkbox"
                         checked={includeSfxAccents}
                         onChange={(e) => setIncludeSfxAccents(e.target.checked)}
-                        className="accent-[#C7A16B] w-4 h-4 rounded"
+                        className="accent-[#D6A75F] w-4 h-4 rounded"
                       />
                       <div className="min-w-0">
                         <span className="text-[#F5F7FA] block">Przejścia i akcenty SFX</span>
@@ -1431,7 +1431,7 @@ export function SmartMontageModal({
                         type="checkbox"
                         checked={includeCards}
                         onChange={(e) => setIncludeCards(e.target.checked)}
-                        className="accent-[#C7A16B] w-4 h-4 rounded"
+                        className="accent-[#D6A75F] w-4 h-4 rounded"
                       />
                       <span className="text-[#F5F7FA]">Karty tytułowe (Intro / Outro) i napisy śródtytułowe</span>
                     </label>
@@ -1524,7 +1524,7 @@ export function SmartMontageModal({
         <div className="px-3 sm:px-5 py-3 border-t border-white/[0.06] bg-[#121518] flex items-center justify-between gap-2 sm:gap-3 pb-safe shrink-0">
           {isBusy ? (
             <div className="flex items-center justify-between gap-3 w-full min-w-0">
-              <div className="flex items-center gap-2.5 text-xs text-[#F1D3A0] min-w-0">
+              <div className="flex items-center gap-2.5 text-xs text-[#F4CC86] min-w-0">
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 <span className="truncate">{busyLabel || 'Przetwarzanie…'}</span>
               </div>
@@ -1549,7 +1549,7 @@ export function SmartMontageModal({
                 type="button"
                 disabled={chosenClips.length === 0}
                 onClick={() => void handleGenerate(false)}
-                className="min-h-[44px] sm:h-10 sm:min-h-[40px] px-3.5 sm:px-5 rounded-xl bg-[#C7A16B] hover:bg-[#F1D3A0] disabled:opacity-40 text-[#1C160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] sm:h-10 sm:min-h-[40px] px-3.5 sm:px-5 rounded-xl bg-[#D6A75F] hover:bg-[#F4CC86] disabled:opacity-40 text-[#1C160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Wand2 className="w-4 h-4" />
                 <span>Ułóż montaż AI</span>

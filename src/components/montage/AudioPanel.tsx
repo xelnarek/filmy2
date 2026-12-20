@@ -290,11 +290,15 @@ export function AudioPanel({
   const handleUploadAudio = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    let objectUrl: string | null = null;
     try {
       const id = `au_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
-      const objectUrl = urlRegistry.create(file);
-      await studioStorage.saveMediaBlob(id, file);
+      objectUrl = urlRegistry.create(file);
       const duration = await probeAudioDuration(objectUrl);
+      if (!Number.isFinite(duration) || duration <= 0) {
+        throw new Error('Nie można odczytać czasu trwania pliku audio.');
+      }
+      await studioStorage.saveMediaBlob(id, file);
       onAddAudioTrack({
         id,
         name: file.name,
@@ -305,13 +309,17 @@ export function AudioPanel({
         sourceDuration: duration,
         timelineStart: 0,
         volume: 0.75,
-        fadeIn: 1.0,
-        fadeOut: 1.5,
+        fadeIn: Math.min(1.0, duration / 2),
+        fadeOut: Math.min(1.5, duration / 2),
         muted: false
       });
+      objectUrl = null;
       toast.showSuccess(`Dodano podkład „${file.name}”.`);
-    } catch {
-      toast.showError('Nie udało się wczytać pliku audio.');
+    } catch (error) {
+      if (objectUrl) urlRegistry.release(objectUrl);
+      toast.showError(
+        error instanceof Error ? error.message : 'Nie udało się wczytać pliku audio.'
+      );
     } finally {
       e.target.value = '';
     }

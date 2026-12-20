@@ -148,14 +148,14 @@ export function SaveDestinationModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nowy projekt"
-              className="w-full h-11 sm:h-10 px-3 rounded-xl bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+              className="w-full h-11 sm:h-10 px-3 rounded-xl bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
             />
             <label className="flex items-center gap-2 pt-0.5 min-h-[36px] cursor-pointer text-[#A9B3C1]">
               <input
                 type="checkbox"
                 checked={saveAsCopy}
                 onChange={(e) => setSaveAsCopy(e.target.checked)}
-                className="accent-[#C7A16B] w-4 h-4"
+                className="accent-[#D6A75F] w-4 h-4"
               />
               <span>Zapisz jako osobną kopię projektu</span>
             </label>
@@ -176,7 +176,7 @@ export function SaveDestinationModal({
                 >
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                      isCurrent ? 'bg-[#C7A16B] text-[#1C160D]' : 'bg-[#1b2025] text-[#C7A16B]'
+                      isCurrent ? 'bg-[#D6A75F] text-[#1C160D]' : 'bg-[#1b2025] text-[#D6A75F]'
                     }`}
                   >
                     {isBusy ? (
@@ -191,14 +191,14 @@ export function SaveDestinationModal({
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
                           isCurrent
-                            ? 'bg-[#C7A16B]/15 border-[#C7A16B]/40 text-[#F1D3A0]'
+                            ? 'bg-[#D6A75F]/15 border-[#D6A75F]/40 text-[#F4CC86]'
                             : 'bg-[#1b2025] border-white/[0.06] text-[#A9B3C1]'
                         }`}
                       >
                         {opt.pill}
                       </span>
                       {isCurrent && (
-                        <span className="text-[11px] font-medium text-[#F1D3A0] inline-flex items-center gap-1">
+                        <span className="text-[11px] font-medium text-[#F4CC86] inline-flex items-center gap-1">
                           <Check className="w-3 h-3" />
                           <span>Domyślne</span>
                         </span>

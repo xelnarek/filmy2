@@ -163,7 +163,7 @@ export function OverlaysPanel({
               onClick={() => setSubTab(tab.id)}
               className={`min-h-[36px] px-1.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors truncate ${
                 active
-                  ? 'bg-[#1b2025] text-[#F1D3A0] border border-white/[0.06]'
+                  ? 'bg-[#1b2025] text-[#F4CC86] border border-white/[0.06]'
                   : 'text-[#A9B3C1] hover:text-white border border-transparent'
               }`}
             >
@@ -178,7 +178,7 @@ export function OverlaysPanel({
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-semibold text-[#F5F7FA] flex items-center gap-1.5">
-              <PictureInPicture2 className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <PictureInPicture2 className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Nakładka wideo/foto (V2)</span>
             </h3>
             <div className="grid grid-cols-2 rounded-lg bg-[#0a0c0e] border border-white/[0.06] p-0.5 text-[11px]">
@@ -187,7 +187,7 @@ export function OverlaysPanel({
                 onClick={() => setVisualMode('pip')}
                 className={`px-2 h-6 rounded-md font-medium cursor-pointer transition-colors ${
                   visualMode === 'pip'
-                    ? 'bg-[#C7A16B] text-[#1C160D] font-bold'
+                    ? 'bg-[#D6A75F] text-[#1C160D] font-bold'
                     : 'text-[#A9B3C1] hover:text-white'
                 }`}
               >
@@ -198,7 +198,7 @@ export function OverlaysPanel({
                 onClick={() => setVisualMode('broll')}
                 className={`px-2 h-6 rounded-md font-medium cursor-pointer transition-colors ${
                   visualMode === 'broll'
-                    ? 'bg-[#C7A16B] text-[#1C160D] font-bold'
+                    ? 'bg-[#D6A75F] text-[#1C160D] font-bold'
                     : 'text-[#A9B3C1] hover:text-white'
                 }`}
               >
@@ -210,7 +210,7 @@ export function OverlaysPanel({
           <button
             type="button"
             onClick={() => uploadInputRef.current?.click()}
-            className="w-full min-h-[40px] px-3 rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/40 text-[#F1D3A0] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full min-h-[40px] px-3 rounded-lg bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 border border-[#D6A75F]/40 text-[#F4CC86] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>
@@ -229,7 +229,7 @@ export function OverlaysPanel({
                   key={clip.id}
                   type="button"
                   onClick={() => handleAddMediaOverlay(clip, visualMode)}
-                  className="group text-left rounded-lg overflow-hidden bg-[#1b2025] border border-white/[0.06] hover:border-[#C7A16B]/70 transition-colors cursor-pointer"
+                  className="group text-left rounded-lg overflow-hidden bg-[#1b2025] border border-white/[0.06] hover:border-[#D6A75F]/70 transition-colors cursor-pointer"
                 >
                   <div className="relative aspect-video bg-[#0a0c0e] flex items-center justify-center overflow-hidden">
                     {clip.thumbnailUrl ? (
@@ -249,7 +249,7 @@ export function OverlaysPanel({
                   </div>
                   <div className="px-2 py-1 flex items-center justify-between gap-1">
                     <p className="text-[10.5px] font-medium text-[#F5F7FA] truncate">{clip.name}</p>
-                    <Plus className="w-3 h-3 text-[#C7A16B] shrink-0" />
+                    <Plus className="w-3 h-3 text-[#D6A75F] shrink-0" />
                   </div>
                 </button>
               ))}
@@ -263,7 +263,7 @@ export function OverlaysPanel({
         <div className="space-y-4">
           <section className="space-y-2">
             <h3 className="text-xs font-semibold text-[#F5F7FA] flex items-center gap-1.5">
-              <Type className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Type className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Animowane napisy dolne</span>
             </h3>
             <div className="space-y-1.5">
@@ -272,7 +272,7 @@ export function OverlaysPanel({
                   key={preset.id}
                   type="button"
                   onClick={() => handleAddLowerThird(preset.id)}
-                  className="w-full text-left p-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] hover:border-[#C7A16B]/60 flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                  className="w-full text-left p-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] hover:border-[#D6A75F]/60 flex items-center justify-between gap-2 cursor-pointer transition-colors"
                 >
                   <div className="min-w-0 flex items-center gap-2">
                     <span
@@ -284,7 +284,7 @@ export function OverlaysPanel({
                       <p className="text-[10.5px] text-[#A9B3C1] truncate">{preset.description}</p>
                     </div>
                   </div>
-                  <Plus className="w-3.5 h-3.5 text-[#C7A16B] shrink-0" />
+                  <Plus className="w-3.5 h-3.5 text-[#D6A75F] shrink-0" />
                 </button>
               ))}
             </div>
@@ -292,7 +292,7 @@ export function OverlaysPanel({
 
           <section className="space-y-2 pt-3 border-t border-white/[0.06]">
             <h3 className="text-xs font-semibold text-[#F5F7FA] flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Tag className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Naklejki i plakietki</span>
             </h3>
             <div className="grid grid-cols-2 gap-1.5">
@@ -301,7 +301,7 @@ export function OverlaysPanel({
                   key={st.id}
                   type="button"
                   onClick={() => handleAddSticker(st.id)}
-                  className="min-h-[38px] px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] hover:border-[#C7A16B]/60 flex items-center justify-between gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[38px] px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] hover:border-[#D6A75F]/60 flex items-center justify-between gap-1.5 cursor-pointer transition-colors"
                 >
                   <span
                     className="text-[10.5px] font-bold px-2 py-0.5 rounded-full truncate"
@@ -313,7 +313,7 @@ export function OverlaysPanel({
                   >
                     {st.label}
                   </span>
-                  <Plus className="w-3 h-3 text-[#C7A16B] shrink-0" />
+                  <Plus className="w-3 h-3 text-[#D6A75F] shrink-0" />
                 </button>
               ))}
             </div>
@@ -326,7 +326,7 @@ export function OverlaysPanel({
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-semibold text-[#F5F7FA] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#C7A16B]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D6A75F]" />
               <span>Szablony plansz Intro i Outro</span>
             </h3>
           </div>
@@ -400,7 +400,7 @@ export function OverlaysPanel({
                     disabled={project.timelineItems.length === 0}
                     className="h-8 rounded-md bg-[#1b2025] hover:bg-[#232930] disabled:opacity-35 text-[#F5F7FA] text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
-                    <Layers className="w-3 h-3 text-[#C7A16B]" />
+                    <Layers className="w-3 h-3 text-[#D6A75F]" />
                     <span>Ustaw Intro</span>
                   </button>
                   <button
@@ -409,7 +409,7 @@ export function OverlaysPanel({
                     disabled={project.timelineItems.length === 0}
                     className="h-8 rounded-md bg-[#1b2025] hover:bg-[#232930] disabled:opacity-35 text-[#F5F7FA] text-[11px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors"
                   >
-                    <Layers className="w-3 h-3 text-[#F1D3A0]" />
+                    <Layers className="w-3 h-3 text-[#F4CC86]" />
                     <span>Ustaw Outro</span>
                   </button>
                 </div>

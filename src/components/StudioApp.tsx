@@ -988,13 +988,13 @@ export function StudioApp() {
         {(missingAssets.totalMissingCount > 0 || recoveryState?.active) && (
           <div
             data-testid="missing-media-banner"
-            className="shrink-0 bg-[#1b2025] border-b border-[#00C2CB]/35 px-3 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+            className="shrink-0 bg-[#1b2025] border-b border-[#D6A75F]/40 px-3 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
           >
             <div className="min-w-0 flex items-center gap-2.5 text-xs">
               {recoveryState?.active ? (
-                <Loader2 className="w-4 h-4 text-[#00C2CB] animate-spin shrink-0" />
+                <Loader2 className="w-4 h-4 text-[#F4CC86] animate-spin shrink-0" />
               ) : (
-                <Cloud className="w-4 h-4 text-[#00C2CB] shrink-0" />
+                <Cloud className="w-4 h-4 text-[#F4CC86] shrink-0" />
               )}
               <div className="min-w-0">
                 <p className="font-semibold text-white truncate">
@@ -1015,7 +1015,7 @@ export function StudioApp() {
                 <button
                   type="button"
                   onClick={() => void handleRecoverMediaFromDrive(project)}
-                  className="px-3 min-h-[44px] sm:min-h-[38px] rounded-lg bg-[#00C2CB] hover:bg-[#2DD4DF] text-[#071618] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="px-3 min-h-[44px] sm:min-h-[38px] rounded-lg bg-[#D6A75F] hover:bg-[#F4CC86] text-[#1D160D] text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Cloud className="w-3.5 h-3.5" />
                   <span>Pobierz z Dysku Google ({missingAssets.totalMissingCount})</span>

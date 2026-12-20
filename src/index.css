@@ -8,24 +8,24 @@
 
 @layer base {
   :root {
-    /* Restrained graphite surfaces with a warm champagne/brass action colour. */
+    /* Graphite + champagne: warm, high-contrast and legible in low light. */
     --bg-canvas: #0B0D10;
-    --bg-surface: #14171B;
-    --bg-elevated: #1D2228;
-    --bg-hover: #292F36;
-    --border-hairline: rgba(255, 255, 255, 0.085);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --text-primary: #F2F1ED;
-    --text-secondary: #C2C5CA;
-    --text-muted: #9299A3;
-    --accent: #C7A16B;
-    --accent-bright: #F1D3A0;
-    --accent-soft: rgba(199, 161, 107, 0.16);
-    --accent-ink: #1C160D;
-    --track-video: #3A3025;
-    --track-overlay: #30273D;
-    --track-music: #253829;
-    --track-voiceover: #28384A;
+    --bg-surface: #15181C;
+    --bg-elevated: #20252B;
+    --bg-hover: #2B3037;
+    --border-hairline: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --text-primary: #F4F1EA;
+    --text-secondary: #C9C9C7;
+    --text-muted: #A7ABB2;
+    --accent: #D6A75F;
+    --accent-bright: #F4CC86;
+    --accent-soft: rgba(214, 167, 95, 0.18);
+    --accent-ink: #1D160D;
+    --track-video: #3B3023;
+    --track-overlay: #332B40;
+    --track-music: #403226;
+    --track-voiceover: #493A27;
     --track-subtitles: #49341F;
     --status-ok: #56C58A;
     --status-warn: #E8B15D;
@@ -226,7 +226,7 @@
   :root {
     --border-hairline: rgba(255, 255, 255, 0.22);
     --border-strong: rgba(255, 255, 255, 0.42);
-    --text-secondary: #D4DBE6;
+    --text-secondary: #E1DDD4;
   }
 }
 
@@ -277,7 +277,7 @@ select:not([multiple]):not([size]) {
   overflow-anchor: auto;
   scroll-padding-block: 0.75rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(199, 161, 107, 0.42) transparent;
+  scrollbar-color: rgba(214, 167, 95, 0.48) transparent;
 }
 
 /* Keep trackpad / wheel navigation fluid without animating finger-driven scrolling. */
@@ -306,7 +306,7 @@ select:not([multiple]):not([size]) {
 
 :where(button, [role='button'], .studio-control) {
   transition-property: color, background-color, border-color, box-shadow, opacity, transform;
-  transition-duration: 150ms;
+  transition-duration: 170ms;
   transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -317,7 +317,7 @@ select:not([multiple]):not([size]) {
 :where(button, [role='button']):focus-visible {
   outline: 2px solid var(--accent-bright);
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px rgba(199, 161, 107, 0.12);
+  box-shadow: 0 0 0 4px rgba(214, 167, 95, 0.16);
 }
 
 .studio-card,
@@ -333,8 +333,8 @@ select:not([multiple]):not([size]) {
 }
 
 .studio-icon-badge {
-  background-color: rgba(199, 161, 107, 0.13);
-  border: 1px solid rgba(199, 161, 107, 0.32);
+  background-color: rgba(214, 167, 95, 0.14);
+  border: 1px solid rgba(214, 167, 95, 0.36);
 }
 
 .studio-divider {
@@ -343,8 +343,8 @@ select:not([multiple]):not([size]) {
 
 .custom-scrollbar::-webkit-scrollbar,
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track,
@@ -354,7 +354,7 @@ select:not([multiple]):not([size]) {
 
 .custom-scrollbar::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-thumb {
-  background: rgba(194, 197, 202, 0.24);
+  background: rgba(214, 167, 95, 0.38);
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 9999px;
@@ -362,7 +362,7 @@ select:not([multiple]):not([size]) {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(199, 161, 107, 0.78);
+  background: rgba(244, 204, 134, 0.88);
   background-clip: padding-box;
 }
 
@@ -370,6 +370,27 @@ select:not([multiple]):not([size]) {
   .studio-scroll,
   .custom-scrollbar {
     scroll-behavior: auto;
+  }
+}
+
+/* Touch devices keep native momentum; desktop keeps a discreet, warm scrollbar. */
+@media (hover: none), (pointer: coarse) {
+  .studio-scroll::-webkit-scrollbar,
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .studio-scroll::-webkit-scrollbar-thumb,
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(214, 167, 95, 0.30);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-scroll,
+  .custom-scrollbar {
+    scroll-behavior: auto !important;
   }
 }
 

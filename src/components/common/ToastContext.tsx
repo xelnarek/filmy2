@@ -78,7 +78,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               : toast.kind === 'error'
               ? 'text-rose-400'
               : toast.kind === 'warning'
-              ? 'text-[#C7A16B]'
+              ? 'text-[#D6A75F]'
               : 'text-[#F5F7FA]';
 
           return (

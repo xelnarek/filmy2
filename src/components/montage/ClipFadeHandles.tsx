@@ -26,7 +26,7 @@ export function ClipFadeHandles({
   fadeInSec,
   fadeOutSec,
   label,
-  accentColor = '#2DD4DF',
+  accentColor = '#F4CC86',
   onChangeFade
 }: ClipFadeHandlesProps) {
   const [draggingEdge, setDraggingEdge] = useState<'in' | 'out' | null>(null);

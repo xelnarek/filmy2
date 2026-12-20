@@ -168,7 +168,7 @@ export function ColorPanel({
         <button
           type="button"
           onClick={handleResetAll}
-          className="inline-flex items-center gap-1 text-[11px] text-[#A9B3C1] hover:text-[#C7A16B] cursor-pointer transition-colors min-h-[38px] px-2"
+          className="inline-flex items-center gap-1 text-[11px] text-[#A9B3C1] hover:text-[#D6A75F] cursor-pointer transition-colors min-h-[38px] px-2"
         >
           <RotateCcw className="w-3 h-3" />
           <span>Resetuj</span>
@@ -188,7 +188,7 @@ export function ColorPanel({
           onClick={() => setSubTab('presets')}
           className={`min-h-[36px] px-2 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
             subTab === 'presets'
-              ? 'bg-[#1b2025] text-[#F1D3A0] border border-white/[0.06]'
+              ? 'bg-[#1b2025] text-[#F4CC86] border border-white/[0.06]'
               : 'text-[#A9B3C1] hover:text-white border border-transparent'
           }`}
         >
@@ -201,7 +201,7 @@ export function ColorPanel({
           onClick={() => setSubTab('adjust')}
           className={`min-h-[36px] px-2 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
             subTab === 'adjust'
-              ? 'bg-[#1b2025] text-[#F1D3A0] border border-white/[0.06]'
+              ? 'bg-[#1b2025] text-[#F4CC86] border border-white/[0.06]'
               : 'text-[#A9B3C1] hover:text-white border border-transparent'
           }`}
         >
@@ -226,7 +226,7 @@ export function ColorPanel({
                     onClick={() => handleApplyStudioPreset(preset.id)}
                     className={`text-left p-2 rounded-lg transition-colors cursor-pointer border space-y-1.5 ${
                       isActive
-                        ? 'bg-[#C7A16B]/15 border-[#C7A16B] text-white'
+                        ? 'bg-[#D6A75F]/15 border-[#D6A75F] text-white'
                         : 'bg-[#1b2025] border-white/[0.06] hover:border-white/20 text-[#F5F7FA]'
                     }`}
                   >
@@ -249,7 +249,7 @@ export function ColorPanel({
                 type="button"
                 disabled={isImportingLut}
                 onClick={() => lutInputRef.current?.click()}
-                className="min-h-[34px] px-2.5 rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/45 text-[#F1D3A0] text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
+                className="min-h-[34px] px-2.5 rounded-lg bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 border border-[#D6A75F]/45 text-[#F4CC86] text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
               >
                 <Upload className="w-3 h-3" />
                 <span>{isImportingLut ? 'Wczytuję…' : 'Importuj .cube'}</span>
@@ -294,7 +294,7 @@ export function ColorPanel({
                     <label htmlFor="color-lut-strength" className="text-[#A9B3C1]">
                       Siła LUT
                     </label>
-                    <span className="font-mono tabular-nums text-[#F1D3A0] font-semibold">
+                    <span className="font-mono tabular-nums text-[#F4CC86] font-semibold">
                       {lut.strength}%
                     </span>
                   </div>

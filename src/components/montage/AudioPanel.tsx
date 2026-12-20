@@ -382,8 +382,12 @@ export function AudioPanel({
         const id = `vo_${Date.now()}`;
         const objectUrl = urlRegistry.create(file);
         try {
+          const detectedDuration = await probeAudioDuration(objectUrl);
+          if (!Number.isFinite(detectedDuration) || detectedDuration <= 0) {
+            throw new Error('Nie można odczytać czasu trwania nagrania.');
+          }
           await studioStorage.saveMediaBlob(id, file);
-          const duration = Math.max(0.5, await probeAudioDuration(objectUrl));
+          const duration = detectedDuration;
           onAddAudioTrack({
             id,
             name,
@@ -394,8 +398,8 @@ export function AudioPanel({
             sourceDuration: duration,
             timelineStart: startTime,
             volume: 1.0,
-            fadeIn: 0.15,
-            fadeOut: 0.25,
+            fadeIn: Math.min(0.15, duration / 2),
+            fadeOut: Math.min(0.25, duration / 2),
             muted: false
           });
           if (isMountedRef.current) toast.showSuccess('Dodano nagranie lektora na oś czasu.');

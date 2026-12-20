@@ -2010,7 +2010,7 @@ export function MontageView({
                         onClick={() => openMobileSheet('color')}
                         className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
                       >
-                        <Palette className="w-5 h-5 text-[#2DD4DF]" />
+                        <Palette className="w-5 h-5 text-[var(--accent-bright)]" />
                         <span className="text-[11px] font-medium">Kolor</span>
                       </button>
                       <button
@@ -2018,7 +2018,7 @@ export function MontageView({
                         onClick={() => openMobileSheet('format')}
                         className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
                       >
-                        <Maximize className="w-5 h-5 text-[#2DD4DF]" />
+                        <Maximize className="w-5 h-5 text-[var(--accent-bright)]" />
                         <span className="text-[11px] font-medium">Format</span>
                       </button>
                       {onOpenTemplates && (
@@ -2030,7 +2030,7 @@ export function MontageView({
                           }}
                           className="min-h-[68px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex flex-col items-center justify-center gap-1.5 text-[#B4BECC] hover:text-white cursor-pointer"
                         >
-                          <Wand2 className="w-5 h-5 text-[#2DD4DF]" />
+                          <Wand2 className="w-5 h-5 text-[var(--accent-bright)]" />
                           <span className="text-[11px] font-medium">Szablony</span>
                         </button>
                       )}
@@ -2047,7 +2047,7 @@ export function MontageView({
                             onClick={() => openMobileInspectorSection('comp')}
                             className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
                           >
-                            <Blend className="w-4 h-4 text-[#2DD4DF]" />
+                            <Blend className="w-4 h-4 text-[var(--accent-bright)]" />
                             Kompozycja i maska
                           </button>
                           <button
@@ -2055,7 +2055,7 @@ export function MontageView({
                             onClick={duplicateMobileSelection}
                             className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
                           >
-                            <Copy className="w-4 h-4 text-[#2DD4DF]" />
+                            <Copy className="w-4 h-4 text-[var(--accent-bright)]" />
                             Duplikuj
                           </button>
                         </div>
@@ -2081,7 +2081,7 @@ export function MontageView({
                             onClick={duplicateMobileSelection}
                             className="min-h-[44px] rounded-xl border border-white/[0.06] bg-[#0a0c0e] hover:bg-[#1b2025] flex items-center justify-center gap-2 text-xs font-medium text-[#D4DCE7] cursor-pointer"
                           >
-                            <Copy className="w-4 h-4 text-[#2DD4DF]" />
+                            <Copy className="w-4 h-4 text-[var(--accent-bright)]" />
                             Duplikuj
                           </button>
                           <button
@@ -2109,7 +2109,7 @@ export function MontageView({
                             onClick={() => onChangeAspectRatio(ratio)}
                             className={`min-h-[44px] rounded-lg font-mono tabular-nums font-semibold cursor-pointer ${
                               project.settings.aspectRatio === ratio
-                                ? 'bg-[#00C2CB] text-[#071618]'
+                                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                                 : 'bg-[#0a0c0e] text-[#A9B3C1] border border-white/[0.06]'
                             }`}
                           >
@@ -2256,12 +2256,12 @@ export function MontageView({
                 value={newSeqName}
                 onChange={(e) => setNewSeqName(e.target.value)}
                 placeholder="np. Wersja skrócona"
-                className="w-full min-h-[44px] px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#00C2CB] focus:outline-none"
+                className="w-full min-h-[44px] px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[var(--accent-bright)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
               />
               <select
                 value={newSeqAspect}
                 onChange={(e) => setNewSeqAspect(e.target.value as AspectRatioMode)}
-                className="w-full min-h-[44px] px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#00C2CB] focus:outline-none"
+                className="w-full min-h-[44px] px-3 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[var(--accent-bright)] focus:ring-2 focus:ring-[var(--accent-soft)] focus:outline-none"
               >
                 <option value="16:9">16:9 (Poziomo)</option>
                 <option value="9:16">9:16 (Pionowo / Reels)</option>
@@ -2277,7 +2277,7 @@ export function MontageView({
                 setIsNewSeqOpen(false);
                 toast.showSuccess('Utworzono nową sekwencję.');
               }}
-              className="w-full min-h-[44px] rounded-lg bg-[#00C2CB] hover:bg-[#2DD4DF] text-[#071618] text-xs font-bold cursor-pointer"
+              className="w-full min-h-[44px] rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-bright)] text-[var(--accent-ink)] text-xs font-bold cursor-pointer"
             >
               Utwórz sekwencję
             </button>

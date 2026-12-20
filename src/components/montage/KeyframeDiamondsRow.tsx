@@ -111,8 +111,8 @@ export function KeyframeDiamondsRow({
             <span
               className={`w-2 h-2 rotate-45 block transition-transform group-hover:scale-125 ${
                 isActive
-                  ? 'bg-[#2DD4DF] border border-white shadow-[0_0_6px_rgba(45,212,223,0.9)] scale-115'
-                  : 'bg-[#00C2CB] border border-[#071618]'
+                  ? 'bg-[#F4CC86] border border-white shadow-[0_0_6px_rgba(45,212,223,0.9)] scale-115'
+                  : 'bg-[#D6A75F] border border-[#1D160D]'
               }`}
             />
           </button>

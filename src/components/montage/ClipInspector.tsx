@@ -239,7 +239,7 @@ export function ClipInspector({
               onClick={() => setOvSection('basic')}
               className={`px-2 h-8 rounded-lg text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
                 ovSection === 'basic'
-                  ? 'bg-[#1b2025] text-[#F1D3A0] font-semibold'
+                  ? 'bg-[#1b2025] text-[#F4CC86] font-semibold'
                   : 'text-[#A9B3C1] hover:text-white'
               }`}
             >
@@ -251,7 +251,7 @@ export function ClipInspector({
               onClick={() => setOvSection('comp')}
               className={`px-2 h-8 rounded-lg text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
                 ovSection === 'comp'
-                  ? 'bg-[#1b2025] text-[#F1D3A0] font-semibold'
+                  ? 'bg-[#1b2025] text-[#F4CC86] font-semibold'
                   : 'text-[#A9B3C1] hover:text-white'
               }`}
             >
@@ -342,7 +342,7 @@ export function ClipInspector({
                 onChange={(e) => onUpdateOverlay(selectedOverlay.id, { titleText: e.target.value })}
                 placeholder="Imię lub tytuł"
                 aria-label="Tekst główny napisu dolnego"
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               />
               <input
                 type="text"
@@ -350,7 +350,7 @@ export function ClipInspector({
                 onChange={(e) => onUpdateOverlay(selectedOverlay.id, { subtitleText: e.target.value })}
                 placeholder="Podpis / rola"
                 aria-label="Podpis napisu dolnego"
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               />
               <div className="grid grid-cols-3 gap-1">
                 {(
@@ -366,7 +366,7 @@ export function ClipInspector({
                     onClick={() => onUpdateOverlay(selectedOverlay.id, { lowerThirdVariant: v.id })}
                     className={`h-8 rounded-md text-[11px] font-medium cursor-pointer ${
                       (selectedOverlay.lowerThirdVariant || 'modern_bar') === v.id
-                        ? 'bg-[#C7A16B] text-[#1C160D] font-bold'
+                        ? 'bg-[#D6A75F] text-[#1C160D] font-bold'
                         : 'bg-[#1b2025] text-[#F5F7FA] hover:bg-[#232930]'
                     }`}
                   >
@@ -378,7 +378,7 @@ export function ClipInspector({
                 <span className="text-[#A9B3C1]">Kolor akcentu</span>
                 <input
                   type="color"
-                  value={selectedOverlay.accentColor || '#C7A16B'}
+                  value={selectedOverlay.accentColor || '#D6A75F'}
                   onChange={(e) => onUpdateOverlay(selectedOverlay.id, { accentColor: e.target.value })}
                   aria-label="Kolor akcentu napisu dolnego"
                   className="w-9 h-7 rounded bg-transparent border border-white/15 cursor-pointer"
@@ -400,7 +400,7 @@ export function ClipInspector({
                   })
                 }
                 aria-label="Etykieta naklejki"
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               />
             </div>
           )}
@@ -431,7 +431,7 @@ export function ClipInspector({
 
             <div className="flex justify-between">
               <span className="text-[#A9B3C1]">Czas trwania</span>
-              <span className="font-mono tabular-nums text-[#C7A16B] font-semibold">
+              <span className="font-mono tabular-nums text-[#D6A75F] font-semibold">
                 {selectedOverlay.duration.toFixed(1)}s
               </span>
             </div>
@@ -619,7 +619,7 @@ export function ClipInspector({
                     animation: e.target.value as OverlayAnimation
                   })
                 }
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               >
                 {OVERLAY_ANIM_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -642,7 +642,7 @@ export function ClipInspector({
                   onClick={() =>
                     onUpdateOverlay(selectedOverlay.id, { muted: !selectedOverlay.muted })
                   }
-                  className="inline-flex items-center gap-1 text-[11px] text-[#F5F7FA] hover:text-[#C7A16B] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#F5F7FA] hover:text-[#D6A75F] cursor-pointer"
                 >
                   {selectedOverlay.muted ? (
                     <VolumeX className="w-3.5 h-3.5" />
@@ -709,7 +709,7 @@ export function ClipInspector({
       <div className="h-full bg-[#121518] border border-white/[0.06] rounded-xl flex flex-col overflow-hidden">
         <div className="h-11 px-3 border-b border-white/[0.06] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Sliders className="w-3.5 h-3.5 text-[#C7A16B]" />
+            <Sliders className="w-3.5 h-3.5 text-[#D6A75F]" />
             <span className="text-xs font-semibold text-white">Projekt i kadr</span>
           </div>
           {onCollapsePanel && (
@@ -738,7 +738,7 @@ export function ClipInspector({
                       onClick={() => onChangeAspectRatio(ratio)}
                       className={`h-8 rounded-lg font-mono tabular-nums text-[11px] font-semibold cursor-pointer transition-colors ${
                         projectSettings.aspectRatio === ratio
-                          ? 'bg-[#C7A16B] text-[#1C160D]'
+                          ? 'bg-[#D6A75F] text-[#1C160D]'
                           : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                       }`}
                     >
@@ -758,7 +758,7 @@ export function ClipInspector({
                       onClick={() => onUpdateSettings({ fitMode: mode })}
                       className={`h-8 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                         projectSettings.fitMode === mode
-                          ? 'bg-[#C7A16B] text-[#1C160D] font-bold'
+                          ? 'bg-[#D6A75F] text-[#1C160D] font-bold'
                           : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                       }`}
                     >
@@ -779,7 +779,7 @@ export function ClipInspector({
                         onClick={() => onUpdateSettings({ targetFps: fps })}
                         className={`h-8 rounded-md font-mono text-[11px] font-semibold cursor-pointer ${
                           projectSettings.targetFps === fps
-                            ? 'bg-[#C7A16B]/20 border border-[#C7A16B] text-[#F1D3A0]'
+                            ? 'bg-[#D6A75F]/20 border border-[#D6A75F] text-[#F4CC86]'
                             : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                         }`}
                       >
@@ -810,7 +810,7 @@ export function ClipInspector({
                   <button
                     type="button"
                     onClick={onOpenSmartMontage}
-                    className="w-full h-9 rounded-lg bg-[#C7A16B]/15 hover:bg-[#C7A16B]/25 border border-[#C7A16B]/40 text-[#F1D3A0] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full h-9 rounded-lg bg-[#D6A75F]/15 hover:bg-[#D6A75F]/25 border border-[#D6A75F]/40 text-[#F4CC86] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Wand2 className="w-3.5 h-3.5" />
                     <span>Auto-Montaż AI</span>
@@ -822,7 +822,7 @@ export function ClipInspector({
                     onClick={onImportClick}
                     className="w-full h-9 rounded-lg bg-[#1b2025] hover:bg-[#232930] border border-white/[0.06] text-[#F5F7FA] font-medium flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5 text-[#C7A16B]" />
+                    <Plus className="w-3.5 h-3.5 text-[#D6A75F]" />
                     <span>Dodaj pliki na oś</span>
                   </button>
                 )}
@@ -867,7 +867,7 @@ export function ClipInspector({
             onClick={() => setSection('basic')}
             className={`px-2 h-8 rounded-lg text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
               section === 'basic'
-                ? 'bg-[#1b2025] text-[#F1D3A0] font-semibold'
+                ? 'bg-[#1b2025] text-[#F4CC86] font-semibold'
                 : 'text-[#A9B3C1] hover:text-white'
             }`}
           >
@@ -879,7 +879,7 @@ export function ClipInspector({
             onClick={() => setSection('comp')}
             className={`px-2 h-8 rounded-lg text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
               section === 'comp'
-                ? 'bg-[#1b2025] text-[#F1D3A0] font-semibold'
+                ? 'bg-[#1b2025] text-[#F4CC86] font-semibold'
                 : 'text-[#A9B3C1] hover:text-white'
             }`}
           >
@@ -891,7 +891,7 @@ export function ClipInspector({
             onClick={() => setSection('fx')}
             className={`px-2 h-8 rounded-lg text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
               section === 'fx'
-                ? 'bg-[#1b2025] text-[#F1D3A0] font-semibold'
+                ? 'bg-[#1b2025] text-[#F4CC86] font-semibold'
                 : 'text-[#A9B3C1] hover:text-white'
             }`}
           >
@@ -951,7 +951,7 @@ export function ClipInspector({
                 <label htmlFor="inspector-duration" className="text-[#A9B3C1] font-medium">
                   Czas trwania
                 </label>
-                <span className="font-mono tabular-nums text-[#C7A16B] font-semibold">
+                <span className="font-mono tabular-nums text-[#D6A75F] font-semibold">
                   {selectedItem.duration.toFixed(1)}s
                 </span>
               </div>
@@ -975,7 +975,7 @@ export function ClipInspector({
                 <button
                   type="button"
                   onClick={() => onApplyDurationToAllImages(selectedItem.duration)}
-                  className="text-[11px] text-[#C7A16B] hover:underline cursor-pointer"
+                  className="text-[11px] text-[#D6A75F] hover:underline cursor-pointer"
                 >
                   Zastosuj {selectedItem.duration.toFixed(1)}s do wszystkich zdjęć
                 </button>
@@ -990,7 +990,7 @@ export function ClipInspector({
                       duration: fullVideoDuration
                     })
                   }
-                  className="inline-flex items-center gap-1 text-[11px] text-[#C7A16B] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#D6A75F] hover:underline cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Przywróć pełny klip</span>
@@ -1040,7 +1040,7 @@ export function ClipInspector({
                         }}
                         className={`h-7 rounded-md font-mono text-[10.5px] font-semibold cursor-pointer transition-colors ${
                           active
-                            ? 'bg-[#C7A16B]/20 border border-[#C7A16B] text-[#F1D3A0]'
+                            ? 'bg-[#D6A75F]/20 border border-[#D6A75F] text-[#F4CC86]'
                             : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                         }`}
                       >
@@ -1063,7 +1063,7 @@ export function ClipInspector({
                   <button
                     type="button"
                     onClick={() => onUpdateItem(selectedItem.id, { muted: !selectedItem.muted })}
-                    className="inline-flex items-center gap-1 text-[11px] text-[#F5F7FA] hover:text-[#C7A16B] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#F5F7FA] hover:text-[#D6A75F] cursor-pointer"
                   >
                     {selectedItem.muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                     <span>{selectedItem.muted ? 'Wyciszony' : `${Math.round(selectedItem.volume * 100)}%`}</span>
@@ -1087,7 +1087,7 @@ export function ClipInspector({
                   <button
                     type="button"
                     onClick={onDetachAudio}
-                    className="w-full h-8 rounded-lg bg-[#0a0c0e] hover:bg-[#1b2025] border border-white/[0.06] text-[11px] font-medium text-[#F1D3A0] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="w-full h-8 rounded-lg bg-[#0a0c0e] hover:bg-[#1b2025] border border-white/[0.06] text-[11px] font-medium text-[#F4CC86] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <Unlink className="w-3.5 h-3.5" />
                     <span>Odłącz audio na ścieżkę A2</span>
@@ -1157,7 +1157,7 @@ export function ClipInspector({
                     onClick={() => onUpdateItem(selectedItem.id, { fitMode: mode })}
                     className={`h-8 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                       selectedItem.fitMode === mode
-                        ? 'bg-[#C7A16B] text-[#1C160D] font-bold'
+                        ? 'bg-[#D6A75F] text-[#1C160D] font-bold'
                         : 'bg-[#1b2025] text-[#F5F7FA] hover:bg-[#232930]'
                     }`}
                   >
@@ -1176,7 +1176,7 @@ export function ClipInspector({
                   onChange={(e) =>
                     onUpdateItem(selectedItem.id, { kenBurns: e.target.value as KenBurnsPreset })
                   }
-                  className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                  className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
                 >
                   {KEN_BURNS_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -1310,7 +1310,7 @@ export function ClipInspector({
                   }
                   className="h-9 rounded-lg bg-[#1b2025] hover:bg-[#232930] text-[#F5F7FA] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCw className="w-3.5 h-3.5 text-[#C7A16B]" />
+                  <RotateCw className="w-3.5 h-3.5 text-[#D6A75F]" />
                   <span>Obróć ({Math.round(selectedItem.rotation)}°)</span>
                 </button>
                 <button
@@ -1399,7 +1399,7 @@ export function ClipInspector({
                 onChange={(e) =>
                   onUpdateItem(selectedItem.id, { transitionIn: e.target.value as TransitionType })
                 }
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               >
                 {TRANSITION_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -1419,7 +1419,7 @@ export function ClipInspector({
                 onChange={(e) =>
                   onUpdateItem(selectedItem.id, { transitionOut: e.target.value as TransitionType })
                 }
-                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#C7A16B] focus:outline-none"
+                className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white focus:border-[#D6A75F] focus:outline-none"
               >
                 {TRANSITION_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -1453,7 +1453,7 @@ export function ClipInspector({
                   onClick={() =>
                     onApplyTransitionToAll(selectedItem.transitionIn, selectedItem.transitionDuration)
                   }
-                  className="w-full h-8 mt-1 rounded-lg bg-[#C7A16B]/12 hover:bg-[#C7A16B]/22 border border-[#C7A16B]/35 text-[#F1D3A0] text-[11px] font-semibold cursor-pointer transition-colors"
+                  className="w-full h-8 mt-1 rounded-lg bg-[#D6A75F]/12 hover:bg-[#D6A75F]/22 border border-[#D6A75F]/35 text-[#F4CC86] text-[11px] font-semibold cursor-pointer transition-colors"
                 >
                   Zastosuj przejście wejścia do wszystkich ujęć
                 </button>
@@ -1476,13 +1476,13 @@ export function ClipInspector({
                         duration: selectedItem.titleCard?.duration || 2.0,
                         backgroundColor:
                           selectedItem.titleCard?.backgroundColor || 'rgba(11, 13, 18, 0.78)',
-                        accentColor: selectedItem.titleCard?.accentColor || '#C7A16B',
+                        accentColor: selectedItem.titleCard?.accentColor || '#D6A75F',
                         animation: selectedItem.titleCard?.animation || 'zoom_fade',
                         templateStyle: selectedItem.titleCard?.templateStyle || 'cinema_bar'
                       }
                     })
                   }
-                  className="accent-[#C7A16B] w-4 h-4 cursor-pointer"
+                  className="accent-[#D6A75F] w-4 h-4 cursor-pointer"
                 />
               </label>
               {selectedItem.titleCard?.enabled && (
@@ -1506,7 +1506,7 @@ export function ClipInspector({
                         className={`h-7 px-2 rounded-md text-[10.5px] font-medium truncate cursor-pointer ${
                           selectedItem.titleCard?.templateStyle === tpl.templateStyle &&
                           selectedItem.titleCard?.animation === tpl.animation
-                            ? 'bg-[#C7A16B]/20 border border-[#C7A16B] text-[#F1D3A0]'
+                            ? 'bg-[#D6A75F]/20 border border-[#D6A75F] text-[#F4CC86]'
                             : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                         }`}
                       >
@@ -1524,7 +1524,7 @@ export function ClipInspector({
                     }
                     placeholder="Tekst główny"
                     aria-label="Tekst planszy tytułowej"
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1536,7 +1536,7 @@ export function ClipInspector({
                     }
                     placeholder="Podtytuł (opcjonalnie)"
                     aria-label="Podtytuł planszy tytułowej"
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                   />
                   <div className="grid grid-cols-2 gap-1.5">
                     <select
@@ -1589,7 +1589,7 @@ export function ClipInspector({
                       <span className="text-[#A9B3C1]">Kolor akcentu</span>
                       <input
                         type="color"
-                        value={selectedItem.titleCard.accentColor || '#C7A16B'}
+                        value={selectedItem.titleCard.accentColor || '#D6A75F'}
                         aria-label="Kolor akcentu planszy tytułowej"
                         onChange={(e) =>
                           onUpdateItem(selectedItem.id, {
@@ -1640,13 +1640,13 @@ export function ClipInspector({
                         duration: selectedItem.outroCard?.duration || 2.0,
                         backgroundColor:
                           selectedItem.outroCard?.backgroundColor || 'rgba(11, 13, 18, 0.8)',
-                        accentColor: selectedItem.outroCard?.accentColor || '#C7A16B',
+                        accentColor: selectedItem.outroCard?.accentColor || '#D6A75F',
                         animation: selectedItem.outroCard?.animation || 'slide_up',
                         templateStyle: selectedItem.outroCard?.templateStyle || 'editorial_card'
                       }
                     })
                   }
-                  className="accent-[#C7A16B] w-4 h-4 cursor-pointer"
+                  className="accent-[#D6A75F] w-4 h-4 cursor-pointer"
                 />
               </label>
               {selectedItem.outroCard?.enabled && (
@@ -1670,7 +1670,7 @@ export function ClipInspector({
                         className={`h-7 px-2 rounded-md text-[10.5px] font-medium truncate cursor-pointer ${
                           selectedItem.outroCard?.templateStyle === tpl.templateStyle &&
                           selectedItem.outroCard?.animation === tpl.animation
-                            ? 'bg-[#C7A16B]/20 border border-[#C7A16B] text-[#F1D3A0]'
+                            ? 'bg-[#D6A75F]/20 border border-[#D6A75F] text-[#F4CC86]'
                             : 'bg-[#0a0c0e] border border-white/[0.06] text-[#A9B3C1] hover:text-white'
                         }`}
                       >
@@ -1688,7 +1688,7 @@ export function ClipInspector({
                     }
                     placeholder="Tekst końcowy"
                     aria-label="Tekst planszy końcowej"
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                   />
                   <input
                     type="text"
@@ -1700,7 +1700,7 @@ export function ClipInspector({
                     }
                     placeholder="Podpis (opcjonalnie)"
                     aria-label="Podpis planszy końcowej"
-                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#C7A16B] focus:outline-none"
+                    className="w-full h-9 px-2.5 rounded-lg bg-[#0a0c0e] border border-white/[0.06] text-white placeholder:text-[#7B8696] focus:border-[#D6A75F] focus:outline-none"
                   />
                   <div className="grid grid-cols-2 gap-1.5">
                     <select
@@ -1753,7 +1753,7 @@ export function ClipInspector({
                       <span className="text-[#A9B3C1]">Kolor akcentu</span>
                       <input
                         type="color"
-                        value={selectedItem.outroCard.accentColor || '#C7A16B'}
+                        value={selectedItem.outroCard.accentColor || '#D6A75F'}
                         aria-label="Kolor akcentu planszy końcowej"
                         onChange={(e) =>
                           onUpdateItem(selectedItem.id, {

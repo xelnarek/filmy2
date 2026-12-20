@@ -226,6 +226,7 @@ export function MontageTimeline({
   const [fadePreviewById, setFadePreviewById] = useState<Record<string, { fadeIn: number; fadeOut: number }>>({});
   const longPressTimerRef = useRef<number | null>(null);
   const longPressDragIdxRef = useRef<number | null>(null);
+  const touchLongPressStartRef = useRef<{ x: number; y: number } | null>(null);
   const suppressNextTrackClickRef = useRef(false);
   const [touchReorderIdx, setTouchReorderIdx] = useState<number | null>(null);
 
@@ -891,9 +892,28 @@ export function MontageTimeline({
               onSeekPointer(e.clientX, e.currentTarget.getBoundingClientRect());
             }}
             onTouchMove={(e) => {
-              // Keep native one-finger scrolling responsive. React updates are needed
-              // here only after a clip's long-press reorder gesture has started.
-              if (e.touches.length !== 1 || longPressDragIdxRef.current === null) return;
+              // Cancel a pending long press as soon as the finger moves: a swipe must
+              // remain a native scroll, not turn into an accidental clip reorder.
+              if (e.touches.length !== 1) {
+                if (longPressDragIdxRef.current === null && longPressTimerRef.current !== null) {
+                  window.clearTimeout(longPressTimerRef.current);
+                  longPressTimerRef.current = null;
+                  touchLongPressStartRef.current = null;
+                }
+                return;
+              }
+              if (longPressDragIdxRef.current === null) {
+                const origin = touchLongPressStartRef.current;
+                const touch = e.touches[0];
+                if (origin && Math.hypot(touch.clientX - origin.x, touch.clientY - origin.y) > 9) {
+                  if (longPressTimerRef.current !== null) {
+                    window.clearTimeout(longPressTimerRef.current);
+                    longPressTimerRef.current = null;
+                  }
+                  touchLongPressStartRef.current = null;
+                }
+                return;
+              }
               const trackRect = e.currentTarget.getBoundingClientRect();
               const relX = Math.max(0, Math.min(1, (e.touches[0].clientX - trackRect.left) / Math.max(1, trackRect.width)));
               const targetIdx = Math.min(
@@ -907,6 +927,7 @@ export function MontageTimeline({
                 window.clearTimeout(longPressTimerRef.current);
                 longPressTimerRef.current = null;
               }
+              touchLongPressStartRef.current = null;
               if (longPressDragIdxRef.current !== null) {
                 suppressNextTrackClickRef.current = true;
                 window.setTimeout(() => {
@@ -991,7 +1012,12 @@ export function MontageTimeline({
                       if (longPressTimerRef.current !== null) {
                         window.clearTimeout(longPressTimerRef.current);
                       }
+                      touchLongPressStartRef.current = {
+                        x: e.touches[0].clientX,
+                        y: e.touches[0].clientY
+                      };
                       longPressTimerRef.current = window.setTimeout(() => {
+                        touchLongPressStartRef.current = null;
                         longPressDragIdxRef.current = idx;
                         setTouchReorderIdx(idx);
                         onSetDraggedIdx(idx);
@@ -1007,6 +1033,7 @@ export function MontageTimeline({
                         window.clearTimeout(longPressTimerRef.current);
                         longPressTimerRef.current = null;
                       }
+                      touchLongPressStartRef.current = null;
                       longPressDragIdxRef.current = null;
                       setTouchReorderIdx(null);
                     }}
@@ -1223,7 +1250,7 @@ export function MontageTimeline({
                   key={`v1_bpm_${bt}`}
                   aria-hidden="true"
                   style={{ left: `${(bt / displayDuration) * 100}%` }}
-                  className="absolute top-0 bottom-0 w-px bg-emerald-400/20 pointer-events-none z-10"
+                  className="absolute top-0 bottom-0 w-px bg-[#D6A75F]/20 pointer-events-none z-10"
                 />
               ))}
 
@@ -1370,7 +1397,7 @@ export function MontageTimeline({
               <button
                 type="button"
                 onClick={onOpenAudioTab}
-                className="w-full h-[28px] sm:h-[30px] px-2.5 rounded-lg bg-[#0a0c0e] border border-dashed border-emerald-400/25 flex items-center gap-1.5 text-[11px] text-[#A9B3C1] hover:text-white cursor-pointer"
+                className="w-full h-[28px] sm:h-[30px] px-2.5 rounded-lg bg-[#0a0c0e] border border-dashed border-[#D6A75F]/30 flex items-center gap-1.5 text-[11px] text-[#A9B3C1] hover:text-white cursor-pointer"
               >
                 <Music className="w-3 h-3 text-[#D6A75F] shrink-0" />
                 <span className="sm:hidden truncate">A1 — muzyka, lektor, SFX</span>
